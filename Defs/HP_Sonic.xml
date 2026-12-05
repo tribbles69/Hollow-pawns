@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Sonic weapons (4.37) =====================
+       A sonic hit does no wound: it builds resonance, which pulses once a second and tears through
+       its frequency's chain of body parts (Sonic.cs). Armour does nothing. Quality and the player's
+       Artistic skill set the speed; Legendary + Artistic 20 is instant. Deaf before the first note =
+       immune. Earplugs and ear defenders cut the buildup. All numbers are first guesses: tune in play. -->
+
+  <!-- ===== protection ===== -->
+
+  <StatDef>
+    <defName>HP_SonicProtection</defName>
+    <label>sonic protection</label>
+    <description>How much less resonance sonic weapons build in this person. Earplugs and ear defenders give it.</description>
+    <category>PawnCombat</category>
+    <defaultBaseValue>0</defaultBaseValue>
+    <minValue>0</minValue>
+    <maxValue>0.9</maxValue>
+    <toStringStyle>PercentZero</toStringStyle>
+    <hideAtValue>0</hideAtValue>
+    <showOnAnimals>false</showOnAnimals>
+    <displayPriorityInCategory>3002</displayPriorityInCategory>
+  </StatDef>
+
+  <!-- Its own layer, so ear protection never clashes with helmets, goggles or masks.
+       Earplugs and ear defenders share it: one or the other. -->
+  <ApparelLayerDef>
+    <defName>HP_Ears</defName>
+    <label>ears</label>
+    <drawOrder>65</drawOrder>
+  </ApparelLayerDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>HP_Earplugs</defName>
+    <label>earplugs</label>
+    <description>Two plugs of rolled, waxed cloth. They halve the resonance a sonic weapon can build in the wearer. Useless against someone who can't hear in the first place, who doesn't need them.</description>
+    <techLevel>Neolithic</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_Earplugs</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Cloth>5</Cloth>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Tailor</effectWorking>
+      <soundWorking>Recipe_Tailor</soundWorking>
+      <recipeUsers>
+        <li>CraftingSpot</li>
+        <li>HandTailoringBench</li>
+        <li>ElectricTailoringBench</li>
+      </recipeUsers>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <displayPriority>602</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>20</MaxHitPoints>
+      <WorkToMake>600</WorkToMake>
+      <Mass>0.02</Mass>
+      <Flammability>0.8</Flammability>
+      <EquipDelay>1</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HP_SonicProtection>0.5</HP_SonicProtection>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>HP_Ears</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>HP_EarDefenders</defName>
+    <label>ear defenders</label>
+    <description>Steel cups packed with felt on a sprung band. They cut the resonance a sonic weapon can build in the wearer by four fifths. Worn under a helmet without trouble.</description>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_EarDefenders</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>15</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedApparel</unfinishedThingDef>
+      <displayPriority>603</displayPriority>
+    </recipeMaker>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.4</Mass>
+      <Flammability>0.3</Flammability>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <HP_SonicProtection>0.8</HP_SonicProtection>
+    </equippedStatOffsets>
+    <thingCategories>
+      <li>ApparelMisc</li>
+    </thingCategories>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>HP_Ears</li>
+      </layers>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+    </apparel>
+    <generateCommonality>0</generateCommonality>
+  </ThingDef>
+
+  <!-- ===== the wound resonance leaves ===== -->
+
+  <HediffDef ParentName="InjuryBase">
+    <defName>HP_Rupture</defName>
+    <label>rupture</label>
+    <labelNoun>a sonic rupture</labelNoun>
+    <description>Tissue torn apart from the inside by sound.</description>
+    <comps>
+      <li Class="HediffCompProperties_TendDuration">
+        <labelTendedWell>bandaged</labelTendedWell>
+        <labelTendedWellInner>sutured</labelTendedWellInner>
+        <labelSolidTendedWell>set</labelSolidTendedWell>
+      </li>
+      <li Class="HediffCompProperties_Infecter">
+        <infectionChance>0.1</infectionChance>
+      </li>
+      <li Class="HediffCompProperties_GetsPermanent">
+        <permanentLabel>rupture scar</permanentLabel>
+      </li>
+    </comps>
+    <injuryProps>
+      <painPerSeverity>0.0125</painPerSeverity>
+      <averagePainPerSeverityPermanent>0.00625</averagePainPerSeverityPermanent>
+      <bleedRate>0.03</bleedRate>
+      <canMerge>true</canMerge>
+      <destroyedLabel>Shattered by sound</destroyedLabel>
+      <destroyedOutLabel>Shattered by sound</destroyedOutLabel>
+    </injuryProps>
+  </HediffDef>
+
+  <!-- What each resonance pulse deals to the next part in its chain. No armour category: nothing stops it. -->
+  <DamageDef>
+    <defName>HP_SonicRupture</defName>
+    <label>sonic rupture</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} was shaken apart by sound.</deathMessage>
+    <hediff>HP_Rupture</hediff>
+    <makesBlood>true</makesBlood>
+    <canInterruptJobs>false</canInterruptJobs>
+    <impactSoundType>Blunt</impactSoundType>
+    <defaultDamage>5</defaultDamage>
+  </DamageDef>
+
+  <!-- ===== high frequency: the piccolo ===== -->
+
+  <HediffDef>
+    <defName>HP_Resonance_High</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>high resonance</label>
+    <description>A shrill note has taken hold inside them and keeps ringing louder. While someone keeps playing at them it tears through the ears, then the eyes, then the brain. It fades if the playing stops.</description>
+    <defaultLabelColor>(0.95, 0.6, 0.95)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Resonance">
+        <chain>
+          <li>Ear</li>
+          <li>Eye</li>
+          <li>Brain</li>
+        </chain>
+        <damagePerPulse>6</damagePerPulse>
+        <finaleText>Shattered</finaleText>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>ringing</label>
+        <painOffset>0.05</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>shrieking</label>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1.2</minSeverity>
+        <label>unbearable</label>
+        <painOffset>0.3</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <DamageDef>
+    <defName>HP_SonicHigh</defName>
+    <label>high note</label>
+    <workerClass>HollowPawns.DamageWorker_Sonic</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <harmsHealth>false</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was shaken apart by a high note.</deathMessage>
+    <defaultDamage>1</defaultDamage>
+    <modExtensions>
+      <li Class="HollowPawns.SonicExtension">
+        <resonance>HP_Resonance_High</resonance>
+        <buildPerHit>0.15</buildPerHit>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Note_High</defName>
+    <label>high note</label>
+    <graphicData>
+      <texPath>Things/Projectile/HP_SonicNote</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(240, 160, 240)</color>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>HP_SonicHigh</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <stoppingPower>0</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <SoundDef>
+    <defName>HP_PiccoloShot</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/Piccolo</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~38</volumeRange>
+        <pitchRange>0.94~1.08</pitchRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>HP_Piccolo</defName>
+    <label>resonant piccolo</label>
+    <description>A silver piccolo bored out and lined with soul essence until every note it plays hangs in the air and won't leave. Played at someone, the note takes hold inside them and keeps ringing louder: first their ears go, then their eyes, then their brain. Armour does nothing.\n\nThe better the piccolo and the better the player's Artistic skill, the faster it works. In the hands of a true master a legendary one kills with a single note. Anyone deaf before the first note is immune; earplugs and ear defenders slow it down.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_Piccolo</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <weaponTags Inherit="False">
+      <li>HP_SonicWeapon</li>
+    </weaponTags>
+    <tradeTags Inherit="False">
+      <li>HP_SoulWeapon</li>
+    </tradeTags>
+    <statBases>
+      <WorkToMake>18000</WorkToMake>
+      <Mass>0.3</Mass>
+      <AccuracyTouch>0.90</AccuracyTouch>
+      <AccuracyShort>0.85</AccuracyShort>
+      <AccuracyMedium>0.70</AccuracyMedium>
+      <AccuracyLong>0.45</AccuracyLong>
+      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Silver>60</Silver>
+      <HP_SoulEssence>4</HP_SoulEssence>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_SoulWeaponry</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>HP_Note_High</defaultProjectile>
+        <warmupTime>1.0</warmupTime>
+        <range>22.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>HP_PiccoloShot</soundCast>
+        <muzzleFlashScale>0</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>body</label>
+        <capacities><li>Blunt</li><li>Poke</li></capacities>
+        <power>5</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Resonant piccolo (4.37): no AmmoUser, so it never needs reloading or ammo. Light and quick,
+       like a sidearm; spread kept tight because the note is aimed at a person, not a point. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>HP_Piccolo</defName>
+    <statBases>
+      <Mass>0.3</Mass>
+      <RangedWeapon_Cooldown>0.8</RangedWeapon_Cooldown>
+      <SightsEfficiency>0.8</SightsEfficiency>
+      <ShotSpread>0.1</ShotSpread>
+      <SwayFactor>1</SwayFactor>
+      <Bulk>1</Bulk>
+      <WorkToMake>18000</WorkToMake>
+    </statBases>
+    <costList>
+      <Silver>60</Silver>
+      <HP_SoulEssence>4</HP_SoulEssence>
+    </costList>
+    <Properties>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>HP_CE_Note_High</defaultProjectile>
+      <warmupTime>1.0</warmupTime>
+      <range>20</range>
+      <soundCast>HP_PiccoloShot</soundCast>
+      <muzzleFlashScale>0</muzzleFlashScale>
+    </Properties>
+    <FireModes />
+    <weaponTags>
+      <li>HP_SonicWeapon</li>
+    </weaponTags>
+    <researchPrerequisite>HP_SoulWeaponry</researchPrerequisite>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Piccolo"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>body</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>4</power>
+          <cooldownTime>1.6</cooldownTime>
+          <armorPenetrationBlunt>0.5</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
+  <!-- Ear protection: a little bulk, as CE gives every piece of apparel. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HP_Earplugs"]/statBases</xpath>
+    <value>
+      <Bulk>0.1</Bulk>
+      <WornBulk>0</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HP_EarDefenders"]/statBases</xpath>
+    <value>
+      <Bulk>1</Bulk>
+      <WornBulk>0.5</WornBulk>
+    </value>
+  </Operation>
+
+</Patch>

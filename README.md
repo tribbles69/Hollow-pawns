@@ -280,6 +280,13 @@ At zero the eater starves (*soul starvation*) and dies in about two days unless 
 ### Soul dreadnoughts (Biotech)
 **Gestate soul dreadnought** at the large mech gestator (research *Ultra mechtech* and *Soul lattice*): 250 soulsteel, 100 plasteel, 2 advanced components, 60 essence and a **filled soul lattice** as its core. A centurion-class war mech (shield bubble, point-defence turret, tougher armour) that runs on **essence, not mech energy**: its soul core holds 60 and burns about 8 a day. Haulers bring it essence when it's under half; if it runs dry it shuts down until fed. Placeholder art: the centurion, tinted.
 
+### Sonic weapons (4.37, first instrument)
+- **Resonant piccolo** (smithy, after Soul weaponry: 60 silver, 4 essence). A hit does no wound: it builds **high resonance** in the target, which pulses once a second while the playing keeps up and tears through the ears, then the eyes, then the brain. Armour does nothing. Stop playing and it fades.
+- Speed comes from the piccolo's **quality** and the player's **Artistic** skill (no Royalty needed). Playing gives Artistic experience. **Legendary + Artistic 20 kills with one note.**
+- **Deaf before the first note = immune.** Once it has taken hold, losing the ears doesn't save them.
+- **Earplugs** (crafting spot, 5 cloth: −50%) and **ear defenders** (smithy, 15 steel and 10 cloth: −80%) on their own ear layer, so they never clash with helmets, goggles or masks.
+- Under CE the piccolo needs no ammo. Placeholder art and a generated piccolo note sound.
+
 ### Combat Extended (only loads with CE)
 Lives in `Mods/CombatExtended`, wired up in `LoadFolders.xml`.
 - **Soul guns fire beams.** Like CE's own lasers: one shared **soul charge** ammo (100 from 6 soulsteel + 4 essence, so about 200 shots per corpse), and each gun maps it to its own beam with its own damage and penetration, plus a one-cell soul blast on impact.
@@ -468,6 +475,8 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - v0.7, unverified until tested in game: the rite job (carrying a restrained prisoner and laying them on the altar cell; vanilla `Toils_Haul.StartCarryThing` on a pawn), `Building_CloneVat` re-implementing `IBillGiver.CurrentlyUsableForBills` (vanilla's isn't virtual), `ResurrectionUtility.TryResurrect` on rotted husks, the corruption overlay (`CellBoolDrawer`) and its toggle among the play settings, `DataExposeUtility.LookByteArray` for the corruption grid, thralls generated with a forced xenotype that has `canGenerateAsCombatant` false, CE armour values for the conscript vest and helmet (set by eye below CE's steel flak vest).
 - v0.6, unverified until tested in game: adding a faction to an existing save with `FactionGenerator.NewGeneratedFaction` (it will have no world bases in that save, and Ideology must give it an ideoligion); the storyteller firing an incident whose `baseChance` is 0 through an on/off cycle; demon pawn kinds inheriting from non-abstract vanilla kinds (`ThrasherBase`, `PirateKindBase`, `MercenaryHeavyBase`); `CompProperties_CauseHediff_Apparel` with no body part.
 - v0.5, unverified until tested in game: `HediffDef.preventsDeath` (no vanilla XML uses it; the game code reads it in `ShouldBeDead`/`CheckForStateChange`), the soul jar surviving minify and save/load, and the soul broker caravan patch on the abstract `OutlanderFactionBase`.
+
+- Sonic weapons (5 Dec 2026), unbuilt and untested: **the DLL in the repo does not include `Sonic.cs` yet; build before loading** or every sonic def errors. Written from memory: the `InjuryBase` parent and its tend-duration labels; a new `ApparelLayerDef` (`HP_Ears`) with only `drawOrder` and apparel with no worn graphic on it; `UpperHead` covering the ears; the body part defs `Ear`, `Eye`, `Brain`; a `DamageDef` with no `armorCategory` skipping armour in vanilla and under CE (CE's armour runs inside `DamageWorker_AddInjury`, which the sonic hit never reaches); a CE gun with no `AmmoUser` built on `BaseBulletCE`; `TakeDamage` from inside a hediff comp tick (vanilla's `HediffComp_DamageBrain` does the same). The timing numbers (build 0.15 a hit, 6 damage a pulse at severity 1) are first guesses: Normal quality with Artistic 8 should take roughly ten seconds of playing to kill.
 
 If any of these is wrong, the log will name it.
 

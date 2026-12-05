@@ -1,6 +1,6 @@
 """Placeholder sounds. Run from anywhere; writes into the mod's Sounds/ folder.
 
-HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. A falling, wavering voice-like tone with breath noise.
+HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav: the resonant piccolo's shot. A falling, wavering voice-like tone with breath noise.
 Replace with a real recording when there is one.
 """
 import math
@@ -62,6 +62,23 @@ def release(seconds=1.6):
     return [v / peak * 0.85 for v in out]
 
 
+def piccolo(seconds=0.45):
+    """Piccolo: a shrill, breathy note that bends up into pitch and rings off: the resonant piccolo's shot."""
+    random.seed(23)
+    n = int(RATE * seconds)
+    out, phase, noise = [], 0.0, 0.0
+    for k in range(n):
+        t = k / RATE
+        env = min(1.0, t / 0.015) * math.exp(-3.5 * max(0.0, t - 0.08))
+        f = 2093 * (1 - 0.04 * math.exp(-t / 0.03)) * (1 + 0.006 * math.sin(2 * math.pi * 6.5 * t))
+        phase += 2 * math.pi * f / RATE
+        noise = 0.6 * noise + 0.4 * random.uniform(-1, 1)
+        breath = 0.25 * math.exp(-t / 0.05) + 0.06
+        out.append(env * (0.75 * math.sin(phase) + 0.12 * math.sin(2 * phase) + 0.08 * math.sin(3 * phase) + breath * noise))
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.8 for v in out]
+
+
 def write_wav(path, samples):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
@@ -75,3 +92,4 @@ if __name__ == "__main__":
     write_wav(os.path.join(ROOT, "Sounds", "HP", "EffigyWail.wav"), wail())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "RiteStart.wav"), drone())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "SoulRelease.wav"), release())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Piccolo.wav"), piccolo())

@@ -67,6 +67,7 @@ The design record for the mod: what's built, what's decided, and everything plan
 | Soul dreadnoughts (4.9) | Superheavy mech on the centurion's body and art (tinted placeholder), gestated around a filled soul lattice; runs on a soul core of essence (60, ~8 a day) fed by haulers, no mech energy; shuts down when dry. |
 | CE | Soul guns fire CE laser beams on shared soul charges (one ammo, per-gun ammo sets). Soul-charged variants of 11 CE calibres used by vanilla guns. CE stats for scythe, guns, soulsteel. |
 | Hellforged (23 Oct) | Corrupted essence now has uses: gore axe, skull maul and blood blade (Metallic stuff + corrupted essence at the bone altar; `CorruptingExtension` hits, `BloodTitheExtension` bloodrage on kills, cut ghosts), black ichor (berserker combat drug, adds soul corruption per dose), a craftable cursed idol, and CE hellfire charges (a second ammo for every soul gun, `HP_HellfireBlast`, red beams, +25% damage, corrupting). `Hellforged.cs`. Placeholder sprites. |
+| Sonic weapons, first instrument (4.37, 5 Dec) | Resonant piccolo: hits build high resonance (`Sonic.cs`), pulsing once a second through ears, eyes, brain; armour ignored; quality × Artistic sets the speed, Legendary + Artistic 20 instant; deaf before the first note immune. Earplugs (−50%) and ear defenders (−80%) on a new `HP_Ears` layer through `HP_SonicProtection`. CE patch, no ammo. Placeholder art and sound. Untested. |
 
 ---
 
@@ -606,6 +607,38 @@ What to do with a bound vessel (4.30) besides recipes and smashing.
 - **Free salt:** if salt is effectively infinite, none of the costs above bite. Its source must be slow or limited.
 - **Ghost-proofing everything:** fine to allow (ghosts are 1 in 100); don't balance around it.
 - **Capture gun:** non-lethal downing is close to vanilla blunt weapons, so not a new exploit; pain-immune targets (demons, thralls, Profaned) shrug off the pain part.
+
+### 4.37 Sonic weapons: music that kills (decided 5 Dec 2026)
+Inspired by the music-daemons that unmake people with sound. Our own cult, no Games Workshop names. **No Royalty needed**: everything scales from the base-game Artistic skill.
+
+**Resonance, not damage on impact**
+- A hit does no wound. It adds **resonance** (one hediff per frequency) to the target. While a player keeps hitting, the resonance pulses once a second and tears at the body in that frequency's order. Stop playing and it fades.
+- Armour does nothing: sound goes round it. The worker never calls armour code (vanilla or CE).
+- One `HediffComp` check a second, only on someone being played at; it removes itself when the resonance fades. No other ticking.
+
+**Instrument = what it eats (the chain is XML, on the resonance hediff)**
+| Instrument | Frequency | Eats, in order |
+|---|---|---|
+| Piccolo / flute | high | ears, then eyes, then the brain |
+| Violin / strings | upper-mid | nerves and brain: confusion, then mental breaks |
+| Guitar | mid | lungs |
+| Drums | low-mid | heart: arrhythmia, then arrest |
+| Tuba | low | the skull: pressure builds until the head bursts |
+
+**Speed: quality and the player's Artistic skill**
+- How much resonance each hit adds = base × quality factor × skill factor × (1 − the target's sonic protection). Awful instruments in weak hands barely tickle; Normal quality with a decent player kills in roughly ten seconds of playing; Masterwork with high skill in a few.
+- **Legendary instrument + Artistic 20 = instant**: the chain's last part goes at once (for the tuba, the head pops).
+- Playing gives Artistic experience.
+
+**Counters**
+- **Deaf before the first note = immune.** Resonance can't take hold in someone who can't hear the opening note. Once it has, losing the ears (the piccolo's first course) doesn't save them.
+- **Earplugs** (crafting spot, cloth: −50% resonance) and **ear defenders** (smithy, steel and cloth: −80%). A new ear apparel layer, so they never clash with helmets, goggles or masks; one or the other.
+
+**Build order**
+1. Piccolo, the resonance system, earplugs and ear defenders (vanilla and CE). **Done 5 Dec 2026, untested in game.**
+2. Tuba (head burst, blood and bone filth), guitar, drums, violin: XML on the same system.
+3. Cone attacks for the big instruments, harmonics (several players on one target multiply), a war organ turret, a throat implant, the crescendo bomb.
+4. Ties to the rest of the mod: disintegrated victims leave soul essence; sonic weapons as a cult tool that spills corruption; optional Royalty extra (playing an instrument charges the next attack).
 
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
