@@ -16,13 +16,13 @@
     <statBases>
       <MarketValue>190</MarketValue>
       <Mass>50</Mass>
-      <StuffPower_Armor_Sharp>1.125</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.5625</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.75</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>1.35</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.675</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.9</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.2</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.2</BluntDamageMultiplier>
+      <SharpDamageMultiplier>1.4</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.4</BluntDamageMultiplier>
     </statBases>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -46,7 +46,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>1.5</MaxHitPoints>
+        <MaxHitPoints>2</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0.4</Flammability>
       </statFactors>
@@ -70,13 +70,13 @@
     <statBases>
       <MarketValue>19000</MarketValue>
       <Mass>5000</Mass>
-      <StuffPower_Armor_Sharp>1.4062</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.7031</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.9375</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>2.025</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.0125</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.35</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.44</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.44</BluntDamageMultiplier>
+      <SharpDamageMultiplier>1.96</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.96</BluntDamageMultiplier>
     </statBases>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -100,7 +100,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>2.25</MaxHitPoints>
+        <MaxHitPoints>4</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0.4</Flammability>
       </statFactors>
@@ -124,13 +124,13 @@
     <statBases>
       <MarketValue>1900000</MarketValue>
       <Mass>500000</Mass>
-      <StuffPower_Armor_Sharp>1.7578</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.8789</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>1.1719</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>3.0375</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.5188</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>2.025</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.728</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.728</BluntDamageMultiplier>
+      <SharpDamageMultiplier>2.744</SharpDamageMultiplier>
+      <BluntDamageMultiplier>2.744</BluntDamageMultiplier>
     </statBases>
     <useHitPoints>false</useHitPoints>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -154,7 +154,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>3.375</MaxHitPoints>
+        <MaxHitPoints>8</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0.4</Flammability>
       </statFactors>
@@ -373,13 +373,13 @@
     <statBases>
       <MarketValue>900</MarketValue>
       <Mass>25</Mass>
-      <StuffPower_Armor_Sharp>1.425</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.6875</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.8125</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>1.71</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.825</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.975</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.32</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.08</BluntDamageMultiplier>
+      <SharpDamageMultiplier>1.54</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.26</BluntDamageMultiplier>
     </statBases>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -400,7 +400,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>4.2</MaxHitPoints>
+        <MaxHitPoints>5.6</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0</Flammability>
         <WorkToMake>2.2</WorkToMake>
@@ -429,13 +429,13 @@
     <statBases>
       <MarketValue>90000</MarketValue>
       <Mass>2500</Mass>
-      <StuffPower_Armor_Sharp>1.7812</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.8594</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>1.0156</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>2.565</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.2375</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.4625</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.584</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.296</BluntDamageMultiplier>
+      <SharpDamageMultiplier>2.156</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.764</BluntDamageMultiplier>
     </statBases>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -456,7 +456,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>6.3</MaxHitPoints>
+        <MaxHitPoints>11.2</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0</Flammability>
         <WorkToMake>2.2</WorkToMake>
@@ -485,13 +485,13 @@
     <statBases>
       <MarketValue>9000000</MarketValue>
       <Mass>250000</Mass>
-      <StuffPower_Armor_Sharp>2.2266</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>1.0742</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>1.2695</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>3.8475</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.8563</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>2.1938</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>1.9008</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.5552</BluntDamageMultiplier>
+      <SharpDamageMultiplier>3.0184</SharpDamageMultiplier>
+      <BluntDamageMultiplier>2.4696</BluntDamageMultiplier>
     </statBases>
     <thingCategories>
       <li>ResourcesRaw</li>
@@ -512,7 +512,7 @@
       <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Metal</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>9.45</MaxHitPoints>
+        <MaxHitPoints>22.4</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>0</Flammability>
         <WorkToMake>2.2</WorkToMake>
@@ -736,13 +736,13 @@
       <Mass>40</Mass>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>0.5</DeteriorationRate>
-      <StuffPower_Armor_Sharp>0.675</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.675</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.5</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>0.81</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.81</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.6</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>4</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>0.48</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.08</BluntDamageMultiplier>
+      <SharpDamageMultiplier>0.56</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.26</BluntDamageMultiplier>
     </statBases>
     <burnableByRecipe>true</burnableByRecipe>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -761,7 +761,7 @@
       <soundMeleeHitBlunt>MeleeHit_Wood</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Wood</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>0.975</MaxHitPoints>
+        <MaxHitPoints>1.3</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>1</Flammability>
         <WorkToMake>0.7</WorkToMake>
@@ -815,13 +815,13 @@
       <Mass>4000</Mass>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>0.5</DeteriorationRate>
-      <StuffPower_Armor_Sharp>0.8438</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>0.8438</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.625</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>1.215</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.215</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.9</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>4</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>0.576</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.296</BluntDamageMultiplier>
+      <SharpDamageMultiplier>0.784</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.764</BluntDamageMultiplier>
     </statBases>
     <burnableByRecipe>true</burnableByRecipe>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -840,7 +840,7 @@
       <soundMeleeHitBlunt>MeleeHit_Wood</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Wood</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>1.4625</MaxHitPoints>
+        <MaxHitPoints>2.6</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>1</Flammability>
         <WorkToMake>0.7</WorkToMake>
@@ -894,13 +894,13 @@
       <Mass>400000</Mass>
       <Flammability>1.0</Flammability>
       <DeteriorationRate>0.5</DeteriorationRate>
-      <StuffPower_Armor_Sharp>1.0547</StuffPower_Armor_Sharp>
-      <StuffPower_Armor_Blunt>1.0547</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.7812</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Sharp>1.8225</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>1.8225</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>1.35</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>8</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>4</StuffPower_Insulation_Heat>
-      <SharpDamageMultiplier>0.6912</SharpDamageMultiplier>
-      <BluntDamageMultiplier>1.5552</BluntDamageMultiplier>
+      <SharpDamageMultiplier>1.0976</SharpDamageMultiplier>
+      <BluntDamageMultiplier>2.4696</BluntDamageMultiplier>
     </statBases>
     <burnableByRecipe>true</burnableByRecipe>
     <healthAffectsPrice>false</healthAffectsPrice>
@@ -919,7 +919,7 @@
       <soundMeleeHitBlunt>MeleeHit_Wood</soundMeleeHitBlunt>
       <soundImpactMelee>Pawn_Melee_Punch_HitBuilding_Wood</soundImpactMelee>
       <statFactors>
-        <MaxHitPoints>2.1938</MaxHitPoints>
+        <MaxHitPoints>5.2</MaxHitPoints>
         <Beauty>1</Beauty>
         <Flammability>1</Flammability>
         <WorkToMake>0.7</WorkToMake>
@@ -1158,9 +1158,9 @@
       <color>(215, 215, 230)</color>
     </graphicData>
     <statBases>
-      <StuffPower_Armor_Sharp>0.45</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Sharp>0.54</StuffPower_Armor_Sharp>
       <StuffPower_Armor_Blunt>0</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.225</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Heat>0.27</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>18</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>18</StuffPower_Insulation_Heat>
       <MaxHitPoints>80</MaxHitPoints>
@@ -1176,6 +1176,7 @@
       <statFactors>
         <Flammability>1.2</Flammability>
         <Beauty>1</Beauty>
+        <MaxHitPoints>2</MaxHitPoints>
       </statFactors>
       <categories>
         <li>Fabric</li>
@@ -1224,9 +1225,9 @@
       <color>(185, 185, 215)</color>
     </graphicData>
     <statBases>
-      <StuffPower_Armor_Sharp>0.5625</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Sharp>0.81</StuffPower_Armor_Sharp>
       <StuffPower_Armor_Blunt>0</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.2812</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Heat>0.405</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>18</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>18</StuffPower_Insulation_Heat>
       <MaxHitPoints>80</MaxHitPoints>
@@ -1242,6 +1243,7 @@
       <statFactors>
         <Flammability>1.2</Flammability>
         <Beauty>1</Beauty>
+        <MaxHitPoints>4</MaxHitPoints>
       </statFactors>
       <categories>
         <li>Fabric</li>
@@ -1290,9 +1292,9 @@
       <color>(160, 150, 205)</color>
     </graphicData>
     <statBases>
-      <StuffPower_Armor_Sharp>0.7031</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Sharp>1.215</StuffPower_Armor_Sharp>
       <StuffPower_Armor_Blunt>0</StuffPower_Armor_Blunt>
-      <StuffPower_Armor_Heat>0.3516</StuffPower_Armor_Heat>
+      <StuffPower_Armor_Heat>0.6075</StuffPower_Armor_Heat>
       <StuffPower_Insulation_Cold>18</StuffPower_Insulation_Cold>
       <StuffPower_Insulation_Heat>18</StuffPower_Insulation_Heat>
       <MaxHitPoints>80</MaxHitPoints>
@@ -1308,6 +1310,7 @@
       <statFactors>
         <Flammability>1.2</Flammability>
         <Beauty>1</Beauty>
+        <MaxHitPoints>8</MaxHitPoints>
       </statFactors>
       <categories>
         <li>Fabric</li>

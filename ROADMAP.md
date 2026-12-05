@@ -647,7 +647,7 @@ Was planned as its own mod (Oct 2026); Aaron moved it into Hollow Pawns. The poi
 - **100 of one tier = 1 of the next.** Tiers II, III and IV (1,000,000 of the base). Steel, plasteel, wood and cloth first; more bases are one line in the generator's table.
 - **Þjappa compactor** (3x1, 900 W, after *Compression*: Electricity + Smithing) compresses and breaks back down. Tiers III and IV need *Deep compression* (after Fabrication).
 - **Value and mass are conserved** (x100 per tier), so compressing is never free money or free hauling and colony wealth doesn't jump.
-- **Better stuff:** per tier, armour powers x1.25, sharp/blunt damage x1.2, hit points x1.5. Gear made from it costs the same count, so a steel II helmet is 4,000 steel's worth.
+- **Better stuff:** per tier, armour powers x1.5, sharp/blunt damage x1.4, hit points x2, compounding (buffed 5 Dec 2026 from x1.25/x1.2/x1.5: Aaron wanted tier IV to feel worth a million steel). Steel IV: sharp armour 3.04, blunt 1.52, heat 2.03, damage x2.74, hit points x8. Gear made from it costs the same count, so a steel II helmet is 4,000 steel's worth.
 - **Anti-exploit:** tiers are never smeltable (looted or scrapped tier gear can't be smelted into a fortune), never deep-drilled, never randomly generated, never stocked by traders.
 - Generated from the game's own defs by `Source/tools/gen_compressed.py`.
 

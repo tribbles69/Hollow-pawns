@@ -294,7 +294,7 @@ Five instruments (smithy, after Soul weaponry). A hit does no wound: it builds *
 
 ### Þjappa: compressed materials (4.38)
 - **Þjappa compactor** (after *Compression*: Electricity + Smithing). Presses 100 steel, plasteel, wood or cloth into 1 of the next tier, and breaks it back down. Tiers **II**, then **III and IV** after *Deep compression* (Fabrication).
-- Gear and buildings made from a higher tier are tougher (armour x1.25, hit points x1.5 per tier) and hit harder (x1.2).
+- Gear and buildings made from a higher tier are much tougher (armour x1.5, hit points x2 per tier) and hit harder (x1.4), compounding: steel IV has x3.4 armour, x8 hit points and x2.7 damage.
 - Value and weight are conserved, so compressing doesn't change your wealth. Tier materials can't be smelted, so tier gear can't be turned back into steel that way.
 - **Raiders use it too.** Raids of 1000+ points spend up to 30% of their points on compressed gear instead of more bodies: fewer raiders, tougher kit, loot worth what they gave up.
 

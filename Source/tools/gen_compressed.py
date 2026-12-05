@@ -8,7 +8,8 @@ Defs/HP_Compressed.xml. Never hand-edit that file: change the tables here and re
 
 Per tier above the base (k = 1, 2, 3):
   - market value and mass x100^k (a unit really is 100^k of the base: no free money, no free hauling);
-  - stuff armour powers x1.25^k, sharp/blunt damage multipliers x1.2^k, hit point factor x1.5^k;
+  - stuff armour powers x1.5^k, sharp/blunt damage multipliers x1.4^k, hit point factor x2^k
+    (buffed 5 Dec 2026: tier IV has to feel worth a million steel);
   - never deep-drilled, never generated (commonality 0), never stocked by traders (Sellable only),
     never smeltable (so looted or scrapped tier gear can't be smelted into a fortune).
 """
@@ -21,6 +22,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "Defs", "HP_Compressed.xml")
 
 RATIO = 100
+ARMOUR = 1.5      # per tier, compounding
+DAMAGE = 1.4
+HITPOINTS = 2.0
 TIERS = [2, 3, 4]
 NUMERALS = {2: "II", 3: "III", 4: "IV"}
 
@@ -103,9 +107,9 @@ def make_tier(src, base, tier):
         scale(sb, "MarketValue", RATIO ** k)
         scale(sb, "Mass", RATIO ** k)
         for s in ARMOUR_STATS:
-            scale(sb, s, 1.25 ** k)
+            scale(sb, s, ARMOUR ** k)
         for s in DAMAGE_STATS:
-            scale(sb, s, 1.2 ** k)
+            scale(sb, s, DAMAGE ** k)
     set_text(el, "smeltable", "false")
     set_text(el, "tradeability", "Sellable")
     set_text(el, "generateCommonality", "0")
@@ -115,8 +119,12 @@ def make_tier(src, base, tier):
         set_text(sp, "color", "(%d, %d, %d)" % BASES[base][tier])
         set_text(sp, "canSuggestUseDefaultStuff", "false")
         sf = sp.find("statFactors")
-        if sf is not None:
-            scale(sf, "MaxHitPoints", 1.5 ** k)
+        if sf is None:
+            sf = ET.SubElement(sp, "statFactors")
+        if sf.find("MaxHitPoints") is None:
+            # an absent factor means x1 (cloth): add it so the tier bonus still applies
+            ET.SubElement(sf, "MaxHitPoints").text = "1"
+        scale(sf, "MaxHitPoints", HITPOINTS ** k)
     return el
 
 
