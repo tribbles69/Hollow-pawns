@@ -15,9 +15,9 @@
       <li>Electricity</li>
       <li>Smithing</li>
     </prerequisites>
-    <!-- Placeholder position on the Main tab; move it if it overlaps something in your load order. -->
-    <researchViewX>7.00</researchViewX>
-    <researchViewY>6.50</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>4.40</researchViewY>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -30,8 +30,9 @@
       <li>HP_Compression</li>
       <li>Fabrication</li>
     </prerequisites>
-    <researchViewX>12.00</researchViewX>
-    <researchViewY>6.50</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>4.40</researchViewY>
   </ResearchProjectDef>
 
   <ThingDef ParentName="BenchBase">

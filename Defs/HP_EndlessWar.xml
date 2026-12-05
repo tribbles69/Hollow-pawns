@@ -338,8 +338,9 @@
     <prerequisites>
       <li>HP_SoulExtraction</li>
     </prerequisites>
-    <researchViewX>11.00</researchViewX>
-    <researchViewY>6.10</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>1.60</researchViewY>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -352,8 +353,9 @@
       <li>HP_SoulExtraction</li>
       <li>Machining</li>
     </prerequisites>
-    <researchViewX>12.00</researchViewX>
-    <researchViewY>5.50</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
   </ResearchProjectDef>
 
   <!-- ===================== Corpse grinder (4.31) ===================== -->

@@ -201,8 +201,9 @@
       <li>HP_SoulExtraction</li>
       <li>MicroelectronicsBasics</li>
     </prerequisites>
-    <researchViewX>10.00</researchViewX>
-    <researchViewY>5.50</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>0.80</researchViewY>
   </ResearchProjectDef>
 
   <ResearchProjectDef>
@@ -215,8 +216,9 @@
       <li>HP_SoulPress</li>
       <li>Fabrication</li>
     </prerequisites>
-    <researchViewX>17.00</researchViewX>
-    <researchViewY>6.10</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>0.80</researchViewY>
   </ResearchProjectDef>
 
   <!-- ===================== Vessels (4.30) =====================

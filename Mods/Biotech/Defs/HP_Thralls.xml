@@ -128,8 +128,9 @@
     <prerequisites>
       <li>HP_SoulExtraction</li>
     </prerequisites>
-    <researchViewX>10.00</researchViewX>
-    <researchViewY>6.10</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>3.20</researchViewY>
   </ResearchProjectDef>
 
   <ThingDef ParentName="BuildingBase">
