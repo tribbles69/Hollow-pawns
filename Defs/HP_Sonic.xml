@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===================== Sonic weapons (4.37) =====================
+  <!-- ===================== Sonic weapons (4.38) =====================
        A sonic hit does no wound: it builds resonance, which pulses once a second and tears through
        its frequency's chain of body parts (Sonic.cs). Armour does nothing. Quality and the player's
        Artistic skill set the speed; Legendary + Artistic 20 is instant. Deaf before the first note =

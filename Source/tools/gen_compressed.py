@@ -1,4 +1,4 @@
-"""Þjappa: compressed material tiers (ROADMAP 4.38).
+"""Þjappa: compressed material tiers (ROADMAP 4.39).
 
 Usage:  python3 Source/tools/gen_compressed.py <RimWorld Data dir>
 

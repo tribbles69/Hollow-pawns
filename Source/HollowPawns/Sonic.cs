@@ -6,7 +6,7 @@ using Verse.Sound;
 
 namespace HollowPawns
 {
-    // ===================== Sonic weapons (ROADMAP 4.37) =====================
+    // ===================== Sonic weapons (ROADMAP 4.38) =====================
     // A sonic hit does no wound. It adds resonance (one hediff per frequency) to the target; while
     // someone keeps playing at them, the resonance pulses once a second and tears through that
     // frequency's chain of body parts. Armour is never consulted. Quality and the player's Artistic

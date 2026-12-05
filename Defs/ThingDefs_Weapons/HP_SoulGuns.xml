@@ -51,6 +51,9 @@
         <defaultProjectile>HP_Bolt_Vesper</defaultProjectile>
         <warmupTime>0.3</warmupTime>
         <range>25.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>1</burstShotCount>
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
@@ -145,6 +148,9 @@
         <defaultProjectile>HP_Bolt_Whisper</defaultProjectile>
         <warmupTime>0.6</warmupTime>
         <range>21.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>4</burstShotCount>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
         <soundCast>Shot_ChargeRifle</soundCast>
@@ -240,6 +246,9 @@
         <defaultProjectile>HP_Bolt_Dirge</defaultProjectile>
         <warmupTime>1.0</warmupTime>
         <range>30.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>3</burstShotCount>
         <ticksBetweenBurstShots>8</ticksBetweenBurstShots>
         <soundCast>Shot_ChargeRifle</soundCast>
@@ -335,6 +344,9 @@
         <defaultProjectile>HP_Bolt_Requiem</defaultProjectile>
         <warmupTime>1.3</warmupTime>
         <range>38.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>1</burstShotCount>
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
@@ -429,6 +441,9 @@
         <defaultProjectile>HP_Bolt_LastRites</defaultProjectile>
         <warmupTime>3.0</warmupTime>
         <range>45.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>1</burstShotCount>
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
@@ -523,6 +538,9 @@
         <defaultProjectile>HP_Bolt_Litany</defaultProjectile>
         <warmupTime>1.8</warmupTime>
         <range>26.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>6</burstShotCount>
         <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
         <soundCast>Shot_ChargeRifle</soundCast>
@@ -618,6 +636,9 @@
         <defaultProjectile>HP_Bolt_Wake</defaultProjectile>
         <warmupTime>0.9</warmupTime>
         <range>15.9</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>1</burstShotCount>
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>

@@ -161,6 +161,9 @@ def vanilla():
         <defaultProjectile>HP_Bolt_{k}</defaultProjectile>
         <warmupTime>{g['warmup']}</warmupTime>
         <range>{g['range']}</range>
+        <!-- The bolt is a Projectile_Explosive, and vanilla wants explosive projectiles to have a forced miss.
+             0.9 reaches no other cell, so it never actually throws a shot wide. -->
+        <forcedMissRadius>0.9</forcedMissRadius>
         <burstShotCount>{g['burst']}</burstShotCount>{burst_tbb}
         <soundCast>Shot_ChargeRifle</soundCast>
         <soundCastTail>GunTail_Medium</soundCastTail>
