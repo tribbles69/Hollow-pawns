@@ -958,6 +958,25 @@ def sonic_note():
         (ring(32, 32, 8, 2.4), WHITE, 0.95),
     ]
 
+
+# ---------- Þjappa compactor (4.38) ----------
+
+def compactor():
+    """A 3x1 hydraulic press seen from above: steel bed, two rams, a glowing pressure plate."""
+    return [
+        (rrect(128, 64, 124, 56, 8), METAL_DARK, 1.0),
+        (rrect(128, 64, 116, 48, 6), METAL, 1.0),
+        (rrect(128, 64, 56, 36, 4), (70, 74, 82), 1.0),
+        (rrect(128, 64, 48, 28, 3), (150, 160, 175), 1.0),
+        ("glow", 128, 64, 40, EMBER, 0.35),
+        (circle(40, 64, 26), METAL_DARK, 1.0),
+        (circle(40, 64, 18), (140, 145, 155), 1.0),
+        (circle(216, 64, 26), METAL_DARK, 1.0),
+        (circle(216, 64, 18), (140, 145, 155), 1.0),
+        (rrect(128, 18, 100, 4, 2), (200, 170, 60), 1.0),
+        (rrect(128, 110, 100, 4, 2), (200, 170, 60), 1.0),
+    ]
+
 if __name__ == "__main__":
     tx = os.path.join(ROOT, "Textures")
     t = os.path.join(tx, "Things")
@@ -1042,3 +1061,5 @@ if __name__ == "__main__":
     write_png(os.path.join(i, "Equipment", "HP_Earplugs.png"), render(128, earplugs()))
     write_png(os.path.join(i, "Equipment", "HP_EarDefenders.png"), render(128, ear_defenders()))
     write_png(os.path.join(t, "Projectile", "HP_SonicNote.png"), render(64, sonic_note()))
+    # Þjappa compactor (4.38)
+    write_png(os.path.join(b, "HP_Compactor.png"), render(256, compactor(), 128))

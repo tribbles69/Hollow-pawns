@@ -287,6 +287,11 @@ At zero the eater starves (*soul starvation*) and dies in about two days unless 
 - **Earplugs** (crafting spot, 5 cloth: −50%) and **ear defenders** (smithy, 15 steel and 10 cloth: −80%) on their own ear layer, so they never clash with helmets, goggles or masks.
 - Under CE the piccolo needs no ammo. Placeholder art and a generated piccolo note sound.
 
+### Þjappa: compressed materials (4.38)
+- **Þjappa compactor** (after *Compression*: Electricity + Smithing). Presses 100 steel, plasteel, wood or cloth into 1 of the next tier, and breaks it back down. Tiers **II**, then **III and IV** after *Deep compression* (Fabrication).
+- Gear and buildings made from a higher tier are tougher (armour x1.25, hit points x1.5 per tier) and hit harder (x1.2).
+- Value and weight are conserved, so compressing doesn't change your wealth. Tier materials can't be smelted, so tier gear can't be turned back into steel that way.
+
 ### Combat Extended (only loads with CE)
 Lives in `Mods/CombatExtended`, wired up in `LoadFolders.xml`.
 - **Soul guns fire beams.** Like CE's own lasers: one shared **soul charge** ammo (100 from 6 soulsteel + 4 essence, so about 200 shots per corpse), and each gun maps it to its own beam with its own damage and penetration, plus a one-cell soul blast on impact.
@@ -477,6 +482,8 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - v0.5, unverified until tested in game: `HediffDef.preventsDeath` (no vanilla XML uses it; the game code reads it in `ShouldBeDead`/`CheckForStateChange`), the soul jar surviving minify and save/load, and the soul broker caravan patch on the abstract `OutlanderFactionBase`.
 
 - Sonic weapons (5 Dec 2026), unbuilt and untested: **the DLL in the repo does not include `Sonic.cs` yet; build before loading** or every sonic def errors. Written from memory: the `InjuryBase` parent and its tend-duration labels; a new `ApparelLayerDef` (`HP_Ears`) with only `drawOrder` and apparel with no worn graphic on it; `UpperHead` covering the ears; the body part defs `Ear`, `Eye`, `Brain`; a `DamageDef` with no `armorCategory` skipping armour in vanilla and under CE (CE's armour runs inside `DamageWorker_AddInjury`, which the sonic hit never reaches); a CE gun with no `AmmoUser` built on `BaseBulletCE`; `TakeDamage` from inside a hediff comp tick (vanilla's `HediffComp_DamageBrain` does the same). The timing numbers (build 0.15 a hit, 6 damage a pulse at severity 1) are first guesses: Normal quality with Artistic 8 should take roughly ten seconds of playing to kill.
+
+- Þjappa (5 Dec 2026), checked by `gen_compressed.py` against the 1.7 game files but not loaded: tinting the vanilla `Graphic_StackCount` resource sprites through `graphicData` `color`; research positions (7, 6.5) and (12, 6.5) on the Main tab not checked for overlaps; a 100-count ingredient bill on a stack limit of 75 (pawns should fetch two stacks).
 
 If any of these is wrong, the log will name it.
 
