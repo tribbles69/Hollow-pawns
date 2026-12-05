@@ -21,6 +21,8 @@ namespace HollowPawns
         public static DamageDef HP_SoulBlast;
         public static DamageDef HP_SoulBurst;
         public static DamageDef HP_HellfireBlast;
+        public static DamageDef HP_SonicRupture;
+        public static StatDef HP_SonicProtection;
         public static HediffDef HP_Bloodrage;
         public static TaleDef HP_SoulBound;
         public static TaleDef HP_VengeanceTaken;

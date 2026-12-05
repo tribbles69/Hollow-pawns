@@ -1,6 +1,6 @@
 """Placeholder sounds. Run from anywhere; writes into the mod's Sounds/ folder.
 
-HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. A falling, wavering voice-like tone with breath noise.
+HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav, Violin.wav, Guitar.wav, Drums.wav, Tuba.wav: the sonic instruments' shots. A falling, wavering voice-like tone with breath noise.
 Replace with a real recording when there is one.
 """
 import math
@@ -62,6 +62,89 @@ def release(seconds=1.6):
     return [v / peak * 0.85 for v in out]
 
 
+def piccolo(seconds=0.45):
+    """Piccolo: a shrill, breathy note that bends up into pitch and rings off: the resonant piccolo's shot."""
+    random.seed(23)
+    n = int(RATE * seconds)
+    out, phase, noise = [], 0.0, 0.0
+    for k in range(n):
+        t = k / RATE
+        env = min(1.0, t / 0.015) * math.exp(-3.5 * max(0.0, t - 0.08))
+        f = 2093 * (1 - 0.04 * math.exp(-t / 0.03)) * (1 + 0.006 * math.sin(2 * math.pi * 6.5 * t))
+        phase += 2 * math.pi * f / RATE
+        noise = 0.6 * noise + 0.4 * random.uniform(-1, 1)
+        breath = 0.25 * math.exp(-t / 0.05) + 0.06
+        out.append(env * (0.75 * math.sin(phase) + 0.12 * math.sin(2 * phase) + 0.08 * math.sin(3 * phase) + breath * noise))
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.8 for v in out]
+
+
+def bowed(seconds=0.6):
+    """Violin: a bowed note, sawtooth-ish with bow noise and a nervous vibrato."""
+    random.seed(29)
+    n = int(RATE * seconds)
+    out, phase, noise = [], 0.0, 0.0
+    for k in range(n):
+        t = k / RATE
+        env = min(1.0, t / 0.06) * min(1.0, (seconds - t) / 0.2)
+        f = 659 * (1 + 0.012 * math.sin(2 * math.pi * 7 * t))
+        phase += 2 * math.pi * f / RATE
+        saw = sum(math.sin(h * phase) / h for h in range(1, 9))
+        noise = 0.5 * noise + 0.5 * random.uniform(-1, 1)
+        out.append(env * (0.6 * saw + 0.12 * noise))
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.8 for v in out]
+
+
+def plucked(seconds=0.9):
+    """Guitar: a Karplus-Strong power chord (root and fifth), slightly overdriven."""
+    random.seed(31)
+    n = int(RATE * seconds)
+    out = [0.0] * n
+    for f in (110.0, 165.0, 220.0):
+        period = int(RATE / f)
+        buf = [random.uniform(-1, 1) for _ in range(period)]
+        for k in range(n):
+            v = buf[k % period]
+            buf[k % period] = 0.996 * 0.5 * (v + buf[(k + 1) % period])
+            out[k] += v
+    out = [math.tanh(1.8 * v) for v in out]
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.8 for v in out]
+
+
+def drum(seconds=0.7):
+    """War drum: a deep pitched thump with a skin slap."""
+    random.seed(37)
+    n = int(RATE * seconds)
+    out, phase = [], 0.0
+    for k in range(n):
+        t = k / RATE
+        f = 55 + 70 * math.exp(-t / 0.04)
+        phase += 2 * math.pi * f / RATE
+        body = math.sin(phase) * math.exp(-t / 0.22)
+        slap = random.uniform(-1, 1) * math.exp(-t / 0.015) * 0.5
+        out.append(body + slap)
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.85 for v in out]
+
+
+def brass(seconds=1.0):
+    """Tuba: a low, buzzing brass note that swells, with a sub-bass undertone."""
+    n = int(RATE * seconds)
+    out, phase = [], 0.0
+    for k in range(n):
+        t = k / RATE
+        env = min(1.0, t / 0.12) * min(1.0, (seconds - t) / 0.25)
+        f = 58 * (1 + 0.03 * math.exp(-t / 0.05))
+        phase += 2 * math.pi * f / RATE
+        s = sum(math.sin(h * phase) * (0.9 ** h) for h in range(1, 12))
+        sub = 0.6 * math.sin(0.5 * phase)
+        out.append(env * math.tanh(0.8 * (s + sub)))
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.85 for v in out]
+
+
 def write_wav(path, samples):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
@@ -75,3 +158,8 @@ if __name__ == "__main__":
     write_wav(os.path.join(ROOT, "Sounds", "HP", "EffigyWail.wav"), wail())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "RiteStart.wav"), drone())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "SoulRelease.wav"), release())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Piccolo.wav"), piccolo())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Violin.wav"), bowed())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Guitar.wav"), plucked())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Drums.wav"), drum())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Tuba.wav"), brass())

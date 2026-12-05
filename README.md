@@ -280,6 +280,24 @@ At zero the eater starves (*soul starvation*) and dies in about two days unless 
 ### Soul dreadnoughts (Biotech)
 **Gestate soul dreadnought** at the large mech gestator (research *Ultra mechtech* and *Soul lattice*): 250 soulsteel, 100 plasteel, 2 advanced components, 60 essence and a **filled soul lattice** as its core. A centurion-class war mech (shield bubble, point-defence turret, tougher armour) that runs on **essence, not mech energy**: its soul core holds 60 and burns about 8 a day. Haulers bring it essence when it's under half; if it runs dry it shuts down until fed. Placeholder art: the centurion, tinted.
 
+### Sonic weapons (4.37)
+Five instruments (smithy, after Soul weaponry). A hit does no wound: it builds **resonance**, which pulses once a second while the playing keeps up and tears through that instrument's targets. Armour does nothing. Stop playing and it fades.
+- **Resonant piccolo** (high): ears, then eyes, then the brain.
+- **Resonant violin** (upper): the brain, and while it shrieks there's a chance each second of a psychotic wander.
+- **Resonant guitar** (mid): the lungs.
+- **Resonant war drum** (low): the heart.
+- **Resonant tuba** (subsonic, short range): the skull, then the head bursts.
+- Speed comes from the instrument's **quality** and the player's **Artistic** skill (no Royalty needed). Playing gives Artistic experience. **Legendary + Artistic 20 kills with one note.**
+- **Deaf before the first note = immune.** Once it has taken hold, losing the ears doesn't save them.
+- **Earplugs** (crafting spot, 5 cloth: -50%) and **ear defenders** (smithy, 15 steel and 10 cloth: -80%) on their own ear layer, so they never clash with helmets, goggles or masks.
+- Under CE the instruments need no ammo.
+
+### Þjappa: compressed materials (4.38)
+- **Þjappa compactor** (after *Compression*: Electricity + Smithing). Presses 100 steel, plasteel, wood or cloth into 1 of the next tier, and breaks it back down. Tiers **II**, then **III and IV** after *Deep compression* (Fabrication).
+- Gear and buildings made from a higher tier are tougher (armour x1.25, hit points x1.5 per tier) and hit harder (x1.2).
+- Value and weight are conserved, so compressing doesn't change your wealth. Tier materials can't be smelted, so tier gear can't be turned back into steel that way.
+- **Raiders use it too.** Raids of 1000+ points spend up to 30% of their points on compressed gear instead of more bodies: fewer raiders, tougher kit, loot worth what they gave up.
+
 ### Combat Extended (only loads with CE)
 Lives in `Mods/CombatExtended`, wired up in `LoadFolders.xml`.
 - **Soul guns fire beams.** Like CE's own lasers: one shared **soul charge** ammo (100 from 6 soulsteel + 4 essence, so about 200 shots per corpse), and each gun maps it to its own beam with its own damage and penetration, plus a one-cell soul blast on impact.
@@ -468,6 +486,10 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - v0.7, unverified until tested in game: the rite job (carrying a restrained prisoner and laying them on the altar cell; vanilla `Toils_Haul.StartCarryThing` on a pawn), `Building_CloneVat` re-implementing `IBillGiver.CurrentlyUsableForBills` (vanilla's isn't virtual), `ResurrectionUtility.TryResurrect` on rotted husks, the corruption overlay (`CellBoolDrawer`) and its toggle among the play settings, `DataExposeUtility.LookByteArray` for the corruption grid, thralls generated with a forced xenotype that has `canGenerateAsCombatant` false, CE armour values for the conscript vest and helmet (set by eye below CE's steel flak vest).
 - v0.6, unverified until tested in game: adding a faction to an existing save with `FactionGenerator.NewGeneratedFaction` (it will have no world bases in that save, and Ideology must give it an ideoligion); the storyteller firing an incident whose `baseChance` is 0 through an on/off cycle; demon pawn kinds inheriting from non-abstract vanilla kinds (`ThrasherBase`, `PirateKindBase`, `MercenaryHeavyBase`); `CompProperties_CauseHediff_Apparel` with no body part.
 - v0.5, unverified until tested in game: `HediffDef.preventsDeath` (no vanilla XML uses it; the game code reads it in `ShouldBeDead`/`CheckForStateChange`), the soul jar surviving minify and save/load, and the soul broker caravan patch on the abstract `OutlanderFactionBase`.
+
+- Sonic weapons (5 Dec 2026), built and def-checked but not loaded. Written from memory: the `InjuryBase` parent and its tend-duration labels; a new `ApparelLayerDef` (`HP_Ears`) with only `drawOrder` and apparel with no worn graphic on it; `UpperHead` covering the ears; the body part defs `Ear`, `Eye`, `Brain`; a `DamageDef` with no `armorCategory` skipping armour in vanilla and under CE (CE's armour runs inside `DamageWorker_AddInjury`, which the sonic hit never reaches); a CE gun with no `AmmoUser` built on `BaseBulletCE`; `TakeDamage` from inside a hediff comp tick (vanilla's `HediffComp_DamageBrain` does the same). The timing numbers (build 0.15 a hit, 6 damage a pulse at severity 1) are first guesses: Normal quality with Artistic 8 should take roughly ten seconds of playing to kill. The violin's break uses vanilla `Wander_Psychotic`; the tuba's head burst is the head part destroyed plus blood filth, not an explosion effect.
+
+- Þjappa (5 Dec 2026), checked by `gen_compressed.py` against the 1.7 game files but not loaded: tinting the vanilla `Graphic_StackCount` resource sprites through `graphicData` `color`; research positions (7, 6.5) and (12, 6.5) on the Main tab not checked for overlaps; a 100-count ingredient bill on a stack limit of 75 (pawns should fetch two stacks). Raider gear: the prefix lowering `parms.points` before the lazy `GeneratePawns` iterator reads it, restoring it once the wrapped result is enumerated, and `SetStuffDirect` on generated, unspawned gear (also hits settlement defenders, which are hostile combat groups too).
 
 If any of these is wrong, the log will name it.
 

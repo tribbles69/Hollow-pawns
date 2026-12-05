@@ -1,0 +1,252 @@
+using System.Collections.Generic;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace HollowPawns
+{
+    // ===================== Sonic weapons (ROADMAP 4.37) =====================
+    // A sonic hit does no wound. It adds resonance (one hediff per frequency) to the target; while
+    // someone keeps playing at them, the resonance pulses once a second and tears through that
+    // frequency's chain of body parts. Armour is never consulted. Quality and the player's Artistic
+    // skill set how fast it builds; a Legendary instrument in the hands of an Artistic 20 player
+    // finishes the chain at once. Deaf before the first note = immune. Earplugs and ear defenders
+    // cut the buildup through the HP_SonicProtection stat.
+
+    /// <summary>On a sonic DamageDef: which resonance it builds and how much per hit, before modifiers.</summary>
+    public class SonicExtension : DefModExtension
+    {
+        public HediffDef resonance;
+        /// <summary>Resonance per hit at Normal quality with an Artistic 8 player and no protection.</summary>
+        public float buildPerHit = 0.15f;
+        /// <summary>Artistic experience the player gets per hit.</summary>
+        public float artisticXpPerHit = 25f;
+    }
+
+    /// <summary>The impact: adds resonance and nothing else. Never touches armour, never hurts buildings.</summary>
+    public class DamageWorker_Sonic : DamageWorker
+    {
+        public override DamageResult Apply(DamageInfo dinfo, Thing victim)
+        {
+            DamageResult result = new DamageResult();
+            if (victim is Pawn pawn && !pawn.Dead)
+            {
+                SonicExtension ext = def.GetModExtension<SonicExtension>();
+                if (ext?.resonance != null)
+                {
+                    SonicUtility.Strike(pawn, dinfo.Instigator as Pawn, ext);
+                }
+            }
+            return result;
+        }
+    }
+
+    public static class SonicUtility
+    {
+        public static readonly Color SonicTextColor = new Color(0.95f, 0.6f, 0.95f);
+
+        /// <summary>How much faster each quality builds resonance than Normal.</summary>
+        public static float QualityFactor(QualityCategory q)
+        {
+            switch (q)
+            {
+                case QualityCategory.Awful: return 0.2f;
+                case QualityCategory.Poor: return 0.5f;
+                case QualityCategory.Normal: return 1f;
+                case QualityCategory.Good: return 1.4f;
+                case QualityCategory.Excellent: return 2f;
+                case QualityCategory.Masterwork: return 3f;
+                case QualityCategory.Legendary: return 4.5f;
+                default: return 1f;
+            }
+        }
+
+        /// <summary>0.4 at Artistic 0, 0.88 at 8, 1.6 at 20. Non-humans play at Artistic 5.</summary>
+        public static float SkillFactor(int artistic) => 0.4f + 0.06f * artistic;
+
+        public static void Strike(Pawn victim, Pawn player, SonicExtension ext)
+        {
+            Hediff resonance = victim.health.hediffSet.GetFirstHediffOfDef(ext.resonance);
+            // Resonance can't take hold in someone who can't hear the opening note. Once it has,
+            // losing the ears doesn't save them.
+            if (resonance == null && victim.health.capacities.GetLevel(PawnCapacityDefOf.Hearing) <= 0.05f)
+            {
+                if (victim.Spawned)
+                {
+                    MoteMaker.ThrowText(victim.DrawPos, victim.Map, "Deaf", SonicTextColor);
+                }
+                return;
+            }
+
+            QualityCategory quality = QualityCategory.Normal;
+            if (player?.equipment?.Primary != null)
+            {
+                player.equipment.Primary.TryGetQuality(out quality);
+            }
+            int artistic = player?.skills?.GetSkill(SkillDefOf.Artistic) is SkillRecord skill && !skill.TotallyDisabled ? skill.Level : 5;
+            if (player?.skills != null)
+            {
+                player.skills.Learn(SkillDefOf.Artistic, ext.artisticXpPerHit);
+            }
+
+            HediffComp_Resonance comp;
+            if (resonance == null)
+            {
+                resonance = HediffMaker.MakeHediff(ext.resonance, victim);
+                resonance.Severity = 0.001f;
+                victim.health.AddHediff(resonance);
+            }
+            comp = resonance.TryGetComp<HediffComp_Resonance>();
+            if (comp == null)
+            {
+                return;
+            }
+            comp.Hit(player);
+
+            if (quality == QualityCategory.Legendary && artistic >= 20)
+            {
+                comp.Finale();
+                return;
+            }
+
+            float protection = Mathf.Clamp01(victim.GetStatValue(HP_DefOf.HP_SonicProtection));
+            float build = ext.buildPerHit * QualityFactor(quality) * SkillFactor(artistic) * (1f - protection);
+            resonance.Severity = Mathf.Min(resonance.Severity + build, resonance.def.maxSeverity);
+        }
+    }
+
+    /// <summary>
+    /// The chain this frequency eats, in order, and how hard it bites. The last part is the finale:
+    /// what a Legendary player takes at once (brain for the piccolo, head for the tuba).
+    /// </summary>
+    public class HediffCompProperties_Resonance : HediffCompProperties
+    {
+        public List<BodyPartDef> chain = new List<BodyPartDef>();
+        /// <summary>Rupture damage per one-second pulse at severity 1.</summary>
+        public float damagePerPulse = 6f;
+        /// <summary>Severity lost per second once nobody is playing at them.</summary>
+        public float fadePerSecond = 0.15f;
+        /// <summary>Ticks after the last hit before it starts to fade.</summary>
+        public int holdTicks = 150;
+        /// <summary>Blood sprayed when the finale part goes (the tuba's head burst).</summary>
+        public int finaleFilth = 0;
+        public string finaleText = "Shattered";
+        /// <summary>Chance per pulse, once severity reaches 0.5, of driving them into mentalState (the violin).</summary>
+        public float mentalBreakChance = 0f;
+        public MentalStateDef mentalState;
+
+        public HediffCompProperties_Resonance()
+        {
+            compClass = typeof(HediffComp_Resonance);
+        }
+    }
+
+    public class HediffComp_Resonance : HediffComp
+    {
+        private Pawn player;
+        private int lastHitTick = -99999;
+
+        private HediffCompProperties_Resonance Props => (HediffCompProperties_Resonance)props;
+
+        public void Hit(Pawn by)
+        {
+            if (by != null)
+            {
+                player = by;
+            }
+            lastHitTick = Find.TickManager.TicksGame;
+        }
+
+        public override void CompPostTickInterval(ref float severityAdjustment, int delta)
+        {
+            if (!Pawn.IsHashIntervalTick(60, delta) || Pawn.Dead)
+            {
+                return;
+            }
+            if (Find.TickManager.TicksGame - lastHitTick > Props.holdTicks)
+            {
+                // Nobody's playing: it fades, and the tracker removes it at zero.
+                severityAdjustment -= Props.fadePerSecond;
+                return;
+            }
+            if (Props.mentalState != null && parent.Severity >= 0.5f && !Pawn.InMentalState && !Pawn.Downed
+                && Rand.Chance(Props.mentalBreakChance))
+            {
+                Pawn.mindState?.mentalStateHandler?.TryStartMentalState(Props.mentalState, "the " + parent.def.label);
+            }
+            BodyPartRecord part = NextPart();
+            if (part == null)
+            {
+                return;
+            }
+            float amount = Props.damagePerPulse * parent.Severity;
+            if (amount >= 0.5f)
+            {
+                Rupture(part, amount);
+            }
+        }
+
+        /// <summary>The first part of the chain the pawn still has. Null once the chain is eaten.</summary>
+        private BodyPartRecord NextPart()
+        {
+            foreach (BodyPartDef def in Props.chain)
+            {
+                foreach (BodyPartRecord part in Pawn.health.hediffSet.GetNotMissingParts())
+                {
+                    if (part.def == def)
+                    {
+                        return part;
+                    }
+                }
+            }
+            return null;
+        }
+
+        private void Rupture(BodyPartRecord part, float amount)
+        {
+            DamageInfo dinfo = new DamageInfo(HP_DefOf.HP_SonicRupture, amount, 999f, -1f, player, part);
+            Pawn.TakeDamage(dinfo);
+        }
+
+        /// <summary>The last part of the chain goes at once.</summary>
+        public void Finale()
+        {
+            if (Props.chain.NullOrEmpty())
+            {
+                return;
+            }
+            BodyPartDef last = Props.chain[Props.chain.Count - 1];
+            BodyPartRecord part = null;
+            foreach (BodyPartRecord p in Pawn.health.hediffSet.GetNotMissingParts())
+            {
+                if (p.def == last)
+                {
+                    part = p;
+                    break;
+                }
+            }
+            if (part == null)
+            {
+                return;
+            }
+            Map map = Pawn.MapHeld;
+            IntVec3 pos = Pawn.PositionHeld;
+            if (Pawn.Spawned)
+            {
+                MoteMaker.ThrowText(Pawn.DrawPos, map, Props.finaleText, SonicUtility.SonicTextColor);
+            }
+            Rupture(part, 9999f);
+            if (map != null && Props.finaleFilth > 0 && Pawn.RaceProps.BloodDef != null)
+            {
+                FilthMaker.TryMakeFilth(pos, map, Pawn.RaceProps.BloodDef, Props.finaleFilth);
+            }
+        }
+
+        public override void CompExposeData()
+        {
+            base.CompExposeData();
+            Scribe_References.Look(ref player, "player");
+            Scribe_Values.Look(ref lastHitTick, "lastHitTick", -99999);
+        }
+    }
+}

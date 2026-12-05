@@ -899,6 +899,84 @@ def soulweave():
     ]
 
 
+
+# ---------- sonic weapons (4.37) ----------
+
+SILVER = (200, 205, 215)
+SILVER_DARK = (120, 125, 140)
+RESONANT = (240, 160, 240)
+
+
+def piccolo():
+    """A slim silver piccolo lying east, essence glowing in its tone holes."""
+    keys = [(52, 64), (62, 64), (72, 64), (86, 64), (96, 64), (106, 64)]
+    layers = [
+        ("glow", 64, 64, 60, RESONANT, 0.25),
+        (rrect(64, 64, 56, 6, 5), SILVER_DARK, 1.0),
+        (rrect(64, 63, 55, 4.5, 4), SILVER, 1.0),
+        (rrect(20, 64, 9, 7, 3), SILVER_DARK, 1.0),
+        (circle(22, 63, 2.5), (60, 40, 70), 1.0),
+    ]
+    for kx, ky in keys:
+        layers.append((circle(kx, ky, 3.2), SILVER_DARK, 1.0))
+        layers.append((circle(kx, ky, 1.8), RESONANT, 1.0))
+    return layers
+
+
+def earplugs():
+    """Two rolled, waxed cloth plugs."""
+    wax = (225, 205, 150)
+    wax_dark = (175, 150, 100)
+    return [
+        (rrect(46, 66, 12, 20, 11), wax_dark, 1.0),
+        (rrect(46, 64, 10, 18, 9), wax, 1.0),
+        (rrect(82, 62, 12, 20, 11), wax_dark, 1.0),
+        (rrect(82, 60, 10, 18, 9), wax, 1.0),
+    ]
+
+
+def ear_defenders():
+    """Two steel cups on a sprung band."""
+    band = intersect(ring(64, 70, 40, 5), lambda x, y: y - 70)
+    return [
+        (band, METAL_DARK, 1.0),
+        (rrect(26, 78, 14, 22, 10), METAL_DARK, 1.0),
+        (rrect(26, 78, 10, 18, 8), METAL, 1.0),
+        (rrect(102, 78, 14, 22, 10), METAL_DARK, 1.0),
+        (rrect(102, 78, 10, 18, 8), METAL, 1.0),
+        (rrect(34, 78, 4, 14, 3), (140, 120, 100), 1.0),
+        (rrect(94, 78, 4, 14, 3), (140, 120, 100), 1.0),
+    ]
+
+
+def sonic_note():
+    """Projectile: three rings, drawn white so the def can tint it."""
+    return [
+        ("glow", 32, 32, 30, WHITE, 0.35),
+        (ring(32, 32, 26, 1.6), WHITE, 0.45),
+        (ring(32, 32, 17, 2), WHITE, 0.7),
+        (ring(32, 32, 8, 2.4), WHITE, 0.95),
+    ]
+
+
+# ---------- Þjappa compactor (4.38) ----------
+
+def compactor():
+    """A 3x1 hydraulic press seen from above: steel bed, two rams, a glowing pressure plate."""
+    return [
+        (rrect(128, 64, 124, 56, 8), METAL_DARK, 1.0),
+        (rrect(128, 64, 116, 48, 6), METAL, 1.0),
+        (rrect(128, 64, 56, 36, 4), (70, 74, 82), 1.0),
+        (rrect(128, 64, 48, 28, 3), (150, 160, 175), 1.0),
+        ("glow", 128, 64, 40, EMBER, 0.35),
+        (circle(40, 64, 26), METAL_DARK, 1.0),
+        (circle(40, 64, 18), (140, 145, 155), 1.0),
+        (circle(216, 64, 26), METAL_DARK, 1.0),
+        (circle(216, 64, 18), (140, 145, 155), 1.0),
+        (rrect(128, 18, 100, 4, 2), (200, 170, 60), 1.0),
+        (rrect(128, 110, 100, 4, 2), (200, 170, 60), 1.0),
+    ]
+
 if __name__ == "__main__":
     tx = os.path.join(ROOT, "Textures")
     t = os.path.join(tx, "Things")
@@ -978,3 +1056,6 @@ if __name__ == "__main__":
     write_png(os.path.join(b, "HP_ThrallRack.png"), render(384, thrall_rack(), 128))
     # Soul eater (4.15)
     write_png(os.path.join(ui, "Icons", "Genes", "HP_SoulHunger.png"), render(128, soul_hunger_icon()))
+    # sonic weapons (4.37). The instrument, earplug, ear defender and compactor sprites are real art
+    # (Higgsfield, 5 Dec 2026), so they are no longer written here; their placeholder functions stay.
+    write_png(os.path.join(t, "Projectile", "HP_SonicNote.png"), render(64, sonic_note()))

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- The instruments' CE patches are generated into HP_CE_SonicInstruments.xml by gen_sonic.py. -->
+
+  <!-- Ear protection: a little bulk, as CE gives every piece of apparel. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HP_Earplugs"]/statBases</xpath>
+    <value>
+      <Bulk>0.1</Bulk>
+      <WornBulk>0</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="HP_EarDefenders"]/statBases</xpath>
+    <value>
+      <Bulk>1</Bulk>
+      <WornBulk>0.5</WornBulk>
+    </value>
+  </Operation>
+
+</Patch>
