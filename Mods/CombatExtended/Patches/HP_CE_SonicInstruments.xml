@@ -252,4 +252,54 @@
     </value>
   </Operation>
 
+  <!-- resonant trombone: no AmmoUser, so it never needs reloading. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>HP_Trombone</defName>
+    <statBases>
+      <Mass>4</Mass>
+      <RangedWeapon_Cooldown>1.4</RangedWeapon_Cooldown>
+      <SightsEfficiency>0.8</SightsEfficiency>
+      <ShotSpread>0.1</ShotSpread>
+      <SwayFactor>1.667</SwayFactor>
+      <Bulk>10</Bulk>
+      <WorkToMake>26000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <Silver>30</Silver>
+      <HP_SoulEssence>6</HP_SoulEssence>
+    </costList>
+    <Properties>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>HP_CE_Note_Trombone</defaultProjectile>
+      <warmupTime>2.4</warmupTime>
+      <range>38</range>
+      <soundCast>HP_Shot_Trombone</soundCast>
+      <muzzleFlashScale>0</muzzleFlashScale>
+    </Properties>
+    <FireModes />
+    <weaponTags>
+      <li>HP_SonicWeapon</li>
+    </weaponTags>
+    <researchPrerequisite>HP_SoulWeaponry</researchPrerequisite>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Trombone"]/tools</xpath>
+    <value>
+      <tools>
+        <li Class="CombatExtended.ToolCE">
+          <label>body</label>
+          <capacities>
+            <li>Blunt</li>
+          </capacities>
+          <power>7</power>
+          <cooldownTime>1.6</cooldownTime>
+          <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+        </li>
+      </tools>
+    </value>
+  </Operation>
+
 </Patch>

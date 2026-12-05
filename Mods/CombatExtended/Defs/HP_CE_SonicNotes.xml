@@ -98,4 +98,23 @@
     </projectile>
   </ThingDef>
 
+  <ThingDef ParentName="BaseBulletCE">
+    <defName>HP_CE_Note_Trombone</defName>
+    <label>sliding note</label>
+    <graphicData>
+      <texPath>Things/Projectile/HP_SonicNote</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255, 200, 80)</color>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>HP_Sonic_Trombone</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <speed>70</speed>
+      <armorPenetrationSharp>0</armorPenetrationSharp>
+      <armorPenetrationBlunt>0</armorPenetrationBlunt>
+    </projectile>
+  </ThingDef>
+
 </Defs>

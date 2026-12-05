@@ -1,6 +1,6 @@
 """Placeholder sounds. Run from anywhere; writes into the mod's Sounds/ folder.
 
-HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav, Violin.wav, Guitar.wav, Drums.wav, Tuba.wav: the sonic instruments' shots. A falling, wavering voice-like tone with breath noise.
+HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav, Violin.wav, Guitar.wav, Drums.wav, Tuba.wav, Trombone.wav: the sonic instruments' shots; TromboneKill.wav: the sad trombone a trombone kill plays. A falling, wavering voice-like tone with breath noise.
 Replace with a real recording when there is one.
 """
 import math
@@ -145,6 +145,39 @@ def brass(seconds=1.0):
     return [v / peak * 0.85 for v in out]
 
 
+def _trombone_tone(f0, f1, seconds, vib=0.0, wah=True):
+    """One trombone note: buzzy brass sliding from f0 to f1, through a plunger-mute 'wah'."""
+    n = int(RATE * seconds)
+    out, phase = [], 0.0
+    for k in range(n):
+        t = k / RATE
+        f = f0 + (f1 - f0) * min(1.0, t / (seconds * 0.6))
+        f *= 1 + vib * math.sin(2 * math.pi * 5.5 * t) * min(1.0, t / 0.3)
+        phase += 2 * math.pi * f / RATE
+        bright = 0.35 + 0.65 * (min(1.0, t / 0.12) if wah else 1.0)
+        s = sum(math.sin(h * phase) * (bright ** (h - 1)) / h for h in range(1, 14))
+        env = min(1.0, t / 0.03) * min(1.0, (seconds - t) / 0.08)
+        out.append(env * math.tanh(1.4 * s))
+    return out
+
+
+def trombone_shot():
+    """Trombone: a fat slide up into the note."""
+    out = _trombone_tone(155, 233, 0.75)
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.85 for v in out]
+
+
+def sad_trombone():
+    """The kill: wah, wah, wah, wahhhh (Bb, A, Ab, G, the last one long with a wobble)."""
+    out = []
+    for f, d, vib in ((233.1, 0.42, 0), (220.0, 0.42, 0), (207.7, 0.42, 0), (196.0, 1.3, 0.025)):
+        out += _trombone_tone(f * 1.01, f, d, vib)
+        out += [0.0] * int(RATE * 0.05)
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.85 for v in out]
+
+
 def write_wav(path, samples):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
@@ -163,3 +196,5 @@ if __name__ == "__main__":
     write_wav(os.path.join(ROOT, "Sounds", "HP", "Guitar.wav"), plucked())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "Drums.wav"), drum())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "Tuba.wav"), brass())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Trombone.wav"), trombone_shot())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "TromboneKill.wav"), sad_trombone())

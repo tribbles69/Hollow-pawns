@@ -54,6 +54,13 @@ INSTRUMENTS = [
          tech="Industrial", crafting=8,
          eats="the pressure builds inside their skull until it cracks, and then their head bursts",
          desc="A brass tuba coiled around a core of soul essence. Its lowest note is below hearing and goes straight into the bone."),
+    dict(key="Trombone", label="resonant trombone", freq="sliding", chain=["Ear", "Brain"],
+         build=0.25, pulse=5, break_chance=None, filth=0, finale="Wah wah", stage_cap=("Moving", -0.3),
+         tint=(255, 200, 80), range=39.9, warmup=2.4, cooldown=2.0, mass=4, work=26000,
+         acc=(0.60, 0.75, 0.85, 0.85), cost={"Steel": 50, "Silver": 30, "HP_SoulEssence": 6}, ce_bulk=10, ce_range=38,
+         tech="Industrial", crafting=7, kill_sound=True,
+         eats="the slide finds the note that sits in their inner ear: they stagger, slow and fall over, then the brain goes",
+         desc="A brass trombone with a slide that never quite stops moving. It's the band's marksman: slow to aim, and heard from further away than anything else on the field."),
 ]
 
 
@@ -67,6 +74,8 @@ def vanilla(i):
     extra = ""
     if i["break_chance"]:
         extra += "\n        <mentalBreakChance>%s</mentalBreakChance>\n        <mentalState>Wander_Psychotic</mentalState>" % fmt(i["break_chance"])
+    if i.get("kill_sound"):
+        extra += "\n        <killSound>HP_Kill_%s</killSound>" % k
     if i["filth"]:
         extra += "\n        <finaleFilth>%d</finaleFilth>" % i["filth"]
     cap2 = ""
@@ -77,6 +86,26 @@ def vanilla(i):
         cap3 = "\n          <li>\n            <capacity>%s</capacity>\n            <offset>%s</offset>\n          </li>" % (c, fmt(v))
     cost = "\n".join("      <%s>%d</%s>" % (a, n, a) for a, n in i["cost"].items())
     a = i["acc"]
+    kill_def = ""
+    if i.get("kill_sound"):
+        kill_def = f"""
+  <SoundDef>
+    <defName>HP_Kill_{k}</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/{k}Kill</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~38</volumeRange>
+        <distRange>20~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+"""
     return f"""
   <!-- ===== {lab} ({i['freq']}: {', '.join(i['chain'])}) ===== -->
 
@@ -183,6 +212,7 @@ def vanilla(i):
     </subSounds>
   </SoundDef>
 
+{kill_def}
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_{k}</defName>
     <label>{lab}</label>

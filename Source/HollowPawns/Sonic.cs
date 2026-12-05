@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.Sound;
 
 namespace HollowPawns
 {
@@ -134,6 +135,8 @@ namespace HollowPawns
         /// <summary>Chance per pulse, once severity reaches 0.5, of driving them into mentalState (the violin).</summary>
         public float mentalBreakChance = 0f;
         public MentalStateDef mentalState;
+        /// <summary>Played where they fall when this resonance kills them (the trombone's "wah wah wah wahhh").</summary>
+        public SoundDef killSound;
 
         public HediffCompProperties_Resonance()
         {
@@ -205,7 +208,14 @@ namespace HollowPawns
         private void Rupture(BodyPartRecord part, float amount)
         {
             DamageInfo dinfo = new DamageInfo(HP_DefOf.HP_SonicRupture, amount, 999f, -1f, player, part);
+            Map map = Pawn.MapHeld;
+            IntVec3 pos = Pawn.PositionHeld;
+            bool wasDead = Pawn.Dead;
             Pawn.TakeDamage(dinfo);
+            if (!wasDead && Pawn.Dead && Props.killSound != null && map != null)
+            {
+                Props.killSound.PlayOneShot(new TargetInfo(pos, map));
+            }
         }
 
         /// <summary>The last part of the chain goes at once.</summary>
