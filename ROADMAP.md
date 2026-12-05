@@ -638,8 +638,9 @@ Inspired by the music-daemons that unmake people with sound. Our own cult, no Ga
 **Build order**
 1. Piccolo, the resonance system, earplugs and ear defenders (vanilla and CE). **Done 5 Dec 2026, untested in game.**
 2. Violin (brain, with mental breaks), guitar (lungs), war drum (heart), tuba (skull, then the head bursts). **Done 5 Dec 2026**, all generated from one table in `Source/tools/gen_sonic.py`. Art from Higgsfield, sounds generated.
-3. Cone attacks for the big instruments, harmonics (several players on one target multiply), a war organ turret, a throat implant, the crescendo bomb.
-4. Ties to the rest of the mod: disintegrated victims leave soul essence; sonic weapons as a cult tool that spills corruption; optional Royalty extra (playing an instrument charges the next attack).
+3. Trombone (5 Dec 2026, Aaron's idea): the band's marksman, range 40, ears then brain with a heavy Moving penalty; kills play a sad-trombone sound (`killSound` on the resonance).
+4. Cone attacks for the big instruments, harmonics (several players on one target multiply), a war organ turret, a throat implant, the crescendo bomb.
+5. Ties to the rest of the mod: disintegrated victims leave soul essence; sonic weapons as a cult tool that spills corruption; optional Royalty extra (playing an instrument charges the next attack).
 
 ### 4.38 Þjappa: compressed materials (decided 5 Dec 2026)
 Was planned as its own mod (Oct 2026); Aaron moved it into Hollow Pawns. The point: near-endless progression and a reason to stockpile and run a big colony.

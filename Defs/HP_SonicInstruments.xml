@@ -110,6 +110,7 @@
     </subSounds>
   </SoundDef>
 
+
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_Piccolo</defName>
     <label>resonant piccolo</label>
@@ -285,6 +286,7 @@
       </li>
     </subSounds>
   </SoundDef>
+
 
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_Violin</defName>
@@ -462,6 +464,7 @@
     </subSounds>
   </SoundDef>
 
+
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_Guitar</defName>
     <label>resonant guitar</label>
@@ -637,6 +640,7 @@
       </li>
     </subSounds>
   </SoundDef>
+
 
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_Drums</defName>
@@ -815,6 +819,7 @@
     </subSounds>
   </SoundDef>
 
+
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>HP_Tuba</defName>
     <label>resonant tuba</label>
@@ -872,6 +877,201 @@
         <label>body</label>
         <capacities><li>Blunt</li></capacities>
         <power>13</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <!-- ===== resonant trombone (sliding: Ear, Brain) ===== -->
+
+  <HediffDef>
+    <defName>HP_Resonance_Trombone</defName>
+    <hediffClass>HediffWithComps</hediffClass>
+    <label>sliding resonance</label>
+    <description>A note from a resonant trombone has taken hold inside them and keeps ringing louder. While someone keeps playing at them, the slide finds the note that sits in their inner ear: they stagger, slow and fall over, then the brain goes. It fades if the playing stops.</description>
+    <defaultLabelColor>(1.0, 0.78, 0.31)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.001</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Resonance">
+        <chain>
+          <li>Ear</li>
+          <li>Brain</li>
+        </chain>
+        <damagePerPulse>5</damagePerPulse>
+        <finaleText>Wah wah</finaleText>
+        <killSound>HP_Kill_Trombone</killSound>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>ringing</label>
+        <painOffset>0.05</painOffset>
+      </li>
+      <li>
+        <minSeverity>0.5</minSeverity>
+        <label>shrieking</label>
+        <painOffset>0.15</painOffset>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>1.2</minSeverity>
+        <label>unbearable</label>
+        <painOffset>0.3</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.15</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <DamageDef>
+    <defName>HP_Sonic_Trombone</defName>
+    <label>sliding note</label>
+    <workerClass>HollowPawns.DamageWorker_Sonic</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <harmsHealth>false</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was shaken apart by a resonant trombone.</deathMessage>
+    <defaultDamage>1</defaultDamage>
+    <modExtensions>
+      <li Class="HollowPawns.SonicExtension">
+        <resonance>HP_Resonance_Trombone</resonance>
+        <buildPerHit>0.25</buildPerHit>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Note_Trombone</defName>
+    <label>sliding note</label>
+    <graphicData>
+      <texPath>Things/Projectile/HP_SonicNote</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255, 200, 80)</color>
+      <drawSize>(0.9, 0.9)</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>HP_Sonic_Trombone</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <stoppingPower>0</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <SoundDef>
+    <defName>HP_Shot_Trombone</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>4</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/Trombone</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~38</volumeRange>
+        <pitchRange>0.94~1.08</pitchRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+
+  <SoundDef>
+    <defName>HP_Kill_Trombone</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/TromboneKill</clipPath>
+          </li>
+        </grains>
+        <volumeRange>34~38</volumeRange>
+        <distRange>20~60</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>HP_Trombone</defName>
+    <label>resonant trombone</label>
+    <description>A brass trombone with a slide that never quite stops moving. It's the band's marksman: slow to aim, and heard from further away than anything else on the field. Played at someone, the note takes hold inside them and keeps ringing louder: the slide finds the note that sits in their inner ear: they stagger, slow and fall over, then the brain goes. Armour does nothing.\n\nThe better the instrument and the better the player's Artistic skill, the faster it works. In the hands of a true master a legendary one kills with a single note. Anyone deaf before the first note is immune; earplugs and ear defenders slow it down.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_Trombone</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <weaponTags Inherit="False">
+      <li>HP_SonicWeapon</li>
+    </weaponTags>
+    <tradeTags Inherit="False">
+      <li>HP_SoulWeapon</li>
+    </tradeTags>
+    <statBases>
+      <WorkToMake>26000</WorkToMake>
+      <Mass>4</Mass>
+      <AccuracyTouch>0.60</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.85</AccuracyMedium>
+      <AccuracyLong>0.85</AccuracyLong>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <Silver>30</Silver>
+      <HP_SoulEssence>6</HP_SoulEssence>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_SoulWeaponry</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>FueledSmithy</li>
+        <li>ElectricSmithy</li>
+      </recipeUsers>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>HP_Note_Trombone</defaultProjectile>
+        <warmupTime>2.4</warmupTime>
+        <range>39.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>HP_Shot_Trombone</soundCast>
+        <muzzleFlashScale>0</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>body</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>8</power>
         <cooldownTime>1.8</cooldownTime>
       </li>
     </tools>
