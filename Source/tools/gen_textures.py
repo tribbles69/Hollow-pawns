@@ -1056,10 +1056,6 @@ if __name__ == "__main__":
     write_png(os.path.join(b, "HP_ThrallRack.png"), render(384, thrall_rack(), 128))
     # Soul eater (4.15)
     write_png(os.path.join(ui, "Icons", "Genes", "HP_SoulHunger.png"), render(128, soul_hunger_icon()))
-    # sonic weapons (4.37)
-    write_png(os.path.join(i, "Equipment", "HP_Piccolo.png"), render(128, piccolo()))
-    write_png(os.path.join(i, "Equipment", "HP_Earplugs.png"), render(128, earplugs()))
-    write_png(os.path.join(i, "Equipment", "HP_EarDefenders.png"), render(128, ear_defenders()))
+    # sonic weapons (4.37). The instrument, earplug, ear defender and compactor sprites are real art
+    # (Higgsfield, 5 Dec 2026), so they are no longer written here; their placeholder functions stay.
     write_png(os.path.join(t, "Projectile", "HP_SonicNote.png"), render(64, sonic_note()))
-    # Þjappa compactor (4.38)
-    write_png(os.path.join(b, "HP_Compactor.png"), render(256, compactor(), 128))

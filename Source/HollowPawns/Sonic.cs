@@ -131,6 +131,9 @@ namespace HollowPawns
         /// <summary>Blood sprayed when the finale part goes (the tuba's head burst).</summary>
         public int finaleFilth = 0;
         public string finaleText = "Shattered";
+        /// <summary>Chance per pulse, once severity reaches 0.5, of driving them into mentalState (the violin).</summary>
+        public float mentalBreakChance = 0f;
+        public MentalStateDef mentalState;
 
         public HediffCompProperties_Resonance()
         {
@@ -165,6 +168,11 @@ namespace HollowPawns
                 // Nobody's playing: it fades, and the tracker removes it at zero.
                 severityAdjustment -= Props.fadePerSecond;
                 return;
+            }
+            if (Props.mentalState != null && parent.Severity >= 0.5f && !Pawn.InMentalState && !Pawn.Downed
+                && Rand.Chance(Props.mentalBreakChance))
+            {
+                Pawn.mindState?.mentalStateHandler?.TryStartMentalState(Props.mentalState, "the " + parent.def.label);
             }
             BodyPartRecord part = NextPart();
             if (part == null)
