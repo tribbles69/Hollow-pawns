@@ -27,8 +27,9 @@
     <prerequisites>
       <li>HP_SoulWeaponry</li>
     </prerequisites>
-    <researchViewX>9.00</researchViewX>
-    <researchViewY>6.10</researchViewY>
+    <tab>HP_Research</tab>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>0.00</researchViewY>
   </ResearchProjectDef>
 
   <!-- The hell gate (Building_HellGate): open it and a demon raid comes through every 3 days.
