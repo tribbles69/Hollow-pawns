@@ -6,7 +6,7 @@ using Verse;
 
 namespace HollowPawns
 {
-    // ===================== Þjappa: raiders in compressed gear (ROADMAP 4.38) =====================
+    // ===================== Þjappa: raiders in compressed gear (ROADMAP 4.39) =====================
     // Big enough hostile raids spend part of their points on gear instead of bodies: fewer raiders,
     // but their steel, plasteel, wood and cloth kit is upgraded to compressed tiers. The upgrade is
     // bought with the points taken away, at SilverPerPoint, so what the raid drops is what it cost.

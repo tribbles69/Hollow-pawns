@@ -280,7 +280,7 @@ At zero the eater starves (*soul starvation*) and dies in about two days unless 
 ### Soul dreadnoughts (Biotech)
 **Gestate soul dreadnought** at the large mech gestator (research *Ultra mechtech* and *Soul lattice*): 250 soulsteel, 100 plasteel, 2 advanced components, 60 essence and a **filled soul lattice** as its core. A centurion-class war mech (shield bubble, point-defence turret, tougher armour) that runs on **essence, not mech energy**: its soul core holds 60 and burns about 8 a day. Haulers bring it essence when it's under half; if it runs dry it shuts down until fed. Placeholder art: the centurion, tinted.
 
-### Sonic weapons (4.37)
+### Sonic weapons (4.38)
 Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **resonance**, which pulses once a second while the playing keeps up and tears through that instrument's targets. Armour does nothing. Stop playing and it fades.
 - **Resonant piccolo** (high): ears, then eyes, then the brain.
 - **Resonant violin** (upper): the brain, and while it shrieks there's a chance each second of a psychotic wander.
@@ -293,11 +293,19 @@ Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **
 - **Earplugs** (crafting spot, 5 cloth: -50%) and **ear defenders** (smithy, 15 steel and 10 cloth: -80%) on their own ear layer, so they never clash with helmets, goggles or masks.
 - Under CE the instruments need no ammo.
 
-### Þjappa: compressed materials (4.38)
+### Þjappa: compressed materials (4.39)
 - **Þjappa compactor** (after *Compression*: Electricity + Smithing). Presses 100 steel, plasteel, wood or cloth into 1 of the next tier, and breaks it back down. Tiers **II**, then **III and IV** after *Deep compression* (Fabrication).
 - Gear and buildings made from a higher tier are much tougher (armour x1.5, hit points x2 per tier) and hit harder (x1.4), compounding: steel IV has x3.4 armour, x8 hit points and x2.7 damage.
 - Value and weight are conserved, so compressing doesn't change your wealth. Tier materials can't be smelted, so tier gear can't be turned back into steel that way.
 - **Raiders use it too.** Raids of 1000+ points spend up to 30% of their points on compressed gear instead of more bodies: fewer raiders, tougher kit, loot worth what they gave up.
+### Grim industry: battery farming (new, untested)
+- **Battery farming** research (after Electricity) unlocks the feed hopper, battery cage and battery pen.
+- **Battery cage / pen:** assign a tame animal (cage up to body size 1, pen up to 3.5) and a handler carries it in. Eggs, milk and wool come half again as fast; anything that produces nothing (and males) grows five times as fast while young and fattens for meat once grown. Feed and medicine come from feed hoppers within five cells (VNPE paste pipes as a fallback). No medicine and it sickens; no food and it starves.
+- **Rendering pod** (also needs Soul extraction): mark a prisoner *Slurry*; a warden seals them in and over four days they become about 100 nutrient slurry and a little essence. Slurry is human meat for every purpose.
+- **Mech dynamo** (also needs Microelectronics): colony mechs make 300 W per body size and wear out over ten days; downed enemy mechs make twice that, get stripped for parts and might break out. Wastepacks with Biotech.
+- Art from Higgsfield, sounds from ElevenLabs: run `python Source/tools/fetch_grim_art.py` once to replace the placeholders.
+
+**Art:** every building and every item, drug and weapon sprite is painted (Higgsfield, Nov 2026); `gen_textures.py` lists them in `PAINTED` and won't overwrite them. Still placeholders: icons, faction marks, hero art, the soul wisp and bolt, the ghost and the worn flayed face, and the conscript belt and goggles. If a texture tool (RimSort/RimPy's todds) has made `.dds` copies next to the PNGs, delete the `.dds` for anything repainted, or the game keeps showing the old placeholder.
 
 ### Combat Extended (only loads with CE)
 Lives in `Mods/CombatExtended`, wired up in `LoadFolders.xml`.
@@ -442,6 +450,8 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - [ ] Electricity: start the Coven; Electricity is not researched, soul extraction is, and the crucible, generator, canister rack and prisoner battery are locked in the architect menu. Research Electricity and all four unlock. The Escapee start still begins with Electricity.
 
 ## Things I'm least sure of (from memory, not checked against 1.6)
+
+- Grim industry (4.37): `GrimIndustry.cs` compiles against the real RimWorld 1.7.5014 assemblies (with stand-ins for the mod's own classes), and every def, parent, category and sound it names exists in the game's Data, so the API names are right for 1.7. Built for 1.6 and 1.7 on 5 Dec 2026 (merged into main) and boots clean; not yet played. Cages and the dynamo now have fillPercent 1, because vanilla calls an impassable, player-built building that can be shot over a config error. Still unchecked: `MeatAmount` as a hediff stat factor (fattening), carrying a restrained, standing animal or colony mech (the job reuses the rite restraint), `IngestibleProperties.sourceDef` making slurry count as human meat for cannibal thoughts (the field exists; vanilla only sets it from code), and the research position (7, 6.7).
 
 - Everybody Gets One: a hand-made postfix on `Everybody_Gets_One.PersonCountWorldComp.CountFor(Bill_Production)` (EGO and TD Find Lib 1.7, checked by decompiling) subtracts soulless pawns from what the bill's person search found. If someone edits a bill's counter to count only thralls on purpose, it will show 0.
 

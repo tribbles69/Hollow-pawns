@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===================== Þjappa: compressed materials (4.38) =====================
+  <!-- ===================== Þjappa: compressed materials (4.39) =====================
        The compactor, its research and work giver. The tiered materials and every compress / break-down
        recipe are generated into HP_Compressed.xml by Source/tools/gen_compressed.py. -->
 

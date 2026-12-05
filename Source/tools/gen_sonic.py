@@ -1,4 +1,4 @@
-"""Sonic instruments (ROADMAP 4.37).
+"""Sonic instruments (ROADMAP 4.38).
 
 Usage:  python3 Source/tools/gen_sonic.py
 
