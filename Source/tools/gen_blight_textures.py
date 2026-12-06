@@ -185,6 +185,15 @@ def main():
         "Projectile/HP_FrostGrenade": (32, 32, (170, 210, 240), "blob"),
         "Plant/HP_Knotweed": (128, 128, (80, 130, 50), "blob"),
         "Plant/HP_TameKnotweed": (128, 128, (100, 160, 60), "blob"),
+        "Building/HP_CrystalHeart": (128, 128, (160, 180, 235), "blob"),
+        "Building/HP_MagmaHeart": (128, 128, (230, 110, 40), "blob"),
+        "Building/HP_CrystalGrowth": (64, 64, (150, 175, 230), "box"),
+        "Building/HP_MagmaFlow": (64, 64, (220, 90, 30), "box"),
+        "Building/HP_CrystalLamp": (64, 64, (170, 210, 255), "blob"),
+        "Building/HP_GeothermalTap": (128, 128, (95, 90, 85), "box"),
+        "Item/HP_CrystalCore": (64, 64, (150, 175, 230), "blob"),
+        "Item/HP_MagmaCore": (64, 64, (200, 90, 40), "blob"),
+        "Item/HP_CrystalShards": (64, 64, (170, 200, 245), "blob"),
     }
     for name, (w, h, col, shape) in sprites.items():
         placeholder(os.path.join(t, *name.split("/")) + ".png", w, h, col, shape)

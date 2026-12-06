@@ -278,6 +278,12 @@ namespace HollowPawns
             {
                 case BlightKind.Knotweed:
                 case BlightKind.Rust:
+                case BlightKind.Crystal:
+                case BlightKind.Magma:
+                    if (Core.kind == BlightKind.Magma)
+                    {
+                        GenTemperature.PushHeat(c, map, contained ? 300f : 900f);
+                    }
                     if (!contained || Rand.Chance(0.5f))
                     {
                         Building_BlightHeart h = SpawnHeart(weak: true);
@@ -505,6 +511,30 @@ namespace HollowPawns
             study.WithEffect(EffecterDefOf.Research, TargetIndex.A);
             study.activeSkill = () => SkillDefOf.Intellectual;
             yield return study;
+        }
+    }
+
+    /// <summary>Chipping someone out of crystal (4.40). Only shows while they're encased.</summary>
+    public class Recipe_ChipFree : Recipe_Surgery
+    {
+        public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe)
+        {
+            if (pawn.health.hediffSet.HasHediff(BlightDefOf.HP_Encased))
+            {
+                yield return null;
+            }
+        }
+
+        public override bool AvailableOnNow(Thing thing, BodyPartRecord part = null) =>
+            thing is Pawn p && p.health.hediffSet.HasHediff(BlightDefOf.HP_Encased);
+
+        public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
+        {
+            Hediff h = pawn.health.hediffSet.GetFirstHediffOfDef(BlightDefOf.HP_Encased);
+            if (h != null)
+            {
+                pawn.health.RemoveHediff(h);
+            }
         }
     }
 

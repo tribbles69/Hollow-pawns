@@ -17,6 +17,8 @@ namespace HollowPawns
         public bool blightRust = true;
         public bool blightCorruption = true;
         public bool blightChill = true;
+        public bool blightCrystal = true;
+        public bool blightMagma = true;
         public float blightSpreadSpeed = 1f;
         public float blightMaxSize = 1f;
 
@@ -31,6 +33,8 @@ namespace HollowPawns
             Scribe_Values.Look(ref blightRust, "blightRust", true);
             Scribe_Values.Look(ref blightCorruption, "blightCorruption", true);
             Scribe_Values.Look(ref blightChill, "blightChill", true);
+            Scribe_Values.Look(ref blightCrystal, "blightCrystal", true);
+            Scribe_Values.Look(ref blightMagma, "blightMagma", true);
             Scribe_Values.Look(ref blightSpreadSpeed, "blightSpreadSpeed", 1f);
             Scribe_Values.Look(ref blightMaxSize, "blightMaxSize", 1f);
             Scribe_Values.Look(ref blightMinDistance, "blightMinDistance", 25);
@@ -65,6 +69,8 @@ namespace HollowPawns
             list.CheckboxLabeled("Rust", ref Settings.blightRust);
             list.CheckboxLabeled("Corruption blight", ref Settings.blightCorruption);
             list.CheckboxLabeled("Chill", ref Settings.blightChill);
+            list.CheckboxLabeled("Crystal (mountain bases)", ref Settings.blightCrystal);
+            list.CheckboxLabeled("Magma (mountain bases)", ref Settings.blightMagma);
             list.Label("Blight spread speed: x" + Settings.blightSpreadSpeed.ToString("0.0#"));
             Settings.blightSpreadSpeed = Mathf.Round(list.Slider(Settings.blightSpreadSpeed, 0.25f, 3f) * 20f) / 20f;
             list.Label("Blight max size: x" + Settings.blightMaxSize.ToString("0.0#"));

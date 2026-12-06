@@ -129,6 +129,223 @@
     </modExtensions>
   </ThingDef>
 
+  <!-- Mountain blights: only under overhead mountain, only for colonies dug into it. Their cells are
+       buildings that block the way (crystal growth, magma flow), not stains. -->
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_CrystalHeart</defName>
+    <label>crystal heart</label>
+    <description>A geode the size of a person, humming, splitting open from inside. Crystal grows out of it through the open tunnels under the mountain, block by block, closing corridors and cutting rooms off. It never grows through walls, but anyone it reaches is encased.\n\nMine the crystal out (it gives crystal shards). Kill the heart and the growth stops spreading, everyone encased is freed, and it leaves a crystal core. The crystal it grew stays until mined.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1600</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Crystal</kind>
+        <maxCells>250</maxCells>
+        <spreadsPerDay>24</spreadsPerDay>
+        <regenPerDay>0.1</regenPerDay>
+        <core>HP_CrystalCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_MagmaHeart</defName>
+    <label>magma bloom</label>
+    <description>A bloom of molten rock welling up through the floor under the mountain. Magma creeps out from it across open ground, destroying anything in its path, burning whoever stands there, heating rooms and starting fires. It melts built walls to get through.\n\nVery hard to kill: fire can't touch it, it shrugs off most damage and it regrows. Cold is the answer: magma hardens in any room below 10°C, so coolers and permafrost push it back. Kill the bloom and the flow cools away, leaving a magma core.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_MagmaHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2200</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>20</heatPerSecond>
+        <heatPushMaxTemperature>60</heatPushMaxTemperature>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Magma</kind>
+        <maxCells>200</maxCells>
+        <spreadsPerDay>20</spreadsPerDay>
+        <damageTakenFactor>0.4</damageTakenFactor>
+        <regenPerDay>0.25</regenPerDay>
+        <core>HP_MagmaCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_CrystalGrowth</defName>
+    <label>crystal growth</label>
+    <description>A block of crystal grown from a crystal heart. Solid enough to wall off a corridor. Mine it out for crystal shards.</description>
+    <thingClass>Mineable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalGrowth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <holdsRoof>true</holdsRoof>
+    <rotatable>false</rotatable>
+    <mineable>true</mineable>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>HP_CrystalShards</mineableThing>
+      <mineableYield>6</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(150,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_MagmaFlow</defName>
+    <label>magma flow</label>
+    <description>Molten rock from a magma bloom. Impassable, blistering hot and lighting fires around it. It hardens away in any room below 10°C, and cools once its bloom is dead.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_MagmaFlow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <expandHomeArea>false</expandHomeArea>
+      <isEdifice>true</isEdifice>
+    </building>
+    <statBases>
+      <Flammability>0</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_CrystalShards</defName>
+    <label>crystal shards</label>
+    <description>Shards mined from crystal growth. They glow faintly and ring when struck. Used for crystal lamps and crystal walls.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_CrystalShards</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>HP_Encased</defName>
+    <label>encased in crystal</label>
+    <description>Grown into a block of crystal. Can't move and can barely breathe, and it's slowly crushing them. Rescue them to a bed and chip them free, or kill the crystal heart.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li>
+        <label>encased</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>crushed</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.1</setMax>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.5</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>HP_ChipFree</defName>
+    <label>chip free of crystal</label>
+    <description>Chip a patient out of the crystal that has grown around them.</description>
+    <workerClass>HollowPawns.Recipe_ChipFree</workerClass>
+    <jobString>Chipping free of crystal.</jobString>
+    <workAmount>1500</workAmount>
+    <targetsBodyPart>false</targetsBodyPart>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+  </RecipeDef>
+
   <!-- ===================== Incidents ===================== -->
 
   <IncidentDef Name="HP_BlightIncidentBase" Abstract="True">
@@ -187,6 +404,30 @@
     <modExtensions>
       <li Class="HollowPawns.BlightIncidentExtension">
         <heart>HP_ChillHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_CrystalBlight</defName>
+    <label>crystal blight</label>
+    <letterLabel>Crystal heart</letterLabel>
+    <letterText>Something is splitting open under the mountain: a crystal heart. Crystal will grow from it through your tunnels, block by block, closing them off and encasing anyone it reaches.\n\nMine it out to keep the way clear, and kill the heart to stop it.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_CrystalHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_MagmaBlight</defName>
+    <label>magma blight</label>
+    <letterLabel>Magma bloom</letterLabel>
+    <letterText>Magma is welling up through the floor under the mountain. It will creep out from the bloom, destroying what it touches, starting fires and melting walls to get through.\n\nFire can't hurt it and it's very hard to kill. Cold stops it: it hardens in any room below 10°C.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_MagmaHeart</heart>
       </li>
     </modExtensions>
   </IncidentDef>
@@ -373,6 +614,53 @@
         <study>HP_StudyFrostCore</study>
         <reward>ComponentIndustrial</reward>
         <rewardCount>4</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_CrystalCore</defName>
+    <label>crystal core</label>
+    <description>The cracked geode at a crystal heart's centre, still humming. Destroy it for crystal shards, or study it in a containment chamber (3 pylons) to learn crystal lamps and crystal walls.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_CrystalCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Crystal</kind>
+        <heart>HP_CrystalHeart</heart>
+        <requiredPylons>3</requiredPylons>
+        <studyWork>120000</studyWork>
+        <study>HP_StudyCrystalCore</study>
+        <reward>HP_CrystalShards</reward>
+        <rewardCount>40</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_MagmaCore</defName>
+    <label>magma core</label>
+    <description>A fist of rock that never cools, glowing through its cracks. Destroy it for steel, or study it in a containment chamber (4 pylons) to learn the geothermal tap.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_MagmaCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Magma</kind>
+        <heart>HP_MagmaHeart</heart>
+        <requiredPylons>4</requiredPylons>
+        <studyWork>150000</studyWork>
+        <study>HP_StudyMagmaCore</study>
+        <reward>Steel</reward>
+        <rewardCount>80</rewardCount>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
       </li>
     </comps>
   </ThingDef>

@@ -564,4 +564,141 @@
     </comps>
   </HediffDef>
 
+
+  <!-- ===================== Crystalcraft ===================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_CrystalLamp</defName>
+    <label>crystal lamp</label>
+    <description>A cluster of grown crystal on a stand. It glows pale blue with no power or fuel.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.2</fillPercent>
+    <pathCost>14</pathCost>
+    <rotatable>false</rotatable>
+    <designationCategory>Furniture</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Crystalcraft</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>6</Beauty>
+      <Mass>4</Mass>
+    </statBases>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsFurniture</li>
+    </thingCategories>
+    <costList>
+      <HP_CrystalShards>12</HP_CrystalShards>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>9</glowRadius>
+        <glowColor>(170,210,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_CrystalWall</defName>
+    <label>crystal wall</label>
+    <description>A wall of fused crystal shards. Tougher than stone and faintly lit from inside.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalGrowth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <holdsRoof>true</holdsRoof>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <fertility>0</fertility>
+    <designationCategory>Structure</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Crystalcraft</li>
+    </researchPrerequisites>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <statBases>
+      <MaxHitPoints>650</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <costList>
+      <HP_CrystalShards>8</HP_CrystalShards>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>1.5</glowRadius>
+        <glowColor>(150,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== Magmaworks ===================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_GeothermalTap</defName>
+    <label>geothermal tap</label>
+    <description>A drill that bores down to the heat a magma core showed was there, anywhere on the map, no geyser needed. Steady power, but it heats the room it stands in.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_GeothermalTap</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <designationCategory>Power</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Magmaworks</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-1800</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>12</heatPerSecond>
+        <heatPushMaxTemperature>45</heatPushMaxTemperature>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
 </Defs>

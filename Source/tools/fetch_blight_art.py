@@ -1,11 +1,13 @@
 """Pull the blight art (4.40, Higgsfield) into the mod.
 
-Generated 6 Dec 2026 as three sprite sheets, sliced and keyed, packed into one zip on Higgsfield's file storage:
+Generated 6 Dec 2026 as four sprite sheets (the fourth for the mountain blights), sliced and keyed, packed into one zip on Higgsfield's file storage:
   Textures/Things/Building: the four hearts, containment chamber, desk, pylon, analysis bank, permafrost,
     weeping idol, living wall, snare vines
   Textures/Things/Item: the four cores, rustbloom alloy, knotweed shoots; Equipment: rust caster, cryo rifle,
     frost grenades
   Textures/Things/Projectile/HP_FrostGrenade, Textures/Things/Plant/HP_Knotweed and HP_TameKnotweed
+  Mountain blights: HP_CrystalHeart, HP_MagmaHeart, HP_CrystalGrowth, HP_MagmaFlow, HP_CrystalLamp,
+    HP_GeothermalTap (Building); HP_CrystalCore, HP_MagmaCore, HP_CrystalShards (Item)
 
 Until this runs, the repo carries flat placeholder sprites (gen_blight_textures.py) under the same names; the
 blight stain overlays are drawn by that script and aren't in the zip. Run from anywhere:
@@ -20,8 +22,8 @@ import sys
 import urllib.request
 import zipfile
 
-URL = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LvvG7LFkCqxoLayPAS5HuAf6k9/ff001c22-b41b-4e6f-9100-90128f5ca238.zip"
-SHA256 = "d11aa9b1d9aa1339ca944ac6b1beb905a00ff1efc076e440c947c5471b4953b8"
+URL = "https://d2ol7oe51mr4n9.cloudfront.net/user_3LvvG7LFkCqxoLayPAS5HuAf6k9/22310984-de24-4763-bd9b-27297c0d5306.zip"
+SHA256 = "e0c9252e0e9d0eec1b6781593332aaab27dce9f2f01675e91e07ec9f130460c2"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 

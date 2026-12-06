@@ -15,6 +15,8 @@ namespace HollowPawns
         Rust,
         Corruption,
         Chill,
+        Crystal,
+        Magma,
     }
 
     /// <summary>On a heart's ThingDef: what it is and how it behaves.</summary>
@@ -112,6 +114,10 @@ namespace HollowPawns
             if (killed && map != null)
             {
                 FleckMaker.ThrowSmoke(pos.ToVector3Shifted(), map, 3f);
+                if (Kind == BlightKind.Crystal)
+                {
+                    Blights.FreeEncased(map);
+                }
                 if (!weak && Ext?.core != null)
                 {
                     Thing core = ThingMaker.MakeThing(Ext.core);
@@ -127,6 +133,11 @@ namespace HollowPawns
         public override void PreApplyDamage(ref DamageInfo dinfo, out bool absorbed)
         {
             base.PreApplyDamage(ref dinfo, out absorbed);
+            if (!absorbed && Kind == BlightKind.Magma && (dinfo.Def == DamageDefOf.Flame || dinfo.Def == DamageDefOf.Burn))
+            {
+                absorbed = true;
+                return;
+            }
             float f = Ext?.damageTakenFactor ?? 1f;
             if (!absorbed && f != 1f)
             {
@@ -186,6 +197,14 @@ namespace HollowPawns
             {
                 IntVec3 from = cells.RandomElement();
                 IntVec3 to = from + GenAdj.CardinalDirections.RandomElement();
+                if (Kind == BlightKind.Crystal && Blights.TryEncase(to, Map))
+                {
+                    return;
+                }
+                if (Kind == BlightKind.Magma && Blights.TryMelt(to, Map))
+                {
+                    return;
+                }
                 if (Blights.CanTake(Kind, to, Map, fromHeart: false))
                 {
                     Take(to);
@@ -211,6 +230,13 @@ namespace HollowPawns
                     Lose(c);
                     continue;
                 }
+                if (Kind == BlightKind.Magma && Blights.MagmaCools(c, map))
+                {
+                    // Cold enough to harden: the flow becomes open ground again.
+                    Lose(c);
+                    FleckMaker.ThrowSmoke(c.ToVector3Shifted(), map, 1f);
+                    continue;
+                }
                 switch (Kind)
                 {
                     case BlightKind.Knotweed:
@@ -224,6 +250,9 @@ namespace HollowPawns
                         break;
                     case BlightKind.Chill:
                         Blights.WorkChill(c, map);
+                        break;
+                    case BlightKind.Magma:
+                        Blights.WorkMagma(c, map);
                         break;
                 }
             }
@@ -303,6 +332,12 @@ namespace HollowPawns
         [DebugAction("Hollow Pawns", "Spawn chill heart", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void DebugChill() => DebugSpawn("HP_ChillHeart");
 
+        [DebugAction("Hollow Pawns", "Spawn crystal heart", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugCrystal() => DebugSpawn("HP_CrystalHeart");
+
+        [DebugAction("Hollow Pawns", "Spawn magma heart", actionType = DebugActionType.ToolMap, allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        private static void DebugMagma() => DebugSpawn("HP_MagmaHeart");
+
         private static void DebugSpawn(string defName)
         {
             ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
@@ -363,6 +398,11 @@ namespace HollowPawns
             {
                 return Corruption.At(c, map) >= Blights.CorruptionHeld;
             }
+            ThingDef cellDef = Blights.CellThing(kind);
+            if (cellDef != null)
+            {
+                return c.GetFirstThing(map, cellDef) != null;
+            }
             return Grid(kind)[map.cellIndices.CellToIndex(c)] > 0;
         }
 
@@ -383,6 +423,20 @@ namespace HollowPawns
                 if (on)
                 {
                     Corruption.For(map)?.Add(c, 120);
+                }
+                return;
+            }
+            ThingDef cellDef = Blights.CellThing(kind);
+            if (cellDef != null)
+            {
+                Thing existing = c.GetFirstThing(map, cellDef);
+                if (on && existing == null)
+                {
+                    Blights.SpawnCellThing(kind, cellDef, c, map);
+                }
+                else if (!on && existing != null)
+                {
+                    existing.Destroy();
                 }
                 return;
             }
@@ -409,7 +463,8 @@ namespace HollowPawns
         /// <summary>Hands a dead heart's cells over to die back a few at a time. Corruption stays: it has to be cleansed.</summary>
         public void Orphan(BlightKind kind, List<IntVec3> cells)
         {
-            if (kind == BlightKind.Corruption)
+            // Corruption has to be cleansed and crystal mined out: neither dies back by itself.
+            if (kind == BlightKind.Corruption || kind == BlightKind.Crystal)
             {
                 return;
             }
@@ -585,6 +640,10 @@ namespace HollowPawns
                     return s.blightRust;
                 case BlightKind.Corruption:
                     return s.blightCorruption;
+                case BlightKind.Crystal:
+                    return s.blightCrystal;
+                case BlightKind.Magma:
+                    return s.blightMagma;
                 default:
                     return s.blightChill;
             }
@@ -633,6 +692,12 @@ namespace HollowPawns
                     return !c.Impassable(map) && !Ghosts.Warded(c, map);
                 case BlightKind.Chill:
                     return !c.Impassable(map) && !Warm(c, map);
+                case BlightKind.Crystal:
+                    // Only open ground under the mountain; never through walls, never onto someone.
+                    return UnderMountain(c, map) && !c.Impassable(map) && edifice == null && c.GetFirstPawn(map) == null;
+                case BlightKind.Magma:
+                    // Open ground under rock (melted walls open up for it: TryMelt); never into natural rock.
+                    return UnderRock(c, map) && !c.Impassable(map) && edifice == null && !MagmaCools(c, map);
             }
             return false;
         }
@@ -652,6 +717,126 @@ namespace HollowPawns
         }
 
         private static bool Fire(IntVec3 c, Map map) => c.GetFirstThing(map, ThingDefOf.Fire) != null;
+
+        /// <summary>Under overhead mountain (thick rock roof).</summary>
+        public static bool UnderMountain(IntVec3 c, Map map)
+        {
+            RoofDef roof = c.GetRoof(map);
+            return roof != null && roof.isThickRoof;
+        }
+
+        /// <summary>Under any natural rock roof, thick or thin.</summary>
+        public static bool UnderRock(IntVec3 c, Map map)
+        {
+            RoofDef roof = c.GetRoof(map);
+            return roof != null && roof.isNatural;
+        }
+
+        public static bool IsMountainKind(BlightKind k) => k == BlightKind.Crystal || k == BlightKind.Magma;
+
+        /// <summary>The building that is a cell of this blight, for blights that block the way; null for stains.</summary>
+        public static ThingDef CellThing(BlightKind kind)
+        {
+            switch (kind)
+            {
+                case BlightKind.Crystal:
+                    return BlightDefOf.HP_CrystalGrowth;
+                case BlightKind.Magma:
+                    return BlightDefOf.HP_MagmaFlow;
+                default:
+                    return null;
+            }
+        }
+
+        public static void SpawnCellThing(BlightKind kind, ThingDef def, IntVec3 c, Map map)
+        {
+            if (kind == BlightKind.Magma)
+            {
+                // Magma destroys what lies in its way and burns whoever stands there.
+                List<Thing> things = c.GetThingList(map);
+                for (int i = things.Count - 1; i >= 0; i--)
+                {
+                    Thing t = things[i];
+                    if (t is Pawn p)
+                    {
+                        p.TakeDamage(new DamageInfo(DamageDefOf.Flame, 15f));
+                    }
+                    else if (t.def.category == ThingCategory.Item || t.def.category == ThingCategory.Plant || t.def.category == ThingCategory.Filth)
+                    {
+                        t.Destroy();
+                    }
+                }
+            }
+            GenSpawn.Spawn(ThingMaker.MakeThing(def), c, map, WipeMode.VanishOrMoveAside);
+        }
+
+        /// <summary>Crystal growing into someone encases them instead of taking the cell.</summary>
+        public static bool TryEncase(IntVec3 c, Map map)
+        {
+            if (!c.InBounds(map) || !UnderMountain(c, map))
+            {
+                return false;
+            }
+            Pawn p = c.GetFirstPawn(map);
+            if (p == null || p.Dead || p.health.hediffSet.HasHediff(BlightDefOf.HP_Encased))
+            {
+                return false;
+            }
+            p.health.AddHediff(BlightDefOf.HP_Encased);
+            Messages.Message(p.LabelShort + " has been encased in crystal. Get them to a bed and chip them free before it crushes them.", p, MessageTypeDefOf.ThreatSmall);
+            return true;
+        }
+
+        public static void FreeEncased(Map map)
+        {
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned.ToList())
+            {
+                Hediff h = p.health?.hediffSet.GetFirstHediffOfDef(BlightDefOf.HP_Encased);
+                if (h != null)
+                {
+                    p.health.RemoveHediff(h);
+                }
+            }
+        }
+
+        /// <summary>Magma reaching a built wall melts it a bit at a time; once it falls, the magma flows in.</summary>
+        public static bool TryMelt(IntVec3 c, Map map)
+        {
+            if (!c.InBounds(map) || !UnderRock(c, map))
+            {
+                return false;
+            }
+            Building b = c.GetEdifice(map);
+            if (b == null || b is Building_BlightHeart || b.def == BlightDefOf.HP_MagmaFlow || b.def.building == null
+                || b.def.building.isNaturalRock || b.def.building.isResourceRock)
+            {
+                return false;
+            }
+            b.TakeDamage(new DamageInfo(DamageDefOf.Flame, 40f));
+            FleckMaker.ThrowFireGlow(c.ToVector3Shifted(), map, 1f);
+            return true;
+        }
+
+        /// <summary>Magma hardens where it's cold: a room below 10°C (coolers, permafrost, a chill blight).</summary>
+        public static bool MagmaCools(IntVec3 c, Map map)
+        {
+            Room room = c.GetRoom(map);
+            return room != null && !room.PsychologicallyOutdoors && room.Temperature < 10f;
+        }
+
+        public static void WorkMagma(IntVec3 c, Map map)
+        {
+            Room room = c.GetRoom(map);
+            if (room != null && !room.PsychologicallyOutdoors)
+            {
+                GenTemperature.PushHeat(c, map, 40f);
+            }
+            IntVec3 adj = c + GenAdj.AdjacentCells.RandomElement();
+            if (adj.InBounds(map) && Rand.Chance(0.15f))
+            {
+                FireUtility.TryStartFireIn(adj, map, 0.4f, null);
+            }
+        }
 
         private static bool Warm(IntVec3 c, Map map)
         {
@@ -797,13 +982,19 @@ namespace HollowPawns
                 return false;
             }
             MapComponent_Blights comp = Blights.For(map);
-            return comp != null && !comp.Hearts.Any(h => h.def == heart && !h.weak) && TryFindCell(map, out _);
+            if (Blights.IsMountainKind(ext.kind) && DugIn(map) < 10)
+            {
+                // Only for colonies that have actually dug into the mountain.
+                return false;
+            }
+            return comp != null && !comp.Hearts.Any(h => h.def == heart && !h.weak) && TryFindCell(map, ext.kind, out _);
         }
 
         protected override bool TryExecuteWorker(IncidentParms parms)
         {
             Map map = (Map)parms.target;
-            if (Heart == null || !TryFindCell(map, out IntVec3 cell))
+            BlightKind kind = Heart?.GetModExtension<BlightExtension>()?.kind ?? BlightKind.Knotweed;
+            if (Heart == null || !TryFindCell(map, kind, out IntVec3 cell))
             {
                 return false;
             }
@@ -814,11 +1005,38 @@ namespace HollowPawns
         }
 
         /// <summary>Anywhere on the map, edges included, but never within the mod setting's distance (default 25) of a colony building.</summary>
-        private static bool TryFindCell(Map map, out IntVec3 cell)
+        /// <summary>How many colony buildings sit under overhead mountain.</summary>
+        private static int DugIn(Map map) => map.listerBuildings.allBuildingsColonist.Count(b => Blights.UnderMountain(b.Position, map));
+
+        /// <summary>The more of the base is under the mountain, the likelier the mountain blights.</summary>
+        public override float BaseChanceThisGame
+        {
+            get
+            {
+                float c = base.BaseChanceThisGame;
+                BlightKind kind = Heart?.GetModExtension<BlightExtension>()?.kind ?? BlightKind.Knotweed;
+                if (!Blights.IsMountainKind(kind) || Find.CurrentMap == null)
+                {
+                    return c;
+                }
+                return c * Mathf.Clamp(DugIn(Find.CurrentMap) / 60f, 0.2f, 2f);
+            }
+        }
+
+        private static bool TryFindCell(Map map, BlightKind kind, out IntVec3 cell)
         {
             int min = HollowPawnsMod.Settings?.blightMinDistance ?? 25;
             int minSq = min * min;
             List<IntVec3> buildings = map.listerBuildings.allBuildingsColonist.Select(b => b.Position).ToList();
+            if (Blights.IsMountainKind(kind))
+            {
+                // Under thick mountain roof, in open ground (dug rooms or natural caves, fogged or not).
+                // Same distance from buildings if possible; failing that, at least 10 cells.
+                Predicate<IntVec3> under = c => Blights.UnderMountain(c, map) && c.Standable(map) && c.GetEdifice(map) == null;
+                int nearSq = 10 * 10;
+                return CellFinderLoose.TryFindRandomNotEdgeCellWith(3, c => under(c) && !buildings.Any(b => (b - c).LengthHorizontalSquared < minSq), map, out cell)
+                       || CellFinderLoose.TryFindRandomNotEdgeCellWith(3, c => under(c) && !buildings.Any(b => (b - c).LengthHorizontalSquared < nearSq), map, out cell);
+            }
             Predicate<IntVec3> open = c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) && c.GetEdifice(map) == null && !c.GetTerrain(map).IsWater;
             if (CellFinderLoose.TryFindRandomNotEdgeCellWith(3, c => open(c) && !buildings.Any(b => (b - c).LengthHorizontalSquared < minSq), map, out cell))
             {
@@ -933,6 +1151,9 @@ namespace HollowPawns
         public static ThingDef HP_CoreComputer;
         public static JobDef HP_StudyCore;
         public static HediffDef HP_Rooted;
+        public static HediffDef HP_Encased;
+        public static ThingDef HP_CrystalGrowth;
+        public static ThingDef HP_MagmaFlow;
 
         static BlightDefOf()
         {
