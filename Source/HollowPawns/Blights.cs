@@ -819,10 +819,14 @@ namespace HollowPawns
             int min = HollowPawnsMod.Settings?.blightMinDistance ?? 25;
             int minSq = min * min;
             List<IntVec3> buildings = map.listerBuildings.allBuildingsColonist.Select(b => b.Position).ToList();
-            return CellFinderLoose.TryFindRandomNotEdgeCellWith(3,
-                c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) && c.GetEdifice(map) == null && !c.GetTerrain(map).IsWater
-                     && !buildings.Any(b => (b - c).LengthHorizontalSquared < minSq),
-                map, out cell);
+            Predicate<IntVec3> open = c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) && c.GetEdifice(map) == null && !c.GetTerrain(map).IsWater;
+            if (CellFinderLoose.TryFindRandomNotEdgeCellWith(3, c => open(c) && !buildings.Any(b => (b - c).LengthHorizontalSquared < minSq), map, out cell))
+            {
+                return true;
+            }
+            // No room that far out (a big base on a small map): fall back to the no-build strip along the map edge,
+            // where there can never be colony buildings.
+            return CellFinderLoose.TryFindRandomNotEdgeCellWith(3, c => open(c) && c.InNoBuildEdgeArea(map), map, out cell);
         }
     }
 
