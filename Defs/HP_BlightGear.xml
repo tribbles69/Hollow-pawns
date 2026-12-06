@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== What studied blight cores unlock (4.40) ===================== -->
+  <!-- Rustworks: rust caster (corrosive rounds) and rustbloom alloy. Cryotech: permafrost, cryo rifle,
+       frost grenades. Idolcraft: weeping idol. Verdancy: living wall, snare vines, tame knotweed
+       (HP_Blights.xml). Code: BlightGear.cs. Not CE-patched yet. -->
+
+  <!-- ===================== Rustworks ===================== -->
+
+  <DamageDef>
+    <defName>HP_Corrode</defName>
+    <label>corrosion</label>
+    <workerClass>HollowPawns.DamageWorker_Corrode</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+    <deathMessage>{0} has been eaten away.</deathMessage>
+    <hediff>Burn</hediff>
+    <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+    <impactSoundType>Bullet</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <overkillPctToDestroyPart>0~0.7</overkillPctToDestroyPart>
+    <defaultDamage>14</defaultDamage>
+    <defaultArmorPenetration>0.6</defaultArmorPenetration>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Bullet_Corrode</defName>
+    <label>corrosive round</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.75, 0.4, 0.2)</color>
+    </graphicData>
+    <projectile>
+      <damageDef>HP_Corrode</damageDef>
+      <damageAmountBase>14</damageAmountBase>
+      <armorPenetrationBase>0.6</armorPenetrationBase>
+      <stoppingPower>1</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>HP_RustCaster</defName>
+    <label>rust caster</label>
+    <description>A rifle that fires rounds packed with live rust. They punch through armour and keep eating after they hit: everything the target wears corrodes, and metal it strikes rots.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_RustCaster</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <WorkToMake>40000</WorkToMake>
+      <Mass>3.6</Mass>
+      <AccuracyTouch>0.60</AccuracyTouch>
+      <AccuracyShort>0.70</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.55</AccuracyLong>
+      <RangedWeapon_Cooldown>1.6</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <HP_RustAlloy>50</HP_RustAlloy>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_Rustworks</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>HP_Bullet_Corrode</defaultProjectile>
+        <warmupTime>1.2</warmupTime>
+        <range>27.9</range>
+        <burstShotCount>2</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities><li>Blunt</li><li>Poke</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_RustAlloy</defName>
+    <label>rustbloom alloy</label>
+    <description>Steel and plasteel grown through with tamed rust: lighter than plasteel and nearly as tough. It is still hungry: metal stored right next to it slowly corrodes. Keep it on its own shelf.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_RustAlloy</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>11</MarketValue>
+      <Mass>0.3</Mass>
+      <StuffPower_Armor_Sharp>1.2</StuffPower_Armor_Sharp>
+      <StuffPower_Armor_Blunt>0.55</StuffPower_Armor_Blunt>
+      <StuffPower_Armor_Heat>0.45</StuffPower_Armor_Heat>
+      <StuffPower_Insulation_Cold>3</StuffPower_Insulation_Cold>
+      <StuffPower_Insulation_Heat>0</StuffPower_Insulation_Heat>
+      <SharpDamageMultiplier>1.1</SharpDamageMultiplier>
+      <BluntDamageMultiplier>1.0</BluntDamageMultiplier>
+    </statBases>
+    <stuffProps>
+      <categories>
+        <li>Metallic</li>
+      </categories>
+      <commonality>0</commonality>
+      <stuffAdjective>rustbloom</stuffAdjective>
+      <color>(0.62, 0.33, 0.2)</color>
+      <constructEffect>ConstructMetal</constructEffect>
+      <appearance>Metal</appearance>
+      <soundImpactBullet>BulletImpact_Metal</soundImpactBullet>
+      <soundMeleeHitSharp>MeleeHit_Metal_Sharp</soundMeleeHitSharp>
+      <soundMeleeHitBlunt>MeleeHit_Metal_Blunt</soundMeleeHitBlunt>
+      <statFactors>
+        <MaxHitPoints>1.6</MaxHitPoints>
+        <Beauty>1</Beauty>
+        <Flammability>0</Flammability>
+        <WorkToMake>1.3</WorkToMake>
+        <WorkToBuild>1.3</WorkToBuild>
+        <MeleeWeapon_CooldownMultiplier>0.9</MeleeWeapon_CooldownMultiplier>
+      </statFactors>
+    </stuffProps>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>HP_MakeRustAlloy</defName>
+    <label>grow rustbloom alloy</label>
+    <description>Seed steel and plasteel with tamed rust to grow rustbloom alloy.</description>
+    <jobString>Growing rustbloom alloy.</jobString>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Smith</effectWorking>
+    <soundWorking>Recipe_Smith</soundWorking>
+    <researchPrerequisite>HP_Rustworks</researchPrerequisite>
+    <recipeUsers>
+      <li>FabricationBench</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter><thingDefs><li>Steel</li></thingDefs></filter>
+        <count>10</count>
+      </li>
+      <li>
+        <filter><thingDefs><li>Plasteel</li></thingDefs></filter>
+        <count>5</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>Plasteel</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HP_RustAlloy>15</HP_RustAlloy>
+    </products>
+    <skillRequirements>
+      <Crafting>6</Crafting>
+    </skillRequirements>
+  </RecipeDef>
+
+  <!-- ===================== Cryotech ===================== -->
+
+  <DamageDef>
+    <defName>HP_CryoShot</defName>
+    <label>cryo shot</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isRanged>true</isRanged>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+    <deathMessage>{0} froze solid.</deathMessage>
+    <hediff>Frostbite</hediff>
+    <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+    <impactSoundType>Bullet</impactSoundType>
+    <armorCategory>Sharp</armorCategory>
+    <defaultDamage>10</defaultDamage>
+    <additionalHediffs>
+      <li>
+        <hediff>Hypothermia</hediff>
+        <severityPerDamageDealt>0.02</severityPerDamageDealt>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Bullet_Cryo</defName>
+    <label>cryo bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.6, 0.85, 1)</color>
+    </graphicData>
+    <projectile>
+      <damageDef>HP_CryoShot</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>0.3</armorPenetrationBase>
+      <stoppingPower>1.5</stoppingPower>
+      <speed>65</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseHumanMakeableGun">
+    <defName>HP_CryoRifle</defName>
+    <label>cryo rifle</label>
+    <description>A rifle that fires bolts of frost-core cold. Each hit frostbites and chills the target; a few hits leave them slowed with hypothermia.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_CryoRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <WorkToMake>36000</WorkToMake>
+      <Mass>3.4</Mass>
+      <AccuracyTouch>0.65</AccuracyTouch>
+      <AccuracyShort>0.75</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.5</AccuracyLong>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_Cryotech</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>HP_Bullet_Cryo</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>25.9</range>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+      <li>
+        <label>barrel</label>
+        <capacities><li>Blunt</li><li>Poke</li></capacities>
+        <power>9</power>
+        <cooldownTime>2</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <DamageDef>
+    <defName>HP_FrostBurst</defName>
+    <label>frost burst</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <isExplosive>true</isExplosive>
+    <makesAnimalsFlee>true</makesAnimalsFlee>
+    <deathMessage>{0} was frozen by a frost burst.</deathMessage>
+    <hediff>Frostbite</hediff>
+    <impactSoundType>Blunt</impactSoundType>
+    <armorCategory>Heat</armorCategory>
+    <defaultDamage>6</defaultDamage>
+    <defaultStoppingPower>0.5</defaultStoppingPower>
+    <defaultArmorPenetration>0</defaultArmorPenetration>
+    <buildingDamageFactorImpassable>0.1</buildingDamageFactorImpassable>
+    <buildingDamageFactorPassable>0.1</buildingDamageFactorPassable>
+    <plantDamageFactor>2</plantDamageFactor>
+    <explosionCellFleck>BlastDry</explosionCellFleck>
+    <explosionColorCenter>(0.8, 0.95, 1.0)</explosionColorCenter>
+    <explosionColorEdge>(0.5, 0.75, 1.0)</explosionColorEdge>
+    <soundExplosion>Explosion_Stun</soundExplosion>
+    <additionalHediffs>
+      <li>
+        <hediff>Hypothermia</hediff>
+        <severityPerDamageDealt>0.05</severityPerDamageDealt>
+      </li>
+    </additionalHediffs>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>HP_Proj_FrostGrenade</defName>
+    <label>frost grenade</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/HP_FrostGrenade</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <explosionRadius>2.9</explosionRadius>
+      <damageDef>HP_FrostBurst</damageDef>
+      <damageAmountBase>6</damageAmountBase>
+      <explosionDelay>100</explosionDelay>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMakeableGrenade">
+    <defName>HP_FrostGrenades</defName>
+    <label>frost grenades</label>
+    <description>Glass shells of frost-core slush. They burst in a freezing cloud that frostbites, chills and slows everyone caught in it, and kills plants.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_FrostGrenades</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <Mass>1</Mass>
+      <RangedWeapon_Cooldown>2.66</RangedWeapon_Cooldown>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_Cryotech</researchPrerequisite>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <label>throw frost grenade</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>4</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+        <defaultProjectile>HP_Proj_FrostGrenade</defaultProjectile>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_Permafrost</defName>
+    <label>permafrost</label>
+    <description>Floor-laid tiles of grown frost-core crystal. Each one pulls heat out of its room with no power, down to about -12°C: a few make a freezer. They sit under furniture and shelves like conduits.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Permafrost</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <clearBuildingArea>false</clearBuildingArea>
+    <designationCategory>Temperature</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Cryotech</li>
+    </researchPrerequisites>
+    <building>
+      <isEdifice>false</isEdifice>
+      <ai_chillDestination>false</ai_chillDestination>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>-4</heatPerSecond>
+        <heatPushMinTemperature>-12</heatPushMinTemperature>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== Idolcraft ===================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_WeepingIdol</defName>
+    <label>weeping idol</label>
+    <description>A carved figure with a corrupted heart sealed in its chest. It weeps: power into the grid with no fuel, and every couple of days a tear of soul essence. It also spills corruption over the ground around it for as long as it stands. A cult's engine; a purist's dilemma.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_WeepingIdol</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2.4)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <designationCategory>Power</designationCategory>
+    <researchPrerequisites>
+      <li>HP_IdolCraft</li>
+    </researchPrerequisites>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costStuffCount>150</costStuffCount>
+    <costList>
+      <HP_SoulEssence>20</HP_SoulEssence>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>8000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-10</Beauty>
+    </statBases>
+    <specialDisplayRadius>3.9</specialDisplayRadius>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-600</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="HollowPawns.CompProperties_WeepingIdol">
+        <daysPerEssence>2</daysPerEssence>
+        <spill>3</spill>
+        <radius>3.9</radius>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== Verdancy ===================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_LivingWall</defName>
+    <label>living wall</label>
+    <description>A wall of woven knotweed trunks that heals itself: it regrows a tenth of its strength every few hours. It burns, though.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_LivingWall</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <blockWind>true</blockWind>
+    <blockLight>true</blockLight>
+    <fillPercent>1</fillPercent>
+    <coversFloor>true</coversFloor>
+    <castEdgeShadows>true</castEdgeShadows>
+    <staticSunShadowHeight>1.0</staticSunShadowHeight>
+    <holdsRoof>true</holdsRoof>
+    <canOverlapZones>false</canOverlapZones>
+    <rotatable>false</rotatable>
+    <fertility>0</fertility>
+    <designationCategory>Structure</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Verdancy</li>
+    </researchPrerequisites>
+    <building>
+      <isInert>true</isInert>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <statBases>
+      <MaxHitPoints>420</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>12</WoodLog>
+      <HP_KnotweedShoots>6</HP_KnotweedShoots>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_SnareVines</defName>
+    <label>snare vines</label>
+    <description>A mat of trained knotweed that grabs at anyone who doesn't know it's there and roots them in place for a while. It doesn't wound and it stays set after it springs.</description>
+    <thingClass>HollowPawns.Building_SnareVines</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_SnareVines</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Standable</passability>
+    <tickerType>Normal</tickerType>
+    <rotatable>false</rotatable>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <designationCategory>Security</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Verdancy</li>
+    </researchPrerequisites>
+    <building>
+      <isTrap>true</isTrap>
+      <trapDestroyOnSpring>false</trapDestroyOnSpring>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Flammability>1</Flammability>
+      <Beauty>-2</Beauty>
+      <TrapSpringChance>1</TrapSpringChance>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+      <HP_KnotweedShoots>10</HP_KnotweedShoots>
+    </costList>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>HP_Rooted</defName>
+    <label>rooted</label>
+    <description>Wrapped in snare vines. Barely able to move until they're torn free.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.5, 0.8, 0.4)</defaultLabelColor>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>1500~2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Containment lab (4.40) ===================== -->
+  <!-- A chamber that holds a blight core as its fuel, a control desk where a researcher studies it, pylons
+       that hold the field and computers that speed the study. Studying finishes a study project that a
+       research bench can't (it "needs" the desk, which is no bench), and that project gates the core's
+       real research. Code: BlightLab.cs. -->
+
+  <ResearchProjectDef>
+    <defName>HP_BlightContainment</defName>
+    <label>blight containment</label>
+    <description>A shielded chamber, field pylons and a control desk: enough to hold a blight's core while someone studies it. Studying is long and dangerous, and the chamber must never lose power for long.</description>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>1.20</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- Study projects: finished only by studying a core in the chamber. -->
+  <ResearchProjectDef Name="HP_CoreStudyBase" Abstract="True">
+    <baseCost>500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_BlightContainment</li>
+    </prerequisites>
+    <requiredResearchBuilding>HP_ContainmentDesk</requiredResearchBuilding>
+    <tab>HP_Research</tab>
+    <researchViewX>5.00</researchViewX>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="HP_CoreStudyBase">
+    <defName>HP_StudyKnotCore</defName>
+    <label>study: knot core</label>
+    <description>Can't be researched at a bench. Kill a knotweed heart, load its knot core into a containment chamber and study it at the control desk.</description>
+    <researchViewY>0.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="HP_CoreStudyBase">
+    <defName>HP_StudyRustCore</defName>
+    <label>study: rust core</label>
+    <description>Can't be researched at a bench. Kill a rust heart, load its rust core into a containment chamber and study it at the control desk.</description>
+    <researchViewY>0.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="HP_CoreStudyBase">
+    <defName>HP_StudyCorruptedHeart</defName>
+    <label>study: corrupted heart</label>
+    <description>Can't be researched at a bench. Kill a corruption heart, load what's left of it into a containment chamber and study it at the control desk.</description>
+    <researchViewY>1.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef ParentName="HP_CoreStudyBase">
+    <defName>HP_StudyFrostCore</defName>
+    <label>study: frost core</label>
+    <description>Can't be researched at a bench. Kill a chill heart, load its frost core into a containment chamber and study it at the control desk.</description>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- What the studies unlock. -->
+  <ResearchProjectDef>
+    <defName>HP_Verdancy</defName>
+    <label>verdancy</label>
+    <description>What the knot core taught: walls of living vine that regrow their damage, snare vines that root raiders in place, and a tame knotweed crop that doesn't spread.</description>
+    <baseCost>1600</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_StudyKnotCore</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>0.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_Rustworks</defName>
+    <label>rustworks</label>
+    <description>What the rust core taught: corrosive rounds that strip armour and eat what the target wears, and rustbloom alloy, strong and light but hungry for any metal stored beside it.</description>
+    <baseCost>2400</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_StudyRustCore</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>0.80</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_IdolCraft</defName>
+    <label>idolcraft</label>
+    <description>What the corrupted heart taught: the weeping idol, which gives power without fuel and drips soul essence, and stains the ground around it with corruption for as long as it stands.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_StudyCorruptedHeart</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>1.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_Cryotech</defName>
+    <label>cryotech</label>
+    <description>What the frost core taught: permafrost floor that keeps a room cold with no power, cryo rifles that chill and slow, and frost grenades.</description>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_StudyFrostCore</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>6.00</researchViewX>
+    <researchViewY>2.40</researchViewY>
+  </ResearchProjectDef>
+
+  <!-- ===================== Chamber ===================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_ContainmentChamber</defName>
+    <label>containment chamber</label>
+    <description>A shielded 5x5 chamber that holds a blight core in a field while it's studied. Allow refuelling and haulers bring it a core.\n\nIt needs a control desk linked to it, where a researcher does the study. Linked field pylons hold the field: fewer than the core needs and the chamber arcs, and accidents get worse. Linked computers speed the study.\n\nIt draws a lot of power. If the power stays off for more than about an hour while a study is under way, the field collapses: the core detonates and its blight is loose again. Batteries and a backup generator are part of the build.</description>
+    <thingClass>HollowPawns.Building_ContainmentChamber</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_ContainmentChamber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-3)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_BlightContainment</li>
+    </researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>-6</Beauty>
+    </statBases>
+    <costList>
+      <Steel>400</Steel>
+      <Plasteel>80</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>1500</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>0</fuelConsumptionRate>
+        <fuelCapacity>1</fuelCapacity>
+        <initialFuelPercent>0</initialFuelPercent>
+        <autoRefuelPercent>1</autoRefuelPercent>
+        <initialAllowAutoRefuel>false</initialAllowAutoRefuel>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showFuelGizmo>true</showFuelGizmo>
+        <drawOutOfFuelOverlay>false</drawOutOfFuelOverlay>
+        <drawFuelGaugeInMap>false</drawFuelGaugeInMap>
+        <fuelLabel>core</fuelLabel>
+        <fuelFilter>
+          <thingDefs>
+            <li>HP_KnotCore</li>
+            <li>HP_RustCore</li>
+            <li>HP_CorruptedHeartCore</li>
+            <li>HP_FrostCore</li>
+          </thingDefs>
+        </fuelFilter>
+      </li>
+      <li Class="CompProperties_AffectedByFacilities">
+        <linkableFacilities>
+          <li>HP_ContainmentDesk</li>
+          <li>HP_FieldPylon</li>
+          <li>HP_CoreComputer</li>
+        </linkableFacilities>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_ContainmentDesk</defName>
+    <label>containment control desk</label>
+    <description>Screens, dials and a chair: where a researcher studies the core in a linked containment chamber. Study is Research work and uses research speed. The person at the desk is the one at risk if the core lashes out.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_ContainmentDesk</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.5</fillPercent>
+    <pathCost>42</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_BlightContainment</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>300</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>12</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_FieldPylon</defName>
+    <label>field pylon</label>
+    <description>A humming coil mast that strengthens a nearby containment chamber's field. Each core needs a number of powered pylons to be held safely; more than that makes accidents rarer still. Up to eight per chamber.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_FieldPylon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1.6)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <pathCost>42</pathCost>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_BlightContainment</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>2000</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(120,200,255,0)</glowColor>
+      </li>
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>8</maxSimultaneous>
+        <maxDistance>6</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_CoreComputer</defName>
+    <label>analysis bank</label>
+    <description>Racks of computers crunching readings from a nearby containment chamber. Each powered bank makes study 25% faster. Up to four per chamber.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CoreComputer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_BlightContainment</li>
+    </researchPrerequisites>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>3000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>300</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Facility">
+        <maxSimultaneous>4</maxSimultaneous>
+        <maxDistance>8</maxDistance>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <!-- ===================== Study job ===================== -->
+
+  <JobDef>
+    <defName>HP_StudyCore</defName>
+    <driverClass>HollowPawns.JobDriver_StudyCore</driverClass>
+    <reportString>studying a blight core.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>HP_StudyCore</defName>
+    <label>study blight cores</label>
+    <giverClass>HollowPawns.WorkGiver_StudyCore</giverClass>
+    <workType>Research</workType>
+    <priorityInType>90</priorityInType>
+    <verb>study</verb>
+    <gerund>studying</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>
