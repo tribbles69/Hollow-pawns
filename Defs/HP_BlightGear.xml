@@ -664,7 +664,7 @@
     <size>(2,2)</size>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
-    <fillPercent>0.8</fillPercent>
+    <fillPercent>1</fillPercent>
     <tickerType>Rare</tickerType>
     <rotatable>false</rotatable>
     <designationCategory>Power</designationCategory>

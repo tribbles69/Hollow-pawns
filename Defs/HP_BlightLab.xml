@@ -346,7 +346,7 @@
     <size>(1,2)</size>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
-    <fillPercent>0.9</fillPercent>
+    <fillPercent>1</fillPercent>
     <designationCategory>Misc</designationCategory>
     <researchPrerequisites>
       <li>HP_BlightContainment</li>
