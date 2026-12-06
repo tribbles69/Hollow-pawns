@@ -700,6 +700,26 @@ Was planned as its own mod (Oct 2026); Aaron moved it into Hollow Pawns. The poi
 - Heat sources (campfires, torches, heaters) keep a ring clear around them. When the fuel runs out the chill rushes in: a logistics problem more than a fight.
 - Upside: frozen tiles preserve food without a freezer.
 
+**Hearts and cores: kill it, then destroy or study (6 Dec 2026)**
+- Every blight grows from a **heart**. Killing the heart ends the spread and drops its **core** (rust core, frost core, corrupted heart, knot heart).
+- **Destroy it:** safe, a small one-off reward.
+- **Study it:** each core gates its own research, like mechanoid parts gate mech research. Nothing in a blight's tree can be researched without studying its core. Study is **long** (several days of researcher time) and dangerous.
+- **Events while studying** (rolled only while study is running, on the rare tick):
+  - Shared: the core ruptures and explodes; the researcher has a heart attack.
+  - Rust: sheds rust onto the lab floor, restarting the blight indoors.
+  - Frost: flash freeze in the room, hypothermia for anyone inside.
+  - Corruption: soul-shock burst, or a ghost (4.8).
+  - Vines: it sprouts, knotweed starts through the lab.
+- Risk climbs as the study goes on. A researched **containment setup** (a proper room for it) lowers it, so where you study matters.
+
+**What each core unlocks**
+| Core | Unlocks |
+|---|---|
+| Rust | **Corrosive ammo** that strips armour and eats the target's gear (CE: a corrosive variant generated like the soul rounds); a **rare alloy**, strong and light, that slowly corrodes metal stored next to it. |
+| Frost | **Permafrost tiles**: a buildable floor that keeps a room cold with no power (free freezers); **cryo weapons** that slow and chill; **frost grenades**. |
+| Corruption | **Weeping idol**: drips soul essence or power with no fuel, but spills corruption (4.28) around it. A cult-run engine and a purist's dilemma. |
+| Vines | **Living walls** that regrow their own damage; **snare vines**, a trap floor that roots raiders in place; a **tame knotweed** strain, a fast food crop that doesn't spread. |
+
 **Open decisions**
 - What spawns a source (incident, quest, event chain) and how often.
 - Exact counters and rewards for each; numbers after first play.
