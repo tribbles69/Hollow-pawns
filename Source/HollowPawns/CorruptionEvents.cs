@@ -143,6 +143,42 @@ namespace HollowPawns
             }
         }
 
+        public override IEnumerable<Gizmo> GetGizmos()
+        {
+            foreach (Gizmo g in base.GetGizmos())
+            {
+                yield return g;
+            }
+            // Idolcraft (4.40): a claimed idol can be made into a weeping idol with a heart sealed in it.
+            ThingDef weeping = DefDatabase<ThingDef>.GetNamedSilentFail("HP_WeepingIdol");
+            ResearchProjectDef craft = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("HP_IdolCraft");
+            if (weeping == null || craft == null || !craft.IsFinished || Faction != Faction.OfPlayer)
+            {
+                yield break;
+            }
+            var cmd = new Command_Action
+            {
+                defaultLabel = "Make weeping idol",
+                defaultDesc = "Plan a weeping idol here: builders seal a corrupted heart grown from soul essence into this idol. It gives power with no fuel and drips soul essence, and keeps fouling the ground around it. The idol is taken up into the build; cancel the plan and it's gone.",
+                icon = ContentFinder<Texture2D>.Get("Things/Building/HP_WeepingIdol"),
+                action = () =>
+                {
+                    Map map = Map;
+                    IntVec3 pos = Position;
+                    AcceptanceReport ok = GenConstruct.CanPlaceBlueprintAt(weeping, pos, Rot4.North, map, false, this);
+                    if (!ok.Accepted)
+                    {
+                        Messages.Message("No room for a weeping idol here: " + ok.Reason, this, MessageTypeDefOf.RejectInput, false);
+                        return;
+                    }
+                    Corruption.For(map)?.Deregister(this);
+                    Destroy(DestroyMode.Vanish);
+                    GenConstruct.PlaceBlueprintForBuild(weeping, pos, map, Rot4.North, Faction.OfPlayer, null);
+                },
+            };
+            yield return cmd;
+        }
+
         public override string GetInspectString()
         {
             string b = base.GetInspectString();

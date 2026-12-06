@@ -3,7 +3,7 @@
 
   <!-- ===================== What studied blight cores unlock (4.40) ===================== -->
   <!-- Rustworks: rust caster (corrosive rounds) and rustbloom alloy. Cryotech: permafrost, cryo rifle,
-       frost grenades. Idolcraft: weeping idol. Verdancy: living wall, snare vines, tame knotweed
+       frost grenades. Idolcraft: weeping idol (made from a claimed fallen idol). Verdancy: living wall, snare vines, tame knotweed
        (HP_Blights.xml). Code: BlightGear.cs. Not CE-patched yet. -->
 
   <!-- ===================== Rustworks ===================== -->
@@ -419,7 +419,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>HP_WeepingIdol</defName>
     <label>weeping idol</label>
-    <description>A carved figure with a corrupted heart sealed in its chest. It weeps: power into the grid with no fuel, and every couple of days a tear of soul essence. It also spills corruption over the ground around it for as long as it stands. A cult's engine; a purist's dilemma.</description>
+    <description>A fallen idol with a corrupted heart sealed in its chest. It weeps: power into the grid with no fuel, and every couple of days a tear of soul essence. It also spills corruption over the ground around it for as long as it stands. A cult's engine; a purist's dilemma.\n\nCan't be built from scratch: claim a fallen idol and use Make weeping idol on it.</description>
     <graphicData>
       <texPath>Things/Building/HP_WeepingIdol</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -431,16 +431,12 @@
     <fillPercent>0.8</fillPercent>
     <tickerType>Rare</tickerType>
     <rotatable>false</rotatable>
-    <designationCategory>Power</designationCategory>
+    <!-- No designation category: only made from a claimed fallen idol (Building_FallenIdol's gizmo places the blueprint). -->
     <researchPrerequisites>
       <li>HP_IdolCraft</li>
     </researchPrerequisites>
-    <stuffCategories>
-      <li>Stony</li>
-    </stuffCategories>
-    <costStuffCount>150</costStuffCount>
     <costList>
-      <HP_SoulEssence>20</HP_SoulEssence>
+      <HP_SoulEssence>30</HP_SoulEssence>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
     <statBases>

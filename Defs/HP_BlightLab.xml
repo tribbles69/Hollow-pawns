@@ -93,7 +93,7 @@
   <ResearchProjectDef>
     <defName>HP_IdolCraft</defName>
     <label>idolcraft</label>
-    <description>What the corrupted heart taught: the weeping idol, which gives power without fuel and drips soul essence, and stains the ground around it with corruption for as long as it stands.</description>
+    <description>What the corrupted heart taught: how to seal a heart grown from soul essence into a fallen idol. The weeping idol gives power without fuel and drips soul essence, and stains the ground around it with corruption for as long as it stands. Claim a fallen idol to make one.</description>
     <baseCost>2000</baseCost>
     <techLevel>Industrial</techLevel>
     <prerequisites>

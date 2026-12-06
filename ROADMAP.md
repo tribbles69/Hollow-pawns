@@ -729,7 +729,7 @@ A research bench won't do for this. Studying a core needs its own powered lab.
 |---|---|
 | Rust | **Corrosive ammo** that strips armour and eats the target's gear (CE: a corrosive variant generated like the soul rounds); a **rare alloy**, strong and light, that slowly corrodes metal stored next to it. |
 | Frost | **Permafrost tiles**: a buildable floor that keeps a room cold with no power (free freezers); **cryo weapons** that slow and chill; **frost grenades**. |
-| Corruption | **Weeping idol**: drips soul essence or power with no fuel, but spills corruption (4.28) around it. A cult-run engine and a purist's dilemma. |
+| Corruption | **Weeping idol**, made from a claimed fallen idol (decided 6 Dec 2026; the event already existed, so the idol gets a second use):  drips soul essence or power with no fuel, but spills corruption (4.28) around it. A cult-run engine and a purist's dilemma. |
 | Vines | **Living walls** that regrow their own damage; **snare vines**, a trap floor that roots raiders in place; a **tame knotweed** strain, a fast food crop that doesn't spread. |
 
 **Open decisions**
