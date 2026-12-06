@@ -1053,11 +1053,12 @@ namespace HollowPawns
     /// Draws blight stains over whatever stands on a cell, vanilla or modded walls alike, as one baked mesh per map
     /// section. Rebuilt only when a cell in its section changes. Corruption shows through its own overlay (4.28).
     /// </summary>
+    [StaticConstructorOnStartup]
     public class SectionLayer_Blights : SectionLayer
     {
-        private static Material[] knotweed;
-        private static Material[] rust;
-        private static Material[] chill;
+        private static readonly Material[] knotweed = Mats("Things/Blight/HP_KnotweedStain");
+        private static readonly Material[] rust = Mats("Things/Blight/HP_RustStain");
+        private static readonly Material[] chill = Mats("Things/Blight/HP_ChillStain");
 
         public SectionLayer_Blights(Section section) : base(section)
         {
@@ -1080,9 +1081,6 @@ namespace HollowPawns
             {
                 return;
             }
-            knotweed = knotweed ?? Mats("Things/Blight/HP_KnotweedStain");
-            rust = rust ?? Mats("Things/Blight/HP_RustStain");
-            chill = chill ?? Mats("Things/Blight/HP_ChillStain");
             float y = AltitudeLayer.BuildingOnTop.AltitudeFor();
             foreach (IntVec3 c in section.CellRect)
             {
