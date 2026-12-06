@@ -712,6 +712,17 @@ Was planned as its own mod (Oct 2026); Aaron moved it into Hollow Pawns. The poi
   - Vines: it sprouts, knotweed starts through the lab.
 - Risk climbs as the study goes on. A researched **containment setup** (a proper room for it) lowers it, so where you study matters.
 
+**Containment lab (6 Dec 2026)**
+A research bench won't do for this. Studying a core needs its own powered lab.
+- **Containment chamber (5x5):** the core sits inside. Impassable, heavy power draw, glows while running. Only works (rare tick) while a study is running.
+- **Control desk:** linked to the chamber like the multi-analyzer to the hi-tech bench (vanilla facility linking). A researcher works here; Intellectual sets the speed. The heart-attack event hits whoever is at the desk.
+- **Field pylons** around the chamber (linked facilities): each adds field strength. Stronger field = lower event chance, and more of each event stays inside the chamber.
+- **Computer banks** linked to the desk: each speeds study. Pylons (safety) vs computers (speed) is the trade.
+- **Power is the safety:** chamber, pylons and computers all draw heavily. Too few pylons for the core and the chamber can **arc and short**, zzzt-style, taking the grid down with it.
+- **Blip vs blackout:** the field holds through a short blip on stored charge (a grace period, first guess about an in-game hour). A full outage past that and the field collapses: **the core detonates, a big explosion**, and the blight it came from is released into what's left of the lab. Batteries, backup generators and protected lines become part of the build; a raid on the generators is now a containment breach.
+- **Field up vs down:** with the field up, an explosion or flash freeze stays in the chamber and damages the equipment; with it down, it hits the room.
+- Tick cost: the chamber only on the rare tick while studying; pylons and computers are plain linked facilities (vanilla `CompFacility` / `CompAffectedByFacilities`), no ticking of their own. The blackout timer is one counter on the chamber, started by the power-off signal.
+
 **What each core unlocks**
 | Core | Unlocks |
 |---|---|
