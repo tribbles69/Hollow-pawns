@@ -12,10 +12,24 @@ namespace HollowPawns
         /// <summary>Thralls use the lean HP_Thrall think tree (4.26). Off falls back to the full humanlike tree.</summary>
         public bool leanThrallBrain = true;
 
+        /// <summary>Blights (4.40): each can be switched off, and spread speed and patch size scaled.</summary>
+        public bool blightKnotweed = true;
+        public bool blightRust = true;
+        public bool blightCorruption = true;
+        public bool blightChill = true;
+        public float blightSpreadSpeed = 1f;
+        public float blightMaxSize = 1f;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref ghostChance, "ghostChance", 0.01f);
             Scribe_Values.Look(ref leanThrallBrain, "leanThrallBrain", true);
+            Scribe_Values.Look(ref blightKnotweed, "blightKnotweed", true);
+            Scribe_Values.Look(ref blightRust, "blightRust", true);
+            Scribe_Values.Look(ref blightCorruption, "blightCorruption", true);
+            Scribe_Values.Look(ref blightChill, "blightChill", true);
+            Scribe_Values.Look(ref blightSpreadSpeed, "blightSpreadSpeed", 1f);
+            Scribe_Values.Look(ref blightMaxSize, "blightMaxSize", 1f);
         }
     }
 
@@ -41,6 +55,16 @@ namespace HollowPawns
             list.Gap();
             list.CheckboxLabeled("Lean thrall brain", ref Settings.leanThrallBrain,
                 "Thralls think with a cut-down think tree: no recreation, socialising or styling; idle thralls stand down at muster spots. Much cheaper for big thrall bases. Turn off if thralls misbehave.");
+            list.GapLine();
+            list.Label("Blights: creeping spreads that grow from a heart. Off stops new hearts; ones already on the map carry on.");
+            list.CheckboxLabeled("Knotweed", ref Settings.blightKnotweed);
+            list.CheckboxLabeled("Rust", ref Settings.blightRust);
+            list.CheckboxLabeled("Corruption blight", ref Settings.blightCorruption);
+            list.CheckboxLabeled("Chill", ref Settings.blightChill);
+            list.Label("Blight spread speed: x" + Settings.blightSpreadSpeed.ToString("0.0#"));
+            Settings.blightSpreadSpeed = Mathf.Round(list.Slider(Settings.blightSpreadSpeed, 0.25f, 3f) * 20f) / 20f;
+            list.Label("Blight max size: x" + Settings.blightMaxSize.ToString("0.0#"));
+            Settings.blightMaxSize = Mathf.Round(list.Slider(Settings.blightMaxSize, 0.25f, 3f) * 20f) / 20f;
             list.End();
         }
     }
