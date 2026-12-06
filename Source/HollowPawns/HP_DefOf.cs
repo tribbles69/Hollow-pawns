@@ -91,15 +91,19 @@ namespace HollowPawns
         [MayRequireBiotech] public static GeneDef HP_CorruptedSoul;
         [MayRequireBiotech] public static GeneDef HP_Soulless;
         [MayRequireBiotech] public static XenotypeDef HP_ThrallXenotype;
-        [MayRequireBiotech] public static PawnKindDef HP_ThrallKind;
-        [MayRequireBiotech] public static HediffDef HP_ThrallDecay;
-        [MayRequireBiotech] public static FactionDef HP_Demons;
-        [MayRequireBiotech] public static IncidentDef HP_DemonWave;
+        public static PawnKindDef HP_ThrallKind;
+        public static HediffDef HP_ThrallDecay;
+        public static FactionDef HP_Demons;
+        public static IncidentDef HP_DemonWave;
         [MayRequireBiotech] public static HediffDef HP_CoreDark;
         [MayRequireBiotech] public static JobDef HP_FeedDreadnought;
         [MayRequireBiotech] public static HediffDef HP_SoulStarved;
-        [MayRequireBiotech] public static PawnsArrivalModeDef HP_RiftEmerge;
-        [MayRequireBiotech] public static ThingDef HP_GreatRift;
+        public static PawnsArrivalModeDef HP_RiftEmerge;
+        public static ThingDef HP_GreatRift;
+
+        // No-Biotech stand-ins for the demon and thrall genes (always loaded).
+        public static HediffDef HP_DemonBlood;
+        public static HediffDef HP_SoullessBody;
 
         static HP_DefOf()
         {
