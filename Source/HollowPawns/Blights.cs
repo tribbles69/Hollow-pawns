@@ -813,11 +813,15 @@ namespace HollowPawns
             return true;
         }
 
+        /// <summary>Anywhere on the map, edges included, but never within the mod setting's distance (default 25) of a colony building.</summary>
         private static bool TryFindCell(Map map, out IntVec3 cell)
         {
-            return CellFinderLoose.TryFindRandomNotEdgeCellWith(12,
-                c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) && !map.areaManager.Home[c] && c.GetEdifice(map) == null
-                     && !c.GetTerrain(map).IsWater,
+            int min = HollowPawnsMod.Settings?.blightMinDistance ?? 25;
+            int minSq = min * min;
+            List<IntVec3> buildings = map.listerBuildings.allBuildingsColonist.Select(b => b.Position).ToList();
+            return CellFinderLoose.TryFindRandomNotEdgeCellWith(3,
+                c => c.Standable(map) && !c.Fogged(map) && !c.Roofed(map) && c.GetEdifice(map) == null && !c.GetTerrain(map).IsWater
+                     && !buildings.Any(b => (b - c).LengthHorizontalSquared < minSq),
                 map, out cell);
         }
     }

@@ -308,7 +308,7 @@ Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **
 **Art:** every building and every item, drug and weapon sprite is painted (Higgsfield, Nov 2026); `gen_textures.py` lists them in `PAINTED` and won't overwrite them. Still placeholders: icons, faction marks, hero art, the soul wisp and bolt, the ghost and the worn flayed face, and the conscript belt and goggles. If a texture tool (RimSort/RimPy's todds) has made `.dds` copies next to the PNGs, delete the `.dds` for anything repainted, or the game keeps showing the old placeholder.
 
 ### Blights (4.40, new, not yet compiled or tested)
-- **Four creeping blights**, each from a **heart** that bursts up away from your base (incidents from day 20, uncommon). Only the heart does any work; the blighted ground is drawn as stains over whatever stands there, modded walls included.
+- **Four creeping blights**, each from a **heart** that bursts up at least 25 cells from your buildings (a mod setting) (incidents from day 20, uncommon). Only the heart does any work; the blighted ground is drawn as stains over whatever stands there, modded walls included.
   - **Knotweed:** spreads fast over soil and soft floors, kills other plants and grows **blight knotweed** you can harvest for food. An overgrown patch damages furniture and cracks walls. Fire clears it; paved and stone floors stop it.
   - **Rust:** slow and relentless. Creeps over floors and slowly into built walls, eating buildings (metal fastest) and cutting anyone standing in it. The heart takes a third of normal damage and regrows. Fire does nothing.
   - **Corruption:** pushes soul corruption outward (the corruption overlay shows it). With Biotech, demons tear out of its ground and attack anything nearby, raiders included. Cleansing takes ground back; its corruption stays after the heart dies.
@@ -318,7 +318,7 @@ Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **
 - **Accidents** while studying, more often as the study nears the end and when the field is weak: the core ruptures, the researcher has a heart attack, or the core lashes out its own way (a small outbreak of its blight in the lab, a flash freeze, a soul burst). With the field up, ruptures stay in the chamber.
 - **Power cuts:** the field holds about an hour on stored charge. After that it collapses: a big explosion and the core's blight is loose again near the lab.
 - **What studies unlock:** *Verdancy* (living walls that regrow, snare vines that root raiders, tame knotweed crop), *Rustworks* (rust caster rifle with corrosive rounds that eat armour and gear; rustbloom alloy, light and tough but it corrodes metal stored next to it), *Idolcraft* (claim a fallen idol and use *Make weeping idol*: 600 W with no fuel, a soul essence every two days, corruption all round it), *Cryotech* (permafrost tiles that chill a room with no power, cryo rifle, frost grenades).
-- **Mod settings:** each blight on or off, spread speed and max size.
+- **Mod settings:** each blight on or off, spread speed, max size, and how far from your buildings hearts must surface (default 25 cells; anywhere else on the map, edges included).
 - Art from Higgsfield: run `python Source/tools/fetch_blight_art.py` once to replace the placeholders. The stains are drawn by `gen_blight_textures.py`.
 
 ### Combat Extended (only loads with CE)

@@ -20,6 +20,9 @@ namespace HollowPawns
         public float blightSpreadSpeed = 1f;
         public float blightMaxSize = 1f;
 
+        /// <summary>Hearts never surface within this many cells of a colony building.</summary>
+        public int blightMinDistance = 25;
+
         public override void ExposeData()
         {
             Scribe_Values.Look(ref ghostChance, "ghostChance", 0.01f);
@@ -30,6 +33,7 @@ namespace HollowPawns
             Scribe_Values.Look(ref blightChill, "blightChill", true);
             Scribe_Values.Look(ref blightSpreadSpeed, "blightSpreadSpeed", 1f);
             Scribe_Values.Look(ref blightMaxSize, "blightMaxSize", 1f);
+            Scribe_Values.Look(ref blightMinDistance, "blightMinDistance", 25);
         }
     }
 
@@ -65,6 +69,9 @@ namespace HollowPawns
             Settings.blightSpreadSpeed = Mathf.Round(list.Slider(Settings.blightSpreadSpeed, 0.25f, 3f) * 20f) / 20f;
             list.Label("Blight max size: x" + Settings.blightMaxSize.ToString("0.0#"));
             Settings.blightMaxSize = Mathf.Round(list.Slider(Settings.blightMaxSize, 0.25f, 3f) * 20f) / 20f;
+            list.Label("Blight hearts surface at least " + Settings.blightMinDistance + " cells from your buildings",
+                tooltip: "Hearts can come up anywhere on the map, edges included, but never closer than this to anything you've built. Default 25.");
+            Settings.blightMinDistance = Mathf.RoundToInt(list.Slider(Settings.blightMinDistance, 0f, 60f));
             list.End();
         }
     }
