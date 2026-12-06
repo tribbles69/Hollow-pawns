@@ -2,41 +2,27 @@
 <Defs>
 
   <!-- ===================== Thralls and clone vats (4.5) =====================
-       Vat-grown adults born without a soul (SoulUtility.IsSoulless keys off the Soulless gene).
-       Hauling, firefighting and fighting only; only food and rest needs (Harmony patch on
-       Pawn_NeedsTracker.ShouldHaveNeed, shared with husks); no pain; no social life; 30 days. -->
+       Vat-grown adults born without a soul. Hauling, firefighting and fighting only; only food and rest
+       needs (Harmony patch on Pawn_NeedsTracker.ShouldHaveNeed, shared with husks); no pain; no social
+       life; 30 days. With Biotech they're the thrall xenotype (Soulless gene, Mods/Biotech); without it
+       they carry the soulless body hediff below, which does the same job. Either way
+       SoulUtility.IsSoulless knows them. -->
 
-  <GeneDef>
-    <defName>HP_Soulless</defName>
+  <HediffDef>
+    <defName>HP_SoullessBody</defName>
     <label>soulless</label>
-    <description>Grown without a soul. Carriers feel nothing, want nothing but food and sleep, never talk, never break, and can only haul, fight fires and fight. They are the only things alive without a soul.</description>
-    <iconPath>UI/Icons/HP_Soulless</iconPath>
-    <displayOrderInCategory>901</displayOrderInCategory>
-    <painFactor>0</painFactor>
-    <disabledWorkTags>ManualSkilled, Intellectual, Social, Artistic, Crafting, Cooking, Mining, PlantWork, Caring, Animals, Constructing, Cleaning</disabledWorkTags>
-    <biostatCpx>3</biostatCpx>
-    <biostatMet>2</biostatMet>
-    <canGenerateInGeneSet>false</canGenerateInGeneSet>
-    <selectionWeight>0</selectionWeight>
-  </GeneDef>
-
-  <XenotypeDef>
-    <defName>HP_ThrallXenotype</defName>
-    <label>thrall</label>
-    <description>Vat-grown soldiers with no soul. They haul, fight fires and fight, feel nothing, need only food and sleep, and last about thirty days before they fail.</description>
-    <descriptionShort>Vat-grown, soulless, short-lived soldiers and haulers.</descriptionShort>
-    <iconPath>UI/Icons/HP_Soulless</iconPath>
-    <inheritable>false</inheritable>
-    <!-- Only ever from a clone vat. -->
-    <canGenerateAsCombatant>false</canGenerateAsCombatant>
-    <factionlessGenerationWeight>0</factionlessGenerationWeight>
-    <genes>
-      <li>HP_Soulless</li>
-      <li>Skin_SlateGray</li>
-      <li>Hair_BaldOnly</li>
-      <li>Beard_NoBeardOnly</li>
-    </genes>
-  </XenotypeDef>
+    <description>Grown without a soul. Feels nothing, wants nothing but food and sleep, never talks, never breaks, and can only haul, fight fires and fight.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.65, 0.7)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <disabledWorkTags>ManualSkilled, Intellectual, Social, Artistic, Crafting, Cooking, Mining, PlantWork, Caring, Animals, Constructing, Cleaning</disabledWorkTags>
+      </li>
+    </stages>
+  </HediffDef>
 
   <BackstoryDef>
     <defName>HP_VatGrownChild</defName>

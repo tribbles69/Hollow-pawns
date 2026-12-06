@@ -736,6 +736,9 @@ A research bench won't do for this. Studying a core needs its own powered lab.
 - Exact counters and rewards for each; numbers after first play.
 - Whether knotweed and chill touch souls at all (probably not: they're the non-grimdark ones).
 
+### 4.41 Works without Biotech (6 Dec 2026)
+**Built 6 Dec 2026, compiled against 1.7.5028, not loaded.** Aaron's Biotech install broke, so the mod shouldn't need it. Demons, the demon faction and kinds, the hell gate, demon raids and arrival modes, the Great Rift, Hell Unbound, thralls, the clone vat and the Endless War scenario moved from `Mods/Biotech` to `Defs`/`Patches`. Without Biotech, `HP_DemonBlood` (half pain, x0.75 damage taken, +20 comfy max temperature; red skin by `skinColorOverride`, added to every demon at generation by a `PawnGenerator.GeneratePawn` postfix) and `HP_SoullessBody` (no pain, the Soulless gene's work tags disabled through `HediffStage.disabledWorkTags`; grey skin, bald) stand in for the genes; `SoulUtility` reads both. With Biotech nothing changes: a patch in `Mods/Biotech` gives the faction its xenotype. Still Biotech-only: the soul eater (a gene resource bar) and soul dreadnoughts (mechs).
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.

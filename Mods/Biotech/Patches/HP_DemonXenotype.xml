@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- With Biotech, every demon is the demon xenotype (Mods/Biotech/Defs/HP_Demons_Xenotype.xml).
+       The faction itself lives in Defs so it exists without Biotech too. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="HP_Demons"]</xpath>
+    <value>
+      <xenotypeSet>
+        <xenotypeChances>
+          <HP_Demon>1</HP_Demon>
+        </xenotypeChances>
+      </xenotypeSet>
+    </value>
+  </Operation>
+
+</Patch>
