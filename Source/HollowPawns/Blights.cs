@@ -275,7 +275,7 @@ namespace HollowPawns
             Pawn p = Blights.MakeBlightSpawn();
             if (p == null)
             {
-                // No demons without Biotech: the ground convulses instead.
+                // No demon faction or kind (shouldn't happen): the ground convulses instead.
                 IntVec3 c = cells.RandomElement();
                 GenExplosion.DoExplosion(c, Map, 2.9f, HP_DefOf.HP_SoulBurst, null);
                 return;
@@ -952,7 +952,7 @@ namespace HollowPawns
             }
         }
 
-        /// <summary>A demon for a corruption heart to spit out, or null without Biotech.</summary>
+        /// <summary>A demon for a corruption heart to spit out (with demon blood instead of the xenotype when Biotech is off).</summary>
         public static Pawn MakeBlightSpawn()
         {
             if (HP_DefOf.HP_Demons == null)
