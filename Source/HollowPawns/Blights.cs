@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using LudeonTK;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -123,7 +124,7 @@ namespace HollowPawns
                     Thing core = ThingMaker.MakeThing(Ext.core);
                     GenPlace.TryPlaceThing(core, pos, map, ThingPlaceMode.Near);
                     Find.LetterStack.ReceiveLetter("Heart destroyed: " + core.LabelCap,
-                        "The " + def.label + " is dead and the blight around it will die back.\n\nIt left behind its " + core.label
+                        "The " + def.label + " is dead and the blight around it will die back.\n\nIt left behind its " + core.LabelNoCount
                         + ". Destroy it for a small reward, or study it in a containment chamber to unlock what it can teach. Studying is long and dangerous.",
                         LetterDefOf.PositiveEvent, core);
                 }

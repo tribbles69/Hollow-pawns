@@ -52,7 +52,7 @@ namespace HollowPawns
             yield return new Command_Action
             {
                 defaultLabel = "Destroy core",
-                defaultDesc = "Crush the " + parent.label + " now. Safe, and it gives " + Props.rewardCount + " " + (Props.reward?.label ?? "nothing")
+                defaultDesc = "Crush the " + parent.LabelNoCount + " now. Safe, and it gives " + Props.rewardCount + " " + (Props.reward?.label ?? "nothing")
                               + ". Its research can then only be unlocked with another core.",
                 icon = ContentFinder<Texture2D>.Get("UI/Designators/Deconstruct"),
                 action = () =>
@@ -235,9 +235,10 @@ namespace HollowPawns
                      && lastStudier.CurJob?.def == BlightDefOf.HP_StudyCore)
             {
                 BodyPartRecord heart = lastStudier.RaceProps.body.AllParts.FirstOrDefault(p => p.def == BodyPartDefOf.Heart);
-                if (heart != null)
+                HediffDef attack = DefDatabase<HediffDef>.GetNamedSilentFail("HeartAttack");
+                if (heart != null && attack != null)
                 {
-                    lastStudier.health.AddHediff(HediffDefOf.HeartAttack, heart);
+                    lastStudier.health.AddHediff(attack, heart);
                     Find.LetterStack.ReceiveLetter("Heart attack", lastStudier.LabelShort + " has had a heart attack while studying the " + coreDef.label
                                                                    + ". Get them to a doctor.", LetterDefOf.ThreatSmall, lastStudier);
                 }
