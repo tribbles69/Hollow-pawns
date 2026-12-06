@@ -668,6 +668,43 @@ Was planned as its own mod (Oct 2026); Aaron moved it into Hollow Pawns. The poi
 - ~~Raiders scale with wealth~~ **Done 5 Dec 2026 (Aaron's call: pay for it out of raid points).** Hostile combat groups of 1000+ points spend up to 30% of their points (rising to the full 30% at 5000) on gear instead of bodies, at 15 silver of upgrade per point, upgrading steel/plasteel/wood/cloth gear a tier at a time, cheapest first so it spreads. Fewer raiders, better kit, and the loot is worth what the raid gave up. `RaidGear.cs`, one Harmony patch on `PawnGroupMakerUtility.GeneratePawns`; numbers are first guesses.
 - Real art for the tier materials (placeholder: vanilla sprites tinted per tier). The compactor has real art.
 
+### 4.40 Blights: creeping spreads (idea, 6 Dec 2026)
+**Status: idea, not built.** Aaron's take on Anomaly's fleshmass heart (he doesn't own Anomaly; nothing here needs it). A family of spreading things, each testing something different: knotweed your workload, rust your patience, corruption your defences, chill your supply lines.
+
+**One engine, four settings**
+- **One `MapComponent_Blights`** holding a grid per blight type (a byte per cell, like corruption 4.28). Only the **source** works: on a slow timer (rare tick or slower) it picks cells on the edge of its patch and spreads into them. Blight tiles themselves never tick. Cap each patch's size so a forgotten source can't eat the whole map. The bad version (every tile checking its neighbours every tick) gets worse as it grows: avoid.
+- **Overlay, not new defs:** each blight is drawn by its own **section layer** over whatever is on the cell, so it covers vanilla walls, modded walls and anything else without patching them. Section layers are baked into a mesh and only redrawn when a chunk changes, so a big spread costs almost nothing per frame. Walls join into shapes and a square tile won't follow them, so the art is patchy and soft-edged (stains on top, not a tile pasted over).
+- **Effects run on the same sampled pass** as corruption: a batch of blighted cells per pass for wall damage, plant death, pawn effects. Never per cell per tick.
+- **Mod settings:** each blight on/off, spread speed, max size. Optional and uncommon by default, so it never becomes Anomaly-style busywork.
+- **Contain or farm:** the Anomaly heart is often walled off and farmed instead of killed. Keep that: every blight should be containable and give something back, so letting it live is a real, risky choice.
+
+**1. Knotweed: fast, useful, greedy**
+- Spreads quickly over soil and floors, choking crops and other plants.
+- Harvestable as decent food: a lifeline in a hard winter or a lean start.
+- Left alone it grows over floors and furniture, cracks walls, and eventually swallows the base.
+- Counter: steady harvesting, fire, or floors it can't root in (paved). A chore you take on for the food.
+
+**2. Rust: slow, relentless, hard to kill**
+- Spreads steadily across floors and creeps slowly up into walls; walls lose hit points until they fall.
+- Pawns standing in it take damage (cuts, infection).
+- Very hard to clear: needs a specific treatment (a researched scraping tool, or burning out the source), not shooting tiles.
+- Reward: a rare material from the source (working name: corroded alloy).
+
+**3. Corruption blight: dangerous, useful in defence**
+- **Reuse corruption (4.28), don't add a second system:** this is a source that pushes the existing corruption grid outward, with the dark overlay already there.
+- Spawns ghosts (4.8) or demon rift portals (4.34) inside the zone, and those attack anything there. A corrupted ring outside the walls is a defence raiders must cross.
+- Counter: cleansing (rite, holy water, consecrated shrine 4.35), so purist and cult runs both have a use for it.
+
+**4. Chill: held back by heat, costs fuel**
+- A spreading frost layer: lowers temperature, slows pawns, crops and machines.
+- Heat sources (campfires, torches, heaters) keep a ring clear around them. When the fuel runs out the chill rushes in: a logistics problem more than a fight.
+- Upside: frozen tiles preserve food without a freezer.
+
+**Open decisions**
+- What spawns a source (incident, quest, event chain) and how often.
+- Exact counters and rewards for each; numbers after first play.
+- Whether knotweed and chill touch souls at all (probably not: they're the non-grimdark ones).
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
