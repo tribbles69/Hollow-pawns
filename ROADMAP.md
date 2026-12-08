@@ -736,6 +736,93 @@ A research bench won't do for this. Studying a core needs its own powered lab.
 - Exact counters and rewards for each; numbers after first play.
 - Whether knotweed and chill touch souls at all (probably not: they're the non-grimdark ones).
 
+### 4.42 Power sinks: galvanic resurrection and holograms (idea, 8 Dec 2026)
+**Status: idea, not built.** Why: Rimatomics (and big late-game grids generally) make huge amounts of power that almost nothing uses. These give a colony with a reactor something worth spending it on. Power draw is close to free in tick terms, so big numbers here cost nothing in TPS. Numbers below are first guesses.
+
+**A. Galvanic resurrection (Frankenstein)**
+Must stay clearly apart from ReaniPawns (Workshop 3802455835), which already does clean, controlled, steel-fed reanimation: a 400 W coffin, steel and plasteel per pawn, no needs, steel repairs, a slow slide into a skeleton. Ours is the opposite: **flesh, lightning and a gamble**. Keep it apart from the husks too (4.6): husks are cheap soulless meat shields that collapse in days; these are real people back from the dead, or something built to pass for one.
+
+*1. Reanimation: the gamble*
+- A **galvanic slab** with linked capacitor banks. A fresh adult corpse goes on, then one huge discharge: stored charge from batteries, or a lightning strike during a thunderstorm.
+- The jolt rolls an outcome table. Working list:
+  - **Clean return** (rare): back as they were, with a scar and a mood memory.
+  - **Dumb:** big skill loss, Intellectual worst hit.
+  - **Unstable:** random seizures and mental breaks.
+  - **Psychotic:** bonus melee, no pain, goes berserk at random. Useful and dangerous.
+  - **Brain dead:** alive, can't do anything. Use: the prisoner battery (4.7), or reap the soul (4.30).
+- What shifts the odds: more charge (overcharging helps up to a point, then burns the body), how fresh the corpse is, the doctor's Medicine skill, and having the soul back. A corpse with its soul still in it does far better than a soulless one; a soulless corpse can only come back brain dead or psychotic. Ties resurrection into bound souls (4.30) and vessels.
+- Keeps the pawn's own personality, needs and relationships: a damaged person, not a drone. Colonists' opinion depends on the outcome; Ideology precept optional, later.
+
+- **Cannon fodder (Aaron, 8 Dec 2026):** reanimated and stitched pawns also as cheap expendable troops. Needs keeping apart from the husks (4.6), which are already the cheap meat shield. One way: husks are the cheapest and die in days; galvanic fodder costs more but lasts, and the psychotic outcome makes berserk shock troops you aim at the enemy rather than a line to hide behind.
+
+*2. The stitched man: build a pawn from parts*
+- A **stitching table** bill whose recipe is body parts: torso, two arms, two legs, the main organs and a **brain**, all taken from adult corpses (through `SoulUtility`, never children) or bionics. Then a galvanic charge brings it up.
+- **Parts set the stats.** Each part remembers its donor: a soldier's arms carry some Shooting or Melee, the brain carries a share of its donor's skills and maybe a trait. Rotten or damaged parts mean lower health and a shorter life. Bionic parts work but make it less "alive".
+- **It has no soul**, so animating it costs soul essence or a bound soul from a vessel. A bound soul brings its grade (4.29) and colours its traits; essence alone gives a blank, dull creature.
+- **Rejection:** mismatched parts slowly reject (a growing hediff) and need upkeep surgery or fresh parts. Keeps it a project, not a free colonist.
+- Art: a stitched look (scars and seams overlay on the normal body), not a new body type.
+
+**B. Holograms (Voyager's Doctor)**
+- A **holo-emitter network**: a central **holo-matrix** (big constant draw, a few kW) plus wall-mounted **emitters** that set where holograms can exist. Each running hologram adds draw (around 500 W to 1 kW). Ten holograms needs a reactor.
+- **Hard light:** holograms can work, carry, fight and do surgery. No food, sleep or pain, can't be wounded the normal way: damage drains matrix integrity instead, and they "drop out" and re-form after a cooldown.
+- **Power is their life:** a power cut and they vanish mid-job; past a grace period the matrix can corrupt and lose skills (backups as a researched fix). Walking out of emitter range ends the projection.
+- **The Doctor:** the headline unit. A medical hologram with high Medicine that never tires, the one you activate in an emergency ("please state the nature of the medical emergency"). First build: medical only, then other programs (soldier, crafter) unlocked by research.
+- **Soul-bound hologram:** bind a stored soul (4.30) into the matrix and the hologram gets that person's skills, traits and personality: someone the colony lost, back as light. It has moods and can grow and learn, like the Doctor did. The grimdark side: the soul is trapped in the machine, and if the matrix fails the soul goes with it.
+- **Mobile emitter:** a rare late-game item (a belt or implant) that lets one hologram leave emitter range, e.g. to go on caravans. Endgame reward, maybe from studying a core or a quest.
+- **Raid defence (Aaron, 8 Dec 2026):** holograms as a defence force: expensive to run, hard to kill. Idea for how: combat programs sit dormant in the matrix and are switched on when a raid comes, so the colony only pays the full draw while fighting. Because damage drains matrix integrity rather than wounding them, they hold a line until the grid or the matrix gives out, which makes generators and the matrix the raiders' real target.
+- Tick cost: holograms are pawns (they need jobs), so keep their extras on the rare tick: power and range checks on the matrix, not per hologram per tick. No needs means fewer need ticks than a normal pawn.
+
+**C. Pawn types: first-guess specifics (8 Dec 2026)**
+Four tiers, cheapest to dearest. All numbers are first guesses to tune after play.
+
+*1. Husk (built, 4.6): the sandbag.* 25 steel + a soulless adult corpse; about 4 days; bad stats, slow, soulless behaviour. Unchanged.
+
+*2. Galvanic revenant: reanimated fodder.*
+- Cost: an adult corpse not yet rotting, 1 medicine, one discharge of about 1,800 Wd (three full vanilla batteries). A lightning strike in a storm is free.
+- Outcome table:
+
+| Outcome | Base | Effect |
+|---|---|---|
+| Clean | 10% | Back as they were; scar; -10 "came back wrong" mood for 10 days |
+| Dumb | 25% | Skills halved (Intellectual -80%), learning ×0.5 |
+| Unstable | 25% | Random seizures (downed a few hours), lower mental break threshold |
+| Psychotic | 20% | No pain, +30% melee damage, random berserk every 5–10 days, more often when drafted |
+| Brain dead | 20% | Permanently downed: prisoner battery (4.7) or reap the soul |
+
+- Modifiers: soul still present is the big one (clean to about 30%; a soulless corpse can only roll brain dead or psychotic, per A.1); doctor's Medicine and corpse freshness add a little; overcharge boosts odds up to a point, then burns the body.
+- Upkeep: a "galvanic decay" hediff; recharge on the slab about every 15 days or the pawn slowly degrades. A standing power drain by design. Check on the rare tick only.
+- Role: psychotic = shock troops aimed at the enemy; dumb = haulers.
+
+*3. Stitched man: the built pawn.*
+- Parts: a new "harvest for stitching" bill takes limbs from adult corpses (vanilla only has organs as items). Recipe: torso, 2 arms, 2 legs, main organs, brain.
+- Animate with 10 soul essence or a bound soul, plus a 2,400 Wd charge.
+- Body size 1.2, health +25%, move speed -10%.
+- Skills: about half the brain donor's skills and one of their traits; arm donors add a little Shooting, Melee and Crafting; leg donors set move speed. Essence only: a "dull" trait and slow learning. Bound soul: passions from its grade (4.29).
+- Rejection: one hediff per mismatched donor, building over about 30 days; a re-stitching surgery with a fresh part resets it.
+- Colony mood: -5 "abomination in the colony", except psychopaths and transhumanists.
+- Role: a strong, lasting worker or soldier you keep maintaining.
+
+*4. Holograms: the expensive elite.*
+- Holo-matrix: 3x3, 2,000 W idle, spacer research. Emitters: 100 W each, wall-mounted, radius about 12 tiles. Each active hologram +750 W.
+- Integrity instead of health: a pool of about 300, regenerating while powered. At 0 it drops out and re-forms after 12 hours. Power cut: all vanish.
+- No apparel; built-in hard-light armour about flak level.
+
+| Program | Specifics |
+|---|---|
+| Doctor | Fixed Medicine 15 (never improves), surgery success bonus; doctoring and firefighting only |
+| Combat | Shooting and Melee 10; dormant until activated for a raid, about 15 s to form; only draws power while active |
+| Labour | Skills 6; hauling and cleaning; cheap filler |
+| Soul-bound | Takes the soul's skills, traits and personality; keeps mood and social needs; learns. Matrix destroyed = soul dies |
+
+- Prior art: Save Our Ship 2 has holograms (archotech spore, emitters, decoheres off-map). Ours stands alone, is soul-bound and power-hungry; no SOS2 needed. SOS2 hit a save-while-carried duplication bug: test that case.
+- Build order: Doctor only first (matrix, emitters, needless medical hologram that vanishes on power loss), then combat, labour and soul-bound, mobile emitter last.
+
+**Open decisions**
+- Exact outcome odds and how they scale.
+- Holograms as a custom race def, a xenotype or a hediff on a blank pawn (a race def is probably simplest, and lets it work without Biotech).
+- Whether holograms show up on raids (enemy holo-projectors) or stay player-only.
+- Names for the buildings.
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
