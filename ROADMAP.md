@@ -772,6 +772,51 @@ Must stay clearly apart from ReaniPawns (Workshop 3802455835), which already doe
 - **Raid defence (Aaron, 8 Dec 2026):** holograms as a defence force: expensive to run, hard to kill. Idea for how: combat programs sit dormant in the matrix and are switched on when a raid comes, so the colony only pays the full draw while fighting. Because damage drains matrix integrity rather than wounding them, they hold a line until the grid or the matrix gives out, which makes generators and the matrix the raiders' real target.
 - Tick cost: holograms are pawns (they need jobs), so keep their extras on the rare tick: power and range checks on the matrix, not per hologram per tick. No needs means fewer need ticks than a normal pawn.
 
+**C. Pawn types: first-guess specifics (8 Dec 2026)**
+Four tiers, cheapest to dearest. All numbers are first guesses to tune after play.
+
+*1. Husk (built, 4.6): the sandbag.* 25 steel + a soulless adult corpse; about 4 days; bad stats, slow, soulless behaviour. Unchanged.
+
+*2. Galvanic revenant: reanimated fodder.*
+- Cost: an adult corpse not yet rotting, 1 medicine, one discharge of about 1,800 Wd (three full vanilla batteries). A lightning strike in a storm is free.
+- Outcome table:
+
+| Outcome | Base | Effect |
+|---|---|---|
+| Clean | 10% | Back as they were; scar; -10 "came back wrong" mood for 10 days |
+| Dumb | 25% | Skills halved (Intellectual -80%), learning ×0.5 |
+| Unstable | 25% | Random seizures (downed a few hours), lower mental break threshold |
+| Psychotic | 20% | No pain, +30% melee damage, random berserk every 5–10 days, more often when drafted |
+| Brain dead | 20% | Permanently downed: prisoner battery (4.7) or reap the soul |
+
+- Modifiers: soul still present is the big one (clean to about 30%; a soulless corpse can only roll brain dead or psychotic, per A.1); doctor's Medicine and corpse freshness add a little; overcharge boosts odds up to a point, then burns the body.
+- Upkeep: a "galvanic decay" hediff; recharge on the slab about every 15 days or the pawn slowly degrades. A standing power drain by design. Check on the rare tick only.
+- Role: psychotic = shock troops aimed at the enemy; dumb = haulers.
+
+*3. Stitched man: the built pawn.*
+- Parts: a new "harvest for stitching" bill takes limbs from adult corpses (vanilla only has organs as items). Recipe: torso, 2 arms, 2 legs, main organs, brain.
+- Animate with 10 soul essence or a bound soul, plus a 2,400 Wd charge.
+- Body size 1.2, health +25%, move speed -10%.
+- Skills: about half the brain donor's skills and one of their traits; arm donors add a little Shooting, Melee and Crafting; leg donors set move speed. Essence only: a "dull" trait and slow learning. Bound soul: passions from its grade (4.29).
+- Rejection: one hediff per mismatched donor, building over about 30 days; a re-stitching surgery with a fresh part resets it.
+- Colony mood: -5 "abomination in the colony", except psychopaths and transhumanists.
+- Role: a strong, lasting worker or soldier you keep maintaining.
+
+*4. Holograms: the expensive elite.*
+- Holo-matrix: 3x3, 2,000 W idle, spacer research. Emitters: 100 W each, wall-mounted, radius about 12 tiles. Each active hologram +750 W.
+- Integrity instead of health: a pool of about 300, regenerating while powered. At 0 it drops out and re-forms after 12 hours. Power cut: all vanish.
+- No apparel; built-in hard-light armour about flak level.
+
+| Program | Specifics |
+|---|---|
+| Doctor | Fixed Medicine 15 (never improves), surgery success bonus; doctoring and firefighting only |
+| Combat | Shooting and Melee 10; dormant until activated for a raid, about 15 s to form; only draws power while active |
+| Labour | Skills 6; hauling and cleaning; cheap filler |
+| Soul-bound | Takes the soul's skills, traits and personality; keeps mood and social needs; learns. Matrix destroyed = soul dies |
+
+- Prior art: Save Our Ship 2 has holograms (archotech spore, emitters, decoheres off-map). Ours stands alone, is soul-bound and power-hungry; no SOS2 needed. SOS2 hit a save-while-carried duplication bug: test that case.
+- Build order: Doctor only first (matrix, emitters, needless medical hologram that vanishes on power loss), then combat, labour and soul-bound, mobile emitter last.
+
 **Open decisions**
 - Exact outcome odds and how they scale.
 - Holograms as a custom race def, a xenotype or a hediff on a blank pawn (a race def is probably simplest, and lets it work without Biotech).
