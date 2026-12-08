@@ -753,6 +753,8 @@ Must stay clearly apart from ReaniPawns (Workshop 3802455835), which already doe
 - What shifts the odds: more charge (overcharging helps up to a point, then burns the body), how fresh the corpse is, the doctor's Medicine skill, and having the soul back. A corpse with its soul still in it does far better than a soulless one; a soulless corpse can only come back brain dead or psychotic. Ties resurrection into bound souls (4.30) and vessels.
 - Keeps the pawn's own personality, needs and relationships: a damaged person, not a drone. Colonists' opinion depends on the outcome; Ideology precept optional, later.
 
+- **Cannon fodder (Aaron, 8 Dec 2026):** reanimated and stitched pawns also as cheap expendable troops. Needs keeping apart from the husks (4.6), which are already the cheap meat shield. One way: husks are the cheapest and die in days; galvanic fodder costs more but lasts, and the psychotic outcome makes berserk shock troops you aim at the enemy rather than a line to hide behind.
+
 *2. The stitched man: build a pawn from parts*
 - A **stitching table** bill whose recipe is body parts: torso, two arms, two legs, the main organs and a **brain**, all taken from adult corpses (through `SoulUtility`, never children) or bionics. Then a galvanic charge brings it up.
 - **Parts set the stats.** Each part remembers its donor: a soldier's arms carry some Shooting or Melee, the brain carries a share of its donor's skills and maybe a trait. Rotten or damaged parts mean lower health and a shorter life. Bionic parts work but make it less "alive".
@@ -767,6 +769,7 @@ Must stay clearly apart from ReaniPawns (Workshop 3802455835), which already doe
 - **The Doctor:** the headline unit. A medical hologram with high Medicine that never tires, the one you activate in an emergency ("please state the nature of the medical emergency"). First build: medical only, then other programs (soldier, crafter) unlocked by research.
 - **Soul-bound hologram:** bind a stored soul (4.30) into the matrix and the hologram gets that person's skills, traits and personality: someone the colony lost, back as light. It has moods and can grow and learn, like the Doctor did. The grimdark side: the soul is trapped in the machine, and if the matrix fails the soul goes with it.
 - **Mobile emitter:** a rare late-game item (a belt or implant) that lets one hologram leave emitter range, e.g. to go on caravans. Endgame reward, maybe from studying a core or a quest.
+- **Raid defence (Aaron, 8 Dec 2026):** holograms as a defence force: expensive to run, hard to kill. Idea for how: combat programs sit dormant in the matrix and are switched on when a raid comes, so the colony only pays the full draw while fighting. Because damage drains matrix integrity rather than wounding them, they hold a line until the grid or the matrix gives out, which makes generators and the matrix the raiders' real target.
 - Tick cost: holograms are pawns (they need jobs), so keep their extras on the rare tick: power and range checks on the matrix, not per hologram per tick. No needs means fewer need ticks than a normal pawn.
 
 **Open decisions**
