@@ -743,7 +743,7 @@ A research bench won't do for this. Studying a core needs its own powered lab.
 Must stay clearly apart from ReaniPawns (Workshop 3802455835), which already does clean, controlled, steel-fed reanimation: a 400 W coffin, steel and plasteel per pawn, no needs, steel repairs, a slow slide into a skeleton. Ours is the opposite: **flesh, lightning and a gamble**. Keep it apart from the husks too (4.6): husks are cheap soulless meat shields that collapse in days; these are real people back from the dead, or something built to pass for one.
 
 *1. Reanimation: the gamble*
-- A **galvanic slab** with linked capacitor banks. A fresh adult corpse goes on, then one huge discharge: stored charge from batteries, or a lightning strike during a thunderstorm (a lightning rod on the slab, Aaron's favourite version).
+- A **galvanic slab** with linked capacitor banks. A fresh adult corpse goes on, then one huge discharge: stored charge from batteries, or a lightning strike during a thunderstorm.
 - The jolt rolls an outcome table. Working list:
   - **Clean return** (rare): back as they were, with a scar and a mood memory.
   - **Dumb:** big skill loss, Intellectual worst hit.
