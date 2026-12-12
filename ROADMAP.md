@@ -833,6 +833,92 @@ The alchemist's way of making life, and the mod's comic relief. A tiny creature 
 - Whether holograms show up on raids (enemy holo-projectors) or stay player-only.
 - Names for the buildings.
 
+### 4.43 Balti House: curry and spice (idea, 12 Dec 2026)
+A break from the grimdark. No food mod on the Workshop does a proper British-Indian curry: World Food, Erin's Japanese Cuisine (curry rice), Vanilla Cooking Expanded and Flavor Text come closest, and nobody has made a tikka masala. Named for the Balti Triangle in Birmingham. Working names: Balti House, Curryod.
+- **Spice crops:** chilli, cumin, coriander and turmeric. Ground into a **spice blend** at a mortar-and-pestle station (no power needed).
+- **Ghee and paneer:** made from milk, so dairy has a use beyond meals.
+- **Tandoor:** a clay oven burning wood or chemfuel. Makes naan and tikka.
+- **Dishes:** chicken tikka masala (fine), balti (lavish, cooked and served in a steel bowl), dal (simple, vegetarian), naan as a side that adds to any curry. Keep to vanilla meal tiers so food restrictions, diets and ideology meal precepts just work.
+- **Heat:** spicy meals give "lovely curry" to pawns who like them and a mild "too hot" to the rest; a likes/dislikes roll per pawn, stored once, no ticking. Optional ideology precepts: spice loved / spice abhorrent.
+- **Curry night:** a gathering ritual like a feast, needing a set number of curries.
+- Tick cost: crops, recipes and thoughts are all XML; the heat roll is a one-off per pawn. Works without Biotech or Ideology (precepts and ritual via `MayRequire`).
+
+**Open decisions**
+- Whether it stays inside Hollow Pawns as a test bed or ships as its own mod later.
+- Whether Vanilla Cooking Expanded's condiments and Vanilla Plants Expanded's crops get patched in where present.
+- Art (Higgsfield): crops, spice blend, tandoor, each dish.
+
+### 4.44 Everyday mishaps: ordinary injuries (idea, 12 Dec 2026)
+Pawns going about their day very rarely hurt themselves in small, ordinary ways: rolling an ankle while walking, cracking an elbow on a doorframe. Flavour first, but it makes manipulation and moving matter a little.
+- **Mishaps (first pass):**
+
+| Mishap | Trigger | Effect |
+|---|---|---|
+| Rolled ankle | Walking, worse on rough or uneven terrain | Sprain hediff: Moving −15%, heals in 3–5 days; a bad roll is −30% and a week |
+| Funny bone | Passing through a door | Manipulation −10% for an hour or two; "hit my funny bone" thought (−2, few hours) |
+| Bumped head | Passing through a door | Tiny bruise, brief consciousness hit; more likely for large body sizes |
+| Stubbed toe | Walking indoors | Pain blip for an hour; "stubbed my toe" thought (−1) |
+| Paper cut | Research or art bench | Minor cut, no real effect; thought only |
+| Trip and fall | Running or drafted movement | Bruises, a dropped carried item |
+
+- **Odds:** super rare. Base chance per roll about 1 in 5,000, scaled by mod-options slider (0 turns the whole thing off).
+- **Modifiers:** up with darkness, rough terrain, low Moving or Sight, drunk, tired or high; down with the Nimble trait, high Melee or the Careful-type traits. Hurrying (drafted or fleeing) doubles it.
+- **Notifications:** none by default; mishaps just show in the health tab and the log. Optional message for the funnier ones.
+- **Tick cost:** event-driven only. A Harmony postfix where a pawn steps into a door cell rolls the door mishaps; walking mishaps roll on cell change at most once per pawn per in-game hour (a cooldown stamp, no ticking comp). Nothing runs on pawns standing still.
+- Uses vanilla hediffs and injuries where possible (bruise, cut), so Combat Extended and medical mods handle them without patches. Works without Biotech.
+
+**Open decisions**
+- Exact odds and durations once tested in play.
+- Whether children and animals can have mishaps (animals: probably just the rolled ankle).
+- More mishaps to brainstorm (pirate council?): splinters, burnt fingers at the stove, a stitch while running.
+
+### 4.45 Executions: guillotine, gallows, crucifixion, stocks (idea, 12 Dec 2026)
+Proper execution devices. Prior art: COF's Execute has an iron maiden and other devices but players report it needs RJW; the old Execution Mod is dead. No working, clean gallows/guillotine/crucifixion set exists. Adults only (ground rule 1 applies: children can never be put on any of these).
+
+**Fast executions (animated, like the Bone Altar in 4.27):** a warden walks the prisoner to the device, a short animation plays, the prisoner dies. Spectators gather like an Ideology execution.
+- **Guillotine:** destroys the head (vanilla body-part destruction). Fresh corpse, so full essence at the crucible (4.16); the head is gone, so no face mask (4.23). Blade sound via ElevenLabs.
+- **Gallows:** hanging. Corpse left hanging until hauled down (a "hanged" corpse graphic on the gallows), which gives a terror/fear effect for raiders and a mood hit for passers-by. Optional: leave them up as a warning (like a gibbet).
+
+**Slow devices (special prisoner beds):** the pawn stays a normal prisoner on a bed variant, so wardens, feeding, escapes, rescues and releasing all use vanilla code. Only the draw pose changes (upright for the cross, bent over for the stocks). One hediff per device, worsening on rare tick; nothing ticks per frame. Built outdoors, so weather and temperature hurt them as normal.
+- **Crucifixion:** lethal over about 2–3 days (`HP_Crucified` severity rising; pain, blood loss, exposure). Taking them down early leaves them alive but wrecked (long recovery, possible permanent scars). The blood debts punishment of choice (4.18). With corruption (4.28) on, a crucified pawn leaks soul essence slowly (the slow-drip harvest idea from the blight cores, 4.40).
+- **Stocks:** non-lethal public humiliation for a set time. Colonists can pelt them as a joy activity ("pelt prisoner": rotten food, stones), which wears down resistance and will. Light injuries (bruises) from stones. Released prisoners get a lasting "humiliated" thought.
+
+**Mood and ideology:** bloodlust and psychopath pawns enjoy watching ("good execution"); others get "witnessed a cruel execution" (stronger for crucifixion than the guillotine) unless the ideology approves of execution, in which case the vanilla execution precepts apply. Works without Ideology via plain thoughts (`MayRequire` for precept tie-ins) and without Biotech.
+
+**Open decisions**
+- Whether a fast execution counts as the vanilla Ideology execution ritual or is its own thing.
+- Gallows: how long a body hangs before it rots off, and whether the warning effect scares raiders (morale) or just colonists.
+- Crucifixion and stocks for slaves as well as prisoners.
+- Art (Higgsfield) and animation for each device; sounds (ElevenLabs).
+
+### 4.46 Reaching gnosis: the Gnostic ending (idea, 12 Dec 2026)
+A fourth way to end the game, beside the ship, the archonexus and the Royalty exit. You don't leave the Rim; you see through it. Lore hook: Tynan has said "archotech" comes from the root *archo*, ruler, as in archon. The machine gods running the Rim are the archons, rulers of a false world; colonists are sparks trapped in it. Use the proper names (Yaldabaoth, Saklas, the seven), not "Archon" in def names: Vanilla Races Expanded - Archon already uses it.
+
+**Flow**
+1. **Awakening:** a colonist has a gnosis vision (an event like the ship-computer quest). Starts the path and unlocks the research.
+2. **The seven spheres:** each archon is a gate. The player summons it at a ritual site when ready (like Biotech's boss summons, but our own building, so no Biotech or mechanitor needed), kills it, and it drops a **seal**. Each seal unlocks the next research tier and a gnostic power. Summons are player-timed on purpose: surprise bosses end colonies.
+3. **The Bridal Chamber:** the endgame structure (the ship equivalent). Built from the seven seals plus expensive parts, then charges like the ship reactor.
+4. **The siege:** while it charges, Yaldabaoth notices. Waves of lesser rulers, then the lion-faced serpent himself in the last days: the big fight, telegraphed by the charge.
+5. **Ending:** pawns inside the chamber when it completes ascend, their sparks returning to the Pleroma, and the ending screen plays. Like the ship, only who you choose goes; the rest stay and the colony can carry on.
+
+**Gnosis**
+- A per-pawn and per-colony value, raised by rituals, study and freeing sparks. Pawns need enough of it to ascend: you raise people up, not just build a structure.
+- The colony value draws the archons' attention between bosses: lesser rulers as raids, possession attempts, "you are nothing" mood events. Scaled-down tests, never surprise boss fights.
+- **Hollow Pawns tie-in:** every soul rendered for essence is a spark trapped, and costs colony gnosis (bound souls in vessels, 4.30, could be freed for gnosis instead). Soul-farming colonies find the path much harder. Corruption (4.28) blocks gnosis gain on corrupted ground.
+
+**Archon fights**
+Each needs its own mechanic, not just a big health bar; RimWorld combat is a blob of shooters. Starting ideas: envy copies your best colonist's weapon; lust charms colonists into defecting; wrath enrages your pawns into berserk; the rest to brainstorm (pirate council). Arenas or phases where they help.
+
+**Works with**
+- No spacer tech needed: tribal and medieval colonies get a real ending.
+- Works without Biotech and Anomaly. Ideology memes and precepts (Pneumatic, archon-defiant, "the flesh is a prison", archotech abhorrent) via `MayRequire`.
+
+**Open decisions**
+- The seven archons: names, spheres, sins and mechanic for each.
+- Gnostic powers: psycast-style abilities (needs Royalty?) or our own ability system.
+- What ascended pawns leave behind (nothing, a relic, a light).
+- Ending text and art (Higgsfield); Yaldabaoth's voice (ElevenLabs).
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
@@ -843,3 +929,4 @@ The alchemist's way of making life, and the mod's comic relief. A tiny creature 
 - **Three separate soul calibres under CE:** replaced by one shared soul charge (laser-style ammo sets).
 - **Burning or plain piercing beams:** chosen instead: punch + one-cell blast + soul shock.
 - **Ledger of the Unremembered** (bound-name weapons, a lectern reading the names, a mood hit if it burns): only the carved Tales were kept, inside soul jars.
+
