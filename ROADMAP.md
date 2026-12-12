@@ -935,6 +935,13 @@ Aaron's view: vanilla Ideology is a mood ledger. Write rules, pawns feel good or
 - The gnostic path (4.46) is the first ideology built this way: gnosis as its devotion, archon fights as its holy war.
 - Blood Debts (4.18), executions (4.45) and soul rendering feed blood price and devotion for the grimdark faiths.
 
+**QoL: chemfuel brazier (small, XML; idea 12 Dec 2026)**
+For fire-worship faiths that run out of wood. A brazier that burns chemfuel instead.
+- Its own def copied from the vanilla brazier (and darklight brazier), with the refuelable fuel filter set to chemfuel. Burns longer per unit than wood.
+- Must count as a brazier everywhere the vanilla one does: same style/ideo building tags and the same `ThingDef` group, so precepts, rituals and room requirements that want braziers accept it. Check which field rituals read before building (mark as a guess in README).
+- Alternative if that proves fiddly: a small patch adding chemfuel to the vanilla brazier's fuel filter, behind a mod-options toggle.
+- Needs Ideology (`MayRequire`); research: after Biofuel refining.
+
 **Tick cost**
 Event-driven: devotion and blood price change on rituals, raids and meals, and decay on a long rare tick (one colony component, not per pawn). Schism spread rolls on social interactions that already happen.
 
