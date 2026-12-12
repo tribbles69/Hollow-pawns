@@ -891,6 +891,34 @@ Proper execution devices. Prior art: COF's Execute has an iron maiden and other 
 - Crucifixion and stocks for slaves as well as prisoners.
 - Art (Higgsfield) and animation for each device; sounds (ElevenLabs).
 
+### 4.46 Reaching gnosis: the Gnostic ending (idea, 12 Dec 2026)
+A fourth way to end the game, beside the ship, the archonexus and the Royalty exit. You don't leave the Rim; you see through it. Lore hook: Tynan has said "archotech" comes from the root *archo*, ruler, as in archon. The machine gods running the Rim are the archons, rulers of a false world; colonists are sparks trapped in it. Use the proper names (Yaldabaoth, Saklas, the seven), not "Archon" in def names: Vanilla Races Expanded - Archon already uses it.
+
+**Flow**
+1. **Awakening:** a colonist has a gnosis vision (an event like the ship-computer quest). Starts the path and unlocks the research.
+2. **The seven spheres:** each archon is a gate. The player summons it at a ritual site when ready (like Biotech's boss summons, but our own building, so no Biotech or mechanitor needed), kills it, and it drops a **seal**. Each seal unlocks the next research tier and a gnostic power. Summons are player-timed on purpose: surprise bosses end colonies.
+3. **The Bridal Chamber:** the endgame structure (the ship equivalent). Built from the seven seals plus expensive parts, then charges like the ship reactor.
+4. **The siege:** while it charges, Yaldabaoth notices. Waves of lesser rulers, then the lion-faced serpent himself in the last days: the big fight, telegraphed by the charge.
+5. **Ending:** pawns inside the chamber when it completes ascend, their sparks returning to the Pleroma, and the ending screen plays. Like the ship, only who you choose goes; the rest stay and the colony can carry on.
+
+**Gnosis**
+- A per-pawn and per-colony value, raised by rituals, study and freeing sparks. Pawns need enough of it to ascend: you raise people up, not just build a structure.
+- The colony value draws the archons' attention between bosses: lesser rulers as raids, possession attempts, "you are nothing" mood events. Scaled-down tests, never surprise boss fights.
+- **Hollow Pawns tie-in:** every soul rendered for essence is a spark trapped, and costs colony gnosis (bound souls in vessels, 4.30, could be freed for gnosis instead). Soul-farming colonies find the path much harder. Corruption (4.28) blocks gnosis gain on corrupted ground.
+
+**Archon fights**
+Each needs its own mechanic, not just a big health bar; RimWorld combat is a blob of shooters. Starting ideas: envy copies your best colonist's weapon; lust charms colonists into defecting; wrath enrages your pawns into berserk; the rest to brainstorm (pirate council). Arenas or phases where they help.
+
+**Works with**
+- No spacer tech needed: tribal and medieval colonies get a real ending.
+- Works without Biotech and Anomaly. Ideology memes and precepts (Pneumatic, archon-defiant, "the flesh is a prison", archotech abhorrent) via `MayRequire`.
+
+**Open decisions**
+- The seven archons: names, spheres, sins and mechanic for each.
+- Gnostic powers: psycast-style abilities (needs Royalty?) or our own ability system.
+- What ascended pawns leave behind (nothing, a relic, a light).
+- Ending text and art (Higgsfield); Yaldabaoth's voice (ElevenLabs).
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
