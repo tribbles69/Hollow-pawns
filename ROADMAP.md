@@ -572,6 +572,25 @@ What to do with a bound vessel (4.30) besides recipes and smashing.
 - **Tick cost:** both feed the corruption MapComponent's sampled-cell pass on the rare tick (4.28); no per-shrine ticking beyond the fuel comp's vanilla behaviour.
 - This replaces the plain "shrine" line in 4.28's purification list.
 
+**Faith-bound items: relics that know who holds them (idea, 12 Dec 2026)**
+Items that react to the holder's ideoligion and role: blessings for the faithful, scaled by rank; curses for unbelievers. Vanilla relics mostly give mood, conversion help and pilgrims, and players complain they're useless once found; VIE Relics and Artifacts widens what can be a relic. Nothing found yet that makes the item itself react to role and faith (not exhaustively checked). Needs Ideology (`MayRequire`); ties to 4.47.
+- **One comp, any item:** like soul binding above, a "consecrate" bill (or a relic flag) adds a `CompFaithBound` to any weapon or apparel, storing the ideoligion it belongs to.
+- **Tiers by holder:**
+
+| Holder | Effect |
+|---|---|
+| Leader of the item's faith | Full blessing: big stat boosts (aim or Melee, consciousness), an aura buffing nearby believers, or a miracle charge (4.47 devotion) |
+| Other role (moral guide, specialist) | Smaller blessing themed to the role: a moral guide's relic strengthens conversion and counselling; a specialist's weapon boosts their specialty |
+| Believer, no role | Minor blessing |
+| Unbeliever | Curse: one of the existing curses (4.2: marked, rotting luck, soul-sick) or the item's own. Lingers for a while after taking it off |
+| Heretic / converted away | Curse that worsens the longer they hold it |
+
+- **Theft as a trap:** raiders who loot a faith-bound relic carry the curse off; the cursed raider can turn up again in a later raid, still marked.
+- **Successor weapons:** like Royalty's persona weapons, but bonded to the faith, not one pawn: when the leader dies or is replaced, the blessing passes to the next leader.
+- **Devotion link (4.47):** blessing strength scales with colony devotion; a faith that's slipping has weaker relics.
+- **Tick cost:** event-driven only. Re-evaluated on equip/unequip, role assigned or removed (Harmony on role assignment), and ideoligion change (conversion). Applies or removes a hediff; stats via StatPart only when read. Nothing ticks.
+- **Open:** the consecrate recipe and cost; whether curses stack with soul-bound curses; whether vanilla relics get this automatically (a patch adding the comp to the colony's relics) or only consecrated items.
+
 ### 4.36 Salt: lines, guns, and Medieval Overhaul (OPTIONAL, not decided)
 **Status (13 Oct 2026): Aaron isn't fully sold. Keep as optional; nothing else in the mod should depend on salt.** Purification works without it (fire, holy water, rites, shrines). If it goes in, it needs the anti-cheese rules at the end of this section.
 
