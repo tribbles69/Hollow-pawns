@@ -833,6 +833,45 @@ The alchemist's way of making life, and the mod's comic relief. A tiny creature 
 - Whether holograms show up on raids (enemy holo-projectors) or stay player-only.
 - Names for the buildings.
 
+### 4.43 Balti House: curry and spice (idea, 12 Dec 2026)
+A break from the grimdark. No food mod on the Workshop does a proper British-Indian curry: World Food, Erin's Japanese Cuisine (curry rice), Vanilla Cooking Expanded and Flavor Text come closest, and nobody has made a tikka masala. Named for the Balti Triangle in Birmingham. Working names: Balti House, Curryod.
+- **Spice crops:** chilli, cumin, coriander and turmeric. Ground into a **spice blend** at a mortar-and-pestle station (no power needed).
+- **Ghee and paneer:** made from milk, so dairy has a use beyond meals.
+- **Tandoor:** a clay oven burning wood or chemfuel. Makes naan and tikka.
+- **Dishes:** chicken tikka masala (fine), balti (lavish, cooked and served in a steel bowl), dal (simple, vegetarian), naan as a side that adds to any curry. Keep to vanilla meal tiers so food restrictions, diets and ideology meal precepts just work.
+- **Heat:** spicy meals give "lovely curry" to pawns who like them and a mild "too hot" to the rest; a likes/dislikes roll per pawn, stored once, no ticking. Optional ideology precepts: spice loved / spice abhorrent.
+- **Curry night:** a gathering ritual like a feast, needing a set number of curries.
+- Tick cost: crops, recipes and thoughts are all XML; the heat roll is a one-off per pawn. Works without Biotech or Ideology (precepts and ritual via `MayRequire`).
+
+**Open decisions**
+- Whether it stays inside Hollow Pawns as a test bed or ships as its own mod later.
+- Whether Vanilla Cooking Expanded's condiments and Vanilla Plants Expanded's crops get patched in where present.
+- Art (Higgsfield): crops, spice blend, tandoor, each dish.
+
+### 4.44 Everyday mishaps: ordinary injuries (idea, 12 Dec 2026)
+Pawns going about their day very rarely hurt themselves in small, ordinary ways: rolling an ankle while walking, cracking an elbow on a doorframe. Flavour first, but it makes manipulation and moving matter a little.
+- **Mishaps (first pass):**
+
+| Mishap | Trigger | Effect |
+|---|---|---|
+| Rolled ankle | Walking, worse on rough or uneven terrain | Sprain hediff: Moving −15%, heals in 3–5 days; a bad roll is −30% and a week |
+| Funny bone | Passing through a door | Manipulation −10% for an hour or two; "hit my funny bone" thought (−2, few hours) |
+| Bumped head | Passing through a door | Tiny bruise, brief consciousness hit; more likely for large body sizes |
+| Stubbed toe | Walking indoors | Pain blip for an hour; "stubbed my toe" thought (−1) |
+| Paper cut | Research or art bench | Minor cut, no real effect; thought only |
+| Trip and fall | Running or drafted movement | Bruises, a dropped carried item |
+
+- **Odds:** super rare. Base chance per roll about 1 in 5,000, scaled by mod-options slider (0 turns the whole thing off).
+- **Modifiers:** up with darkness, rough terrain, low Moving or Sight, drunk, tired or high; down with the Nimble trait, high Melee or the Careful-type traits. Hurrying (drafted or fleeing) doubles it.
+- **Notifications:** none by default; mishaps just show in the health tab and the log. Optional message for the funnier ones.
+- **Tick cost:** event-driven only. A Harmony postfix where a pawn steps into a door cell rolls the door mishaps; walking mishaps roll on cell change at most once per pawn per in-game hour (a cooldown stamp, no ticking comp). Nothing runs on pawns standing still.
+- Uses vanilla hediffs and injuries where possible (bruise, cut), so Combat Extended and medical mods handle them without patches. Works without Biotech.
+
+**Open decisions**
+- Exact odds and durations once tested in play.
+- Whether children and animals can have mishaps (animals: probably just the rolled ankle).
+- More mishaps to brainstorm (pirate council?): splinters, burnt fingers at the stove, a stitch while running.
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
@@ -843,3 +882,4 @@ The alchemist's way of making life, and the mod's comic relief. A tiny creature 
 - **Three separate soul calibres under CE:** replaced by one shared soul charge (laser-style ammo sets).
 - **Burning or plain piercing beams:** chosen instead: punch + one-cell blast + soul shock.
 - **Ledger of the Unremembered** (bound-name weapons, a lectern reading the names, a mood hit if it burns): only the carved Tales were kept, inside soul jars.
+
