@@ -817,8 +817,18 @@ Four tiers, cheapest to dearest. All numbers are first guesses to tune after pla
 - Prior art: Save Our Ship 2 has holograms (archotech spore, emitters, decoheres off-map). Ours stands alone, is soul-bound and power-hungry; no SOS2 needed. SOS2 hit a save-while-carried duplication bug: test that case.
 - Build order: Doctor only first (matrix, emitters, needless medical hologram that vanishes on power loss), then combat, labour and soul-bound, mobile emitter last.
 
+**D. Peebo: the homunculus (idea, 10 Dec 2026)**
+The alchemist's way of making life, and the mod's comic relief. A tiny creature grown in a flask from soul essence and blood. Everything else in 4.42 is dark or deadly; peebos are small, daft and a little sad. Name from a video Aaron saw where someone made a homunculus called Peebo.
+- **Growing:** an **alembic** (small glass flask on a stand, no power needed) takes 2 soul essence + a little blood (or hemogen where Biotech is on) and grows a peebo over about 3 days. The cheapest thing essence can make: a use for scraps.
+- **What it does:** hauls, cleans, and fetches for the containment lab (4.40). Can't fight, can't be drafted. Body size about 0.25, low health; dies to a stiff breeze.
+- **Voice:** only ever says "peebo". A squeaky ElevenLabs bark when it's idle or picked up, plus a "Peebo." speech bubble.
+- **Grimdark twist:** a peebo bonds to its maker. When one dies, colonists get the normal "witnessed death" hit. Feeding peebos back into an extractor returns some essence but gives the colony a "we fed it a peebo" guilt memory (psychopaths don't care).
+- **Corruption tie-in (4.28):** a peebo grown on corrupted ground comes out as a **bad peebo**: feral, bites, still says "peebo", just angrier.
+- Tick cost: an animal-style race def with almost no needs (food only, sleep in its flask). Cap per colony (a mod-options slider, default 10) so swarms don't hurt TPS. Works without Biotech.
+
 **Open decisions**
 - Exact outcome odds and how they scale.
+- Peebo: whether it's an animal (trainable, simplest) or a tiny mechanoid-style worker; art style for the flask and the creature (Higgsfield).
 - Holograms as a custom race def, a xenotype or a hediff on a blank pawn (a race def is probably simplest, and lets it work without Biotech).
 - Whether holograms show up on raids (enemy holo-projectors) or stay player-only.
 - Names for the buildings.
