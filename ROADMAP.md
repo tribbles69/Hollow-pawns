@@ -919,6 +919,39 @@ Each needs its own mechanic, not just a big health bar; RimWorld combat is a blo
 - What ascended pawns leave behind (nothing, a relic, a light).
 - Ending text and art (Higgsfield); Yaldabaoth's voice (ElevenLabs).
 
+### 4.47 Faith with teeth: ideology that changes play, not just mood (idea, 12 Dec 2026)
+Aaron's view: vanilla Ideology is a mood ledger. Write rules, pawns feel good or bad, the game plays the same. The big Ideology mods (Vanilla Ideology Expanded - Memes and Structures, Alpha Memes) mostly add more of the same: more memes and moodlets, some role abilities and the odd perk (Alpha Memes' yearly free prefab). Even the community's suggested memes are framed as mood buffs. Goal here: belief changes what pawns can do. Big enough to be its own mod later; lives in Hollow Pawns for now. Needs Ideology (whole section behind `MayRequire`).
+
+**Precepts with mechanics**
+- **Cannibal:** human flesh feeds the faithful properly: faster healing and a short strength buff after a human meal; raider corpses become a real food source. Outsiders who witness it are frightened (raid morale drops, chance to break and flee).
+- **Raider / blood price:** a colony stat that rises with each raid won and decays over time. High blood price gives combat bonuses; too long without a raid and the faithful get restless and start fights among themselves.
+- **Devotion as a resource:** worship (rituals, prayer at the altar) builds a colony devotion pool; the leader spends it on miracles: heal the sick, bless a harvest, call a storm to break a siege. Faith is spent, not just felt.
+- **Vows:** a pawn swears a vow (no ranged weapons, no meat, silence, celibacy...) and gains a real power while it holds. Breaking it (forced or chosen) loses the power with a crash.
+- **Heresy and schism:** a doubting pawn can start a splinter faith inside the colony that recruits others. Left alone it grows into a schism: a civil war or an exodus where they leave with their share of goods.
+- **Holy war:** factions with opposing beliefs send missionaries and converters, not only raiders. Pawns can be lost to another faith without a shot fired.
+- **Styles earned:** a faith's cool style (apparel, buildings) unlocks through things done in play (raids won, miracles worked), not just picked at creation.
+
+**Ties**
+- The gnostic path (4.46) is the first ideology built this way: gnosis as its devotion, archon fights as its holy war.
+- Blood Debts (4.18), executions (4.45) and soul rendering feed blood price and devotion for the grimdark faiths.
+
+**QoL: chemfuel brazier (small, XML; idea 12 Dec 2026)**
+For fire-worship faiths that run out of wood. A brazier that burns chemfuel instead.
+- Its own def copied from the vanilla brazier (and darklight brazier), with the refuelable fuel filter set to chemfuel. Burns longer per unit than wood.
+- Must count as a brazier everywhere the vanilla one does: same style/ideo building tags and the same `ThingDef` group, so precepts, rituals and room requirements that want braziers accept it. Check which field rituals read before building (mark as a guess in README).
+- Alternative if that proves fiddly: a small patch adding chemfuel to the vanilla brazier's fuel filter, behind a mod-options toggle.
+- Needs Ideology (`MayRequire`); research: after Biofuel refining.
+
+**Tick cost**
+Event-driven: devotion and blood price change on rituals, raids and meals, and decay on a long rare tick (one colony component, not per pawn). Schism spread rolls on social interactions that already happen.
+
+**Open decisions**
+- How precepts with mechanics sit beside vanilla's: new precepts, or patched onto the vanilla ones (cannibalism, raiding).
+- Miracle list, costs and cooldowns; which role spends devotion.
+- Vow list and their powers.
+- Whether schism and holy war are on by default (they can wreck a colony).
+- Whether this splits into its own mod once it grows.
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
