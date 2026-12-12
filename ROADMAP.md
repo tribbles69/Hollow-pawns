@@ -872,6 +872,25 @@ Pawns going about their day very rarely hurt themselves in small, ordinary ways:
 - Whether children and animals can have mishaps (animals: probably just the rolled ankle).
 - More mishaps to brainstorm (pirate council?): splinters, burnt fingers at the stove, a stitch while running.
 
+### 4.45 Executions: guillotine, gallows, crucifixion, stocks (idea, 12 Dec 2026)
+Proper execution devices. Prior art: COF's Execute has an iron maiden and other devices but players report it needs RJW; the old Execution Mod is dead. No working, clean gallows/guillotine/crucifixion set exists. Adults only (ground rule 1 applies: children can never be put on any of these).
+
+**Fast executions (animated, like the Bone Altar in 4.27):** a warden walks the prisoner to the device, a short animation plays, the prisoner dies. Spectators gather like an Ideology execution.
+- **Guillotine:** destroys the head (vanilla body-part destruction). Fresh corpse, so full essence at the crucible (4.16); the head is gone, so no face mask (4.23). Blade sound via ElevenLabs.
+- **Gallows:** hanging. Corpse left hanging until hauled down (a "hanged" corpse graphic on the gallows), which gives a terror/fear effect for raiders and a mood hit for passers-by. Optional: leave them up as a warning (like a gibbet).
+
+**Slow devices (special prisoner beds):** the pawn stays a normal prisoner on a bed variant, so wardens, feeding, escapes, rescues and releasing all use vanilla code. Only the draw pose changes (upright for the cross, bent over for the stocks). One hediff per device, worsening on rare tick; nothing ticks per frame. Built outdoors, so weather and temperature hurt them as normal.
+- **Crucifixion:** lethal over about 2–3 days (`HP_Crucified` severity rising; pain, blood loss, exposure). Taking them down early leaves them alive but wrecked (long recovery, possible permanent scars). The blood debts punishment of choice (4.18). With corruption (4.28) on, a crucified pawn leaks soul essence slowly (the slow-drip harvest idea from the blight cores, 4.40).
+- **Stocks:** non-lethal public humiliation for a set time. Colonists can pelt them as a joy activity ("pelt prisoner": rotten food, stones), which wears down resistance and will. Light injuries (bruises) from stones. Released prisoners get a lasting "humiliated" thought.
+
+**Mood and ideology:** bloodlust and psychopath pawns enjoy watching ("good execution"); others get "witnessed a cruel execution" (stronger for crucifixion than the guillotine) unless the ideology approves of execution, in which case the vanilla execution precepts apply. Works without Ideology via plain thoughts (`MayRequire` for precept tie-ins) and without Biotech.
+
+**Open decisions**
+- Whether a fast execution counts as the vanilla Ideology execution ritual or is its own thing.
+- Gallows: how long a body hangs before it rots off, and whether the warning effect scares raiders (morale) or just colonists.
+- Crucifixion and stocks for slaves as well as prisoners.
+- Art (Higgsfield) and animation for each device; sounds (ElevenLabs).
+
 ## 5. Considered and dropped
 - **Soul-drop on the requiem rifle** (kills dropped essence): dropped. The requiem is just a hard-hitting rifle; only the scythe reaps.
 - **Soulless pawns going rogue instead of dying:** dropped. No soul = death.
