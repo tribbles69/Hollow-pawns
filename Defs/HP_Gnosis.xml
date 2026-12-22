@@ -612,6 +612,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(215,85,70)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -632,6 +633,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(190,200,225)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -712,6 +714,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(150,210,160)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -792,6 +795,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(110,170,225)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -872,6 +876,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(245,205,95)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
@@ -952,6 +957,7 @@
     <graphicData>
       <texPath>Things/Item/HP_Seal</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <color>(180,130,220)</color>
     </graphicData>
     <stackLimit>1</stackLimit>
     <statBases>
