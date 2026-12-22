@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Thralls with Biotech: the Soulless gene and the thrall xenotype. Everything else about thralls
+       (kind, vat, lifespan, research) is in Defs/HP_Thralls.xml and works without Biotech, where the
+       hediff HP_SoullessBody does the gene's job. -->
+
+  <GeneDef>
+    <defName>HP_Soulless</defName>
+    <label>soulless</label>
+    <description>Grown without a soul. Carriers feel nothing, want nothing but food and sleep, never talk, never break, and can only haul, fight fires and fight. They are the only things alive without a soul.</description>
+    <iconPath>UI/Icons/HP_Soulless</iconPath>
+    <displayOrderInCategory>901</displayOrderInCategory>
+    <painFactor>0</painFactor>
+    <disabledWorkTags>ManualSkilled, Intellectual, Social, Artistic, Crafting, Cooking, Mining, PlantWork, Caring, Animals, Constructing, Cleaning</disabledWorkTags>
+    <biostatCpx>3</biostatCpx>
+    <biostatMet>2</biostatMet>
+    <canGenerateInGeneSet>false</canGenerateInGeneSet>
+    <selectionWeight>0</selectionWeight>
+  </GeneDef>
+
+  <XenotypeDef>
+    <defName>HP_ThrallXenotype</defName>
+    <label>thrall</label>
+    <description>Vat-grown soldiers with no soul. They haul, fight fires and fight, feel nothing, need only food and sleep, and last about thirty days before they fail.</description>
+    <descriptionShort>Vat-grown, soulless, short-lived soldiers and haulers.</descriptionShort>
+    <iconPath>UI/Icons/HP_Soulless</iconPath>
+    <inheritable>false</inheritable>
+    <!-- Only ever from a clone vat. -->
+    <canGenerateAsCombatant>false</canGenerateAsCombatant>
+    <factionlessGenerationWeight>0</factionlessGenerationWeight>
+    <genes>
+      <li>HP_Soulless</li>
+      <li>Skin_SlateGray</li>
+      <li>Hair_BaldOnly</li>
+      <li>Beard_NoBeardOnly</li>
+    </genes>
+  </XenotypeDef>
+
+</Defs>

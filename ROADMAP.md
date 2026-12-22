@@ -761,6 +761,9 @@ A research bench won't do for this. Studying a core needs its own powered lab.
 - Exact counters and rewards for each; numbers after first play.
 - Whether knotweed and chill touch souls at all (probably not: they're the non-grimdark ones).
 
+### 4.41 Works without Biotech (6 Dec 2026)
+**Built 6 Dec 2026, compiled against 1.7.5028, not loaded.** Aaron's Biotech install broke, so the mod shouldn't need it. Demons, the demon faction and kinds, the hell gate, demon raids and arrival modes, the Great Rift, Hell Unbound, thralls, the clone vat and the Endless War scenario moved from `Mods/Biotech` to `Defs`/`Patches`. Without Biotech, `HP_DemonBlood` (half pain, x0.75 damage taken, +20 comfy max temperature; red skin by `skinColorOverride`, added to every demon at generation by a `PawnGenerator.GeneratePawn` postfix) and `HP_SoullessBody` (no pain, the Soulless gene's work tags disabled through `HediffStage.disabledWorkTags`; grey skin, bald) stand in for the genes; `SoulUtility` reads both. With Biotech nothing changes: a patch in `Mods/Biotech` gives the faction its xenotype. Still Biotech-only: the soul eater (a gene resource bar) and soul dreadnoughts (mechs).
+
 ### 4.42 Power sinks: galvanic resurrection and holograms (idea, 8 Dec 2026)
 **Status: idea, not built.** Why: Rimatomics (and big late-game grids generally) make huge amounts of power that almost nothing uses. These give a colony with a reactor something worth spending it on. Power draw is close to free in tick terms, so big numbers here cost nothing in TPS. Numbers below are first guesses.
 

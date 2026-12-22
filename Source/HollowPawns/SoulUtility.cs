@@ -83,15 +83,21 @@ namespace HollowPawns
             {
                 return true;
             }
+            if (HP_DefOf.HP_SoullessBody != null && pawn.health.hediffSet.HasHediff(HP_DefOf.HP_SoullessBody))
+            {
+                // Thralls without Biotech.
+                return true;
+            }
             return HP_DefOf.HP_Soulless != null && pawn.genes != null && pawn.genes.HasActiveGene(HP_DefOf.HP_Soulless);
         }
 
         /// <summary>
-        /// Demons carry a corrupted soul (the Biotech gene HP_CorruptedSoul). Taking it gives corrupted
-        /// essence instead of clean. Always false without Biotech.
+        /// Demons carry a corrupted soul: the Biotech gene HP_CorruptedSoul, or without Biotech the demon blood
+        /// hediff. Taking it gives corrupted essence instead of clean.
         /// </summary>
         public static bool IsCorrupted(Pawn pawn) =>
             (HP_DefOf.HP_CorruptedSoul != null && pawn?.genes != null && pawn.genes.HasActiveGene(HP_DefOf.HP_CorruptedSoul))
+            || (HP_DefOf.HP_DemonBlood != null && pawn?.health?.hediffSet != null && pawn.health.hediffSet.HasHediff(HP_DefOf.HP_DemonBlood))
             || Profaned.IsProfaned(pawn) || Profaned.ShardOf(pawn) != null;
 
         /// <summary>The essence this pawn's soul turns into: corrupted for demons, clean for everyone else.</summary>

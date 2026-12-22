@@ -4,7 +4,7 @@
   <!-- Vanilla Expanded Framework: the clone vat joins the soul pipe net (HP_SoulNet, Mods/VEF) and takes
        the 5 essence for each culture from the pipes when they hold enough (Building_CloneVat and PipeNets
        in EndlessWar.cs). A building on two nets is fine: VE's own draincasket is on paste and hemogen.
-       This folder only loads with Biotech; the soul net only exists with VEF. -->
+       Loads with or without Biotech; the soul net only exists with VEF. -->
   <Operation Class="PatchOperationFindMod">
     <mods>
       <li>Vanilla Expanded Framework</li>

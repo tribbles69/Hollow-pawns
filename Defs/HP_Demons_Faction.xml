@@ -2,7 +2,9 @@
 <Defs>
 
   <!-- The demon host: a permanent enemy built like vanilla's pirates (raids, AI, world bases),
-       every member a demon. Existing saves get it added on load (GameComponent_Demons). -->
+       every member a demon. Existing saves get it added on load (GameComponent_Demons). Loads with or
+       without Biotech: with it, Mods/Biotech/Patches/HP_DemonXenotype.xml makes every member the demon
+       xenotype; without it, every member gets demon blood (below) at generation (DemonBlood.cs). -->
   <FactionDef ParentName="FactionBase">
     <defName>HP_Demons</defName>
     <label>demon host</label>
@@ -36,11 +38,6 @@
     <structureMemeWeights>
       <Structure_Ideological MayRequire="Ludeon.RimWorld.Ideology">1</Structure_Ideological>
     </structureMemeWeights>
-    <xenotypeSet>
-      <xenotypeChances>
-        <HP_Demon>1</HP_Demon>
-      </xenotypeChances>
-    </xenotypeSet>
     <backstoryFilters>
       <li>
         <categories>
@@ -160,5 +157,28 @@
       <li>HP_CursedIdol</li>
     </apparelRequired>
   </PawnKindDef>
+
+  <!-- Demons without Biotech: no genes, so a hediff carries what the xenotype would. Added to every
+       demon at generation when Biotech is off; SoulUtility.IsCorrupted keys off it as well as the gene. -->
+  <HediffDef>
+    <defName>HP_DemonBlood</defName>
+    <label>demon blood</label>
+    <description>Not human, or not any more: a corrupted soul in a red, hard-to-kill body that shrugs off fire and pain and hits hard up close. Its soul gives corrupted essence, and its blows can curse.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.2, 0.15)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.75</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ComfyTemperatureMax>20</ComfyTemperatureMax>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 
 </Defs>
