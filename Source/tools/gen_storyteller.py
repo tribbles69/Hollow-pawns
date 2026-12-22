@@ -3,7 +3,7 @@
 Usage:  python3 Source/tools/gen_storyteller.py "<RimWorld>/Data"
 
 Copies Cassandra's comps verbatim (so it tracks vanilla after a game update) and adds a demon wave
-cycle: HP_DemonWave, a raid that is always demons. Writes Mods/Biotech/Defs/HP_Storyteller.xml.
+cycle: HP_DemonWave, a raid that is always demons. Writes Defs/HP_Storyteller.xml (no DLC needed).
 Re-run after a RimWorld update. Never hand-edit the output.
 """
 import copy
@@ -12,7 +12,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "Mods", "Biotech", "Defs", "HP_Storyteller.xml")
+OUT = os.path.join(ROOT, "Defs", "HP_Storyteller.xml")
 
 DEMON_WAVES = """<li Class="StorytellerCompProperties_OnOffCycle">
   <incident>HP_DemonWave</incident>

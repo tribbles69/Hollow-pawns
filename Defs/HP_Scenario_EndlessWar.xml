@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- ===================== Endless War (4.33) =====================
-       Needs thralls, so it lives with them under Mods/Biotech. Uses the scenario parts in
+       Needs thralls; works with or without Biotech. Uses the scenario parts in
        Defs/HP_Scenarios.xml. -->
   <ScenarioDef ParentName="ScenarioBase">
     <defName>HP_EndlessWar</defName>

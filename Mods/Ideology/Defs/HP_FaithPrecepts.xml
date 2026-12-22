@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Faith with teeth (4.47) ===================== -->
+  <!-- Precepts that change what the faithful can do. None of them carry a mood of their own. Code in Faith.cs. -->
+
+  <IssueDef>
+    <defName>HP_FleshIssue</defName>
+    <label>eating the dead</label>
+    <iconPath>UI/Memes/Cannibal</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>HP_FleshIsStrength</defName>
+    <issue>HP_FleshIssue</issue>
+    <label>flesh is strength</label>
+    <description>Eating human flesh makes the faithful stronger for most of a day: they hit harder, carry more and heal fast. Attackers who see it done may lose their nerve and run.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.15</defaultSelectionWeight>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>HP_BloodIssue</defName>
+    <label>blood price</label>
+    <iconPath>UI/Memes/Raider</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>HP_BloodPrice_Owed</defName>
+    <issue>HP_BloodIssue</issue>
+    <label>owed</label>
+    <description>The faith keeps a tally in blood. Kills, won raids and executions pay it; time runs it down. While it's well paid the faithful fight better. Leave it unpaid for fifteen days and they'll start on each other.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.2</defaultSelectionWeight>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>HP_DevotionIssue</defName>
+    <label>devotion</label>
+    <iconPath>Things/Building/HP_EssenceShrine</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>HP_Devotion_Spent</defName>
+    <issue>HP_DevotionIssue</issue>
+    <label>spent on miracles</label>
+    <description>Rituals and true belief build a store of devotion. The leader can spend it: heal the faithful, bless a harvest, steady their hearts, call down a storm, or consecrate a weapon.</description>
+    <impact>High</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.35</defaultSelectionWeight>
+  </PreceptDef>
+
+  <IssueDef>
+    <defName>HP_VowsIssue</defName>
+    <label>vows</label>
+    <iconPath>Things/Building/HP_BoundShrine</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>HP_Vows_Sworn</defName>
+    <issue>HP_VowsIssue</issue>
+    <label>sworn</label>
+    <description>The faithful may swear a vow: steel, the fast, silence or chastity. Each gives a real gift for as long as it's kept, and takes a real toll when it's broken.</description>
+    <impact>Medium</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>200</displayOrderInImpact>
+    <defaultSelectionWeight>0.35</defaultSelectionWeight>
+  </PreceptDef>
+
+  <IncidentDef>
+    <defName>HP_Missionaries</defName>
+    <label>missionaries</label>
+    <category>FactionArrival</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>HollowPawns.IncidentWorker_Missionaries</workerClass>
+    <baseChance>1.2</baseChance>
+    <minRefireDays>20</minRefireDays>
+    <earliestDay>15</earliestDay>
+    <pointsScaleable>true</pointsScaleable>
+  </IncidentDef>
+
+</Defs>

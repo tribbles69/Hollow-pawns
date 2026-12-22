@@ -1,0 +1,976 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Galvanic resurrection (4.42 A, C) ===================== -->
+  <!-- The slab throws a whole battery bank (or a caught lightning strike) through a fresh corpse, and what gets
+       up is a roll of the dice (Galvanic.cs). Stitched bodies are sewn from parts and brought up the same way
+       (Stitched.cs). Kept well apart from husks (4.6): husks are soulless and last days, these are people. -->
+
+  <ResearchProjectDef>
+    <defName>HP_Galvanism</defName>
+    <label>galvanism</label>
+    <description>The dead still twitch if you push enough current through them. Push enough and they get up. Unlocks the galvanic slab, which throws a full battery bank or a caught bolt of lightning through a corpse, and the stitching table, where bodies are made instead of found.</description>
+    <baseCost>2200</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_Reanimation</li>
+      <li>Batteries</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>1.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>HP_GalvanicSlab</defName>
+    <label>galvanic slab</label>
+    <description>A steel table wired straight to the batteries. A doctor lays out a fresh adult corpse, then everything stored on the grid goes through it at once: 1,800 watt-days, three full batteries.\n\nWhat comes back is a gamble. A body that still has its soul does best; one without can only come back an animal or an empty shell. Good doctors, fresh corpses and extra charge all help.\n\nLeave it open to the sky and it may catch a bolt in a thunderstorm, which costs nothing.</description>
+    <thingClass>HollowPawns.Building_GalvanicSlab</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_GalvanicSlab</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,2)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Production</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Galvanism</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>180</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <HP_SoulEssence>10</HP_SoulEssence>
+    </costList>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-15</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTransmitter</compClass>
+        <transmitsPower>true</transmitsPower>
+      </li>
+    </comps>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>HP_StitchingTable</defName>
+    <label>stitching table</label>
+    <description>A drain, a saw, good light and a lot of thread. Corpses are cut down for parts here, and parts are sewn into bodies. Every part remembers whose it was.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_StitchingTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,1)</drawSize>
+    </graphicData>
+    <size>(3,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Production</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Galvanism</li>
+    </researchPrerequisites>
+    <costStuffCount>50</costStuffCount>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Woody</li>
+    </stuffCategories>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>HP_DoBillsGalvanic</defName>
+    <label>work at the galvanic slab</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Doctor</workType>
+    <priorityInType>29</priorityInType>
+    <fixedBillGiverDefs>
+      <li>HP_GalvanicSlab</li>
+      <li>HP_StitchingTable</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <RecipeDef>
+    <defName>HP_GalvaniseCorpse</defName>
+    <label>reanimate</label>
+    <description>Lay out a fresh adult corpse and put the grid through it. Needs 1,800 watt-days in batteries, or a caught lightning strike.</description>
+    <jobString>Wiring up the dead.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_Galvanise</workerClass>
+    <workAmount>2000</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesHumanlike</li>
+        <li>Medicine</li>
+      </categories>
+      <specialFiltersToDisallow>
+        <li>HP_AllowChildCorpses</li>
+        <li>AllowRotten</li>
+      </specialFiltersToDisallow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>CorpsesHumanlike</li>
+        <li>Medicine</li>
+      </categories>
+      <specialFiltersToDisallow>
+        <li>AllowCorpsesColonist</li>
+      </specialFiltersToDisallow>
+    </defaultIngredientFilter>
+    <skillRequirements>
+      <Medicine>6</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_GalvanicSlab</li>
+    </recipeUsers>
+    <modExtensions>
+      <li Class="HollowPawns.GalvanicExtension">
+        <wattDays>1800</wattDays>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_AnimateEssence</defName>
+    <label>animate stitched body (essence)</label>
+    <description>Bring a stitched body up on ten soul essence. It will work and fight and want nothing, and it learns slowly. Needs 2,400 watt-days.</description>
+    <jobString>Animating a stitched body.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_AnimateStitched</workerClass>
+    <workAmount>2500</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_StitchedBody</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_SoulEssence</li>
+          </thingDefs>
+        </filter>
+        <count>10</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HP_StitchedBody</li>
+        <li>HP_SoulEssence</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <skillRequirements>
+      <Medicine>6</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_GalvanicSlab</li>
+    </recipeUsers>
+    <modExtensions>
+      <li Class="HollowPawns.GalvanicExtension">
+        <wattDays>2400</wattDays>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_AnimateSoul</defName>
+    <label>animate stitched body (bound soul)</label>
+    <description>Pour a whole soul from a vessel into a stitched body. It wakes as someone: their name, and passions from the soul's grade. Needs 2,400 watt-days.</description>
+    <jobString>Animating a stitched body.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_AnimateStitched</workerClass>
+    <workAmount>2500</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_StitchedBody</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_VesselUrn</li>
+            <li>HP_VesselCanister</li>
+            <li>HP_VesselLattice</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HP_StitchedBody</li>
+        <li>HP_VesselUrn</li>
+        <li>HP_VesselCanister</li>
+        <li>HP_VesselLattice</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <skillRequirements>
+      <Medicine>8</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_GalvanicSlab</li>
+    </recipeUsers>
+    <modExtensions>
+      <li Class="HollowPawns.GalvanicExtension">
+        <wattDays>2400</wattDays>
+      </li>
+    </modExtensions>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_HarvestParts</defName>
+    <label>harvest for stitching</label>
+    <description>Cut a fresh adult corpse down for parts: torso, arms, legs, organs, brain. How much survives depends on the surgeon. Uses up the body.</description>
+    <jobString>Harvesting parts.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_HarvestParts</workerClass>
+    <workAmount>1800</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>CorpsesHumanlike</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>CorpsesHumanlike</li>
+      </categories>
+      <specialFiltersToDisallow>
+        <li>HP_AllowChildCorpses</li>
+        <li>AllowRotten</li>
+      </specialFiltersToDisallow>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>CorpsesHumanlike</li>
+      </categories>
+      <specialFiltersToDisallow>
+        <li>AllowCorpsesColonist</li>
+      </specialFiltersToDisallow>
+    </defaultIngredientFilter>
+    <recipeUsers>
+      <li>HP_StitchingTable</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_SewBody</defName>
+    <label>sew a body</label>
+    <description>Sew a torso, two arms, two legs, organs and a brain into a body. The brain decides most of what it will know; the arms add a little. Parts from one donor get on; parts from several don't.</description>
+    <jobString>Sewing a body.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_SewBody</workerClass>
+    <workAmount>4000</workAmount>
+    <workSpeedStat>MedicalOperationSpeed</workSpeedStat>
+    <workSkill>Medicine</workSkill>
+    <effectWorking>Surgery</effectWorking>
+    <soundWorking>Recipe_Surgery</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartTorso</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartArm</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartLeg</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartOrgans</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartBrain</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+      <thingDefs>
+        <li>HP_PartTorso</li>
+        <li>HP_PartArm</li>
+        <li>HP_PartLeg</li>
+        <li>HP_PartOrgans</li>
+        <li>HP_PartBrain</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <skillRequirements>
+      <Medicine>7</Medicine>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_StitchingTable</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ===================== Parts ===================== -->
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_PartTorso</defName>
+    <label>stitching torso</label>
+    <description>Most of a person, minus everything that made them easy to talk to.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_PartTorso</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>20</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_DonorPart" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_PartArm</defName>
+    <label>stitching arm</label>
+    <description>An arm. It remembers what it was good at.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_PartArm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>4</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_DonorPart" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_PartLeg</defName>
+    <label>stitching leg</label>
+    <description>A leg. Hope for a pair.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_PartLeg</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>8</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_DonorPart" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_PartOrgans</defName>
+    <label>organ bundle</label>
+    <description>Heart, lungs and the rest, tied off and packed in salt. Not fit for a transplant; good enough for the slab.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_PartOrgans</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>3</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_DonorPart" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_PartBrain</defName>
+    <label>stitching brain</label>
+    <description>The part that matters. About half of what they knew is still in there, and some of who they were.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_PartBrain</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>8</MarketValue>
+      <Mass>1.5</Mass>
+      <Beauty>-12</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_DonorPart" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>4</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_StitchedBody</defName>
+    <label>stitched body</label>
+    <description>A whole body, sewn together and waiting. It needs a galvanic slab, a great deal of current and something to put inside it.</description>
+    <graphicData>
+      <texPath>Things/Item/Parts/HP_StitchedBody</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>60</MarketValue>
+      <Mass>55</Mass>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <thingCategories>
+      <li>BodyParts</li>
+    </thingCategories>
+    <comps>
+      <li Class="HollowPawns.CompProperties_StitchedBody" />
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>8</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== What they carry ===================== -->
+
+  <HediffDef>
+    <defName>HP_GalvanicDecay</defName>
+    <label>galvanic decay</label>
+    <description>Held together by a charge that is slowly leaking away. Good for about fifteen days, then the limbs start to go, then the rest. A galvanic slab tops it up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.05</severityPerDay>
+      </li>
+      <li>
+        <compClass>HollowPawns.HediffComp_GalvanicDecay</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>charged</label>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>running down</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>failing</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.2</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.9</minSeverity>
+        <label>nearly out</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.5</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.35</offset>
+          </li>
+        </capMods>
+        <lifeThreatening>true</lifeThreatening>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_RevenantDumb</defName>
+    <label>emptied mind</label>
+    <description>Not all of them came back. Skills mostly gone, and new ones come slowly.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.7, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <statFactors>
+          <GlobalLearningFactor>0.5</GlobalLearningFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_RevenantUnstable</defName>
+    <label>residual current</label>
+    <description>The current never quite left. Seizures without warning, and a short fuse.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.8, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li>
+        <compClass>HollowPawns.HediffComp_Seizures</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_RevenantPsychotic</defName>
+    <label>galvanic psychosis</label>
+    <description>Feels no pain and hits like it. Every few days it turns on whoever is nearest, sooner when drafted.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(1, 0.55, 0.45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li>
+        <compClass>HollowPawns.HediffComp_RandomBerserk</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+        <statFactors>
+          <MeleeDamageFactor>1.3</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_RevenantBrainDead</defName>
+    <label>brain dead</label>
+    <description>Breathing, warm, and empty. There is nothing here to wake up.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.6, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_GalvanicSeizure</defName>
+    <label>seizure</label>
+    <description>Every muscle firing at once. It passes in a few hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.8, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>5000~10000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Stitched</defName>
+    <label>stitched</label>
+    <description>Sewn together out of other people. Bigger and tougher than any of them were, and a little slower.</description>
+    <hediffClass>HollowPawns.Hediff_Stitched</hediffClass>
+    <defaultLabelColor>(0.75, 0.85, 0.65)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <label>hollow</label>
+        <disabledWorkTags>Social, Artistic</disabledWorkTags>
+        <statFactors>
+          <MoveSpeed>0.9</MoveSpeed>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+          <GlobalLearningFactor>0.3</GlobalLearningFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.9</minSeverity>
+        <label>ensouled</label>
+        <statFactors>
+          <MoveSpeed>0.9</MoveSpeed>
+          <IncomingDamageFactor>0.8</IncomingDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_StitchRejection</defName>
+    <label>rejection</label>
+    <description>The parts belong to different people and have started to notice. Re-stitching with a fresh part settles it down again.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.7, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <comps>
+      <li>
+        <compClass>HollowPawns.HediffComp_StitchRejection</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>minor</label>
+      </li>
+      <li>
+        <minSeverity>0.35</minSeverity>
+        <label>spreading</label>
+        <painOffset>0.08</painOffset>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.65</minSeverity>
+        <label>serious</label>
+        <painOffset>0.2</painOffset>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.2</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.88</minSeverity>
+        <label>coming apart</label>
+        <painOffset>0.35</painOffset>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.3</offset>
+          </li>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.3</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>HP_Restitch</defName>
+    <label>re-stitch</label>
+    <description>Cut away the failing seams and sew in a fresh part. Resets rejection.</description>
+    <workerClass>HollowPawns.Recipe_Restitch</workerClass>
+    <jobString>Re-stitching.</jobString>
+    <workAmount>2500</workAmount>
+    <hideBodyPartNames>true</hideBodyPartNames>
+    <isViolation>false</isViolation>
+    <targetsBodyPart>false</targetsBodyPart>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_PartTorso</li>
+            <li>HP_PartArm</li>
+            <li>HP_PartLeg</li>
+            <li>HP_PartOrgans</li>
+            <li>HP_PartBrain</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+      <thingDefs>
+        <li>HP_PartTorso</li>
+        <li>HP_PartArm</li>
+        <li>HP_PartLeg</li>
+        <li>HP_PartOrgans</li>
+        <li>HP_PartBrain</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <ThoughtDef>
+    <defName>HP_CameBackWrong</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>10</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>came back wrong</label>
+        <description>I was dead. I remember being dead. Nobody will tell me how long.</description>
+        <baseMoodEffect>-10</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_AbominationInColony</defName>
+    <workerClass>HollowPawns.ThoughtWorker_Abomination</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+      <li>Transhumanist</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>abomination in the colony</label>
+        <description>It has someone's hands. It has several people's hands.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <JobDef>
+    <defName>HP_GalvanicRecharge</defName>
+    <driverClass>HollowPawns.JobDriver_GalvanicRecharge</driverClass>
+    <reportString>recharging at TargetA.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <BackstoryDef>
+    <defName>HP_StitchedChild</defName>
+    <title>several children</title>
+    <titleShort>several</titleShort>
+    <description>[PAWN_nameDef] remembers more than one childhood, and none of them clearly.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>HP_StitchedMade</li>
+    </spawnCategories>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>HP_StitchedAdult</defName>
+    <title>stitched</title>
+    <titleShort>stitched</titleShort>
+    <description>[PAWN_nameDef] was sewn together on a table and woken with lightning.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>HP_StitchedMade</li>
+    </spawnCategories>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <PawnKindDef>
+    <defName>HP_StitchedKind</defName>
+    <label>stitched</label>
+    <race>Human</race>
+    <combatPower>70</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>HP_StitchedMade</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <initialWillRange>1~2</initialWillRange>
+    <initialResistanceRange>10~20</initialResistanceRange>
+  </PawnKindDef>
+
+</Defs>

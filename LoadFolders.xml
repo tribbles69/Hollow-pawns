@@ -4,7 +4,8 @@
        1.7/Assemblies (net10.0, Waylith, Harmony 3); both come from the one project in Source/HollowPawns.
        Everything at the root always loads. The Combat Extended folder (soul ammo,
        CE weapon and material patches) only loads when CE is active. The Biotech folder
-       (demons, the hell gate, Hell Unbound) only loads with Biotech. The VEF folder
+       (the demon and thrall xenotypes, the soul eater, dreadnoughts) only loads with Biotech; demons,
+       thralls, the hell gate and Hell Unbound live at the root and work without it. The VEF folder
        (soul pipes and vats) only loads with Vanilla Expanded Framework, and the Ideology
        folder (corruption precepts) only with Ideology. -->
   <v1.6>

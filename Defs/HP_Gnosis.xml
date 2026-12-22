@@ -1,0 +1,1093 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Reaching gnosis (4.46) ===================== -->
+  <!-- The Gnostic ending. No DLC needed, and no tech above the campfire: a tribe can do this. The rulers' names and
+       order follow the Ophite prayers quoted by Origen (Contra Celsum VI.31). Code in Gnosis.cs. -->
+
+  <ResearchProjectDef>
+    <defName>HP_Awakening</defName>
+    <label>the awakening</label>
+    <description>Nobody can study their way to this. It comes to someone in the night, or it doesn't.</description>
+    <baseCost>500</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <requiredResearchBuilding>HP_SphereGate</requiredResearchBuilding>
+    <tab>HP_Research</tab>
+    <researchViewX>0.00</researchViewX>
+    <researchViewY>6.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_SevenSpheres</defName>
+    <label>the seven spheres</label>
+    <description>Seven rulers, seven gates, one after another between here and the light. Learn the order they come in and how to knock. Unlocks the gate of the spheres.</description>
+    <baseCost>1000</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <prerequisites>
+      <li>HP_Awakening</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>1.00</researchViewX>
+    <researchViewY>6.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_BridalMystery</defName>
+    <label>the bridal chamber</label>
+    <description>The last mystery and the simplest: a room where what was parted is put back together. Unlocks the Bridal Chamber, which needs all six lower seals.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Neolithic</techLevel>
+    <prerequisites>
+      <li>HP_SevenSpheres</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>6.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_SphereGate</defName>
+    <label>gate of the spheres</label>
+    <description>Seven rings cut into one stone, each with a name on it. Those who are waking can sit with it and wake a little more. When the colony knows enough, it can be used to call the rulers down, one at a time and in order.\n\nGnosis comes from contemplation here, from setting bound souls free, and from cleansing. It goes down every time a soul is taken. On corrupted ground the stone says nothing.</description>
+    <thingClass>HollowPawns.Building_SphereGate</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_SphereGate</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.7</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_SevenSpheres</li>
+    </researchPrerequisites>
+    <costStuffCount>150</costStuffCount>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <WorkToBuild>9000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>25</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(235,205,130,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_BridalChamber</defName>
+    <label>Bridal Chamber</label>
+    <description>The way out. Six seals are set into its walls, and once it's kindled the light gathers for fifteen days. Everything that would rather you stayed will come to put it out, and on the twelfth day the first ruler comes himself.\n\nWhen the light is full and he has fallen, anyone with 60% gnosis can go in. They won't be back. Everyone else stays, and life here goes on.</description>
+    <thingClass>HollowPawns.Building_BridalChamber</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_BridalChamber</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <size>(5,5)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>1</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-3)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_BridalMystery</li>
+    </researchPrerequisites>
+    <costStuffCount>300</costStuffCount>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costList>
+      <HP_Seal_Horaios>1</HP_Seal_Horaios>
+      <HP_Seal_Ailoaios>1</HP_Seal_Ailoaios>
+      <HP_Seal_Astaphaios>1</HP_Seal_Astaphaios>
+      <HP_Seal_Adonaios>1</HP_Seal_Adonaios>
+      <HP_Seal_Iao>1</HP_Seal_Iao>
+      <HP_Seal_Sabaoth>1</HP_Seal_Sabaoth>
+      <Gold>100</Gold>
+      <Silver>400</Silver>
+    </costList>
+    <statBases>
+      <MaxHitPoints>2500</MaxHitPoints>
+      <WorkToBuild>30000</WorkToBuild>
+      <Flammability>0</Flammability>
+      <Beauty>60</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>12</glowRadius>
+        <glowColor>(255,235,180,0)</glowColor>
+      </li>
+    </comps>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <building>
+      <destroySound>BuildingDestroyed_Stone_Big</destroySound>
+    </building>
+  </ThingDef>
+
+  <IncidentDef>
+    <defName>HP_GnosisVision</defName>
+    <label>the vision</label>
+    <category>Misc</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>HollowPawns.IncidentWorker_GnosisVision</workerClass>
+    <baseChance>0.8</baseChance>
+    <earliestDay>25</earliestDay>
+  </IncidentDef>
+
+  <JobDef>
+    <defName>HP_Contemplate</defName>
+    <driverClass>HollowPawns.JobDriver_Contemplate</driverClass>
+    <reportString>contemplating the spheres.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <joyDuration>5000</joyDuration>
+    <joyKind>Meditative</joyKind>
+  </JobDef>
+
+  <JobDef>
+    <defName>HP_EnterBridalChamber</defName>
+    <driverClass>HollowPawns.JobDriver_EnterBridalChamber</driverClass>
+    <reportString>entering the Bridal Chamber.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>HP_Contemplate</defName>
+    <giverClass>HollowPawns.JoyGiver_Contemplate</giverClass>
+    <baseChance>4</baseChance>
+    <jobDef>HP_Contemplate</jobDef>
+    <joyKind>Meditative</joyKind>
+  </JoyGiverDef>
+
+  <!-- ===================== Gnosis, and what comes with it ===================== -->
+
+  <HediffDef>
+    <defName>HP_Gnosis</defName>
+    <label>gnosis</label>
+    <description>They know where they came from, and that it wasn't here. The rulers' tricks work less and less on them, and their hands do more to a ruler than anyone else's.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.98, 0.9, 0.6)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.01</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <keepOnBodyPartRestoration>true</keepOnBodyPartRestoration>
+    <stages>
+      <li>
+        <label>stirring</label>
+      </li>
+      <li>
+        <minSeverity>0.25</minSeverity>
+        <label>waking</label>
+        <statOffsets>
+          <MentalBreakThreshold>-0.03</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>awake</label>
+        <statOffsets>
+          <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+          <PsychicSensitivity>0.1</PsychicSensitivity>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.9</minSeverity>
+        <label>knowing</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.05</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+          <PsychicSensitivity>0.2</PsychicSensitivity>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_ArchonNature</defName>
+    <label>ruler</label>
+    <description>Not flesh, whatever it looks like. Feels no pain and doesn't tire.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <stages>
+      <li>
+        <painFactor>0</painFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_SabaothsShield</defName>
+    <label>Sabaoth's shield</label>
+    <description>Someone who used to be a king here is standing in front of them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>120000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <painFactor>0.5</painFactor>
+        <statFactors>
+          <IncomingDamageFactor>0.6</IncomingDamageFactor>
+          <MoveSpeed>1.1</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Veil</defName>
+    <label>veiled</label>
+    <description>Hard to look at, and harder to hit.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>2500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <MeleeDodgeChance>10</MeleeDodgeChance>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>HP_YouAreNothing</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>"you are nothing"</label>
+        <description>It said so, and it sounded very sure.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_TheyWentHome</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>they went home</label>
+        <description>They looked back once, and they were smiling. There's a way out. There really is.</description>
+        <baseMoodEffect>14</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_SparkFreed</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stages>
+      <li>
+        <label>set someone free</label>
+        <description>For a second the whole room was full of them, saying thank you.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <AbilityDef>
+    <defName>HP_Rebuke</defName>
+    <label>rebuke</label>
+    <description>Say its real name to it. Stuns anyone for two seconds. A ruler, a demon or a ghost is stunned for six, and burned.</description>
+    <iconPath>UI/Icons/HP_Spheres</iconPath>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>18.9</range>
+      <warmupTime>0.8</warmupTime>
+      <drawAimPie>true</drawAimPie>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>false</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>true</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="HollowPawns.CompProperties_GnosticGift">
+        <gift>Rebuke</gift>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>HP_Kindle</defName>
+    <label>kindle</label>
+    <description>Remind someone what they are. Ends a mental break, eases soul corruption, and wakes them a little.</description>
+    <iconPath>UI/Icons/HP_Spheres</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>9.9</range>
+      <warmupTime>0.8</warmupTime>
+      <drawAimPie>true</drawAimPie>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="HollowPawns.CompProperties_GnosticGift">
+        <gift>Kindle</gift>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef>
+    <defName>HP_CastVeil</defName>
+    <label>veil</label>
+    <description>Draw the light round someone. For an hour they take half damage and are very hard to hit in close.</description>
+    <iconPath>UI/Icons/HP_Spheres</iconPath>
+    <cooldownTicksRange>45000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>14.9</range>
+      <warmupTime>0.8</warmupTime>
+      <drawAimPie>true</drawAimPie>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="HollowPawns.CompProperties_GnosticGift">
+        <gift>Veil</gift>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <SoundDef>
+    <defName>HP_ArchonArrives</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>1</maxSimultaneous>
+    <subSounds>
+      <li>
+        <onCamera>true</onCamera>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/ArchonArrives</clipPath>
+          </li>
+        </grains>
+        <volumeRange>45~50</volumeRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <!-- ===================== The rulers ===================== -->
+
+  <FactionDef ParentName="FactionBase">
+    <defName>HP_Rulers</defName>
+    <label>the rulers</label>
+    <description>The powers that keep the spheres. They have no settlements, because they think of all of it as theirs.</description>
+    <pawnSingular>ruler</pawnSingular>
+    <pawnsPlural>rulers</pawnsPlural>
+    <fixedName>The Rulers</fixedName>
+    <hidden>true</hidden>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <settlementGenerationWeight>0</settlementGenerationWeight>
+    <humanlikeFaction>false</humanlikeFaction>
+    <factionIconPath>UI/Icons/HP_Spheres</factionIconPath>
+    <colorSpectrum>
+      <li>(0.95, 0.85, 0.45)</li>
+    </colorSpectrum>
+    <raidCommonalityFromPointsCurve>
+      <points>
+        <li>(0, 0)</li>
+      </points>
+    </raidCommonalityFromPointsCurve>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0, 200)</li>
+        <li>(10000, 1000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <HP_LesserRuler>10</HP_LesserRuler>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <autoFlee>false</autoFlee>
+    <canUseAvoidGrid>false</canUseAvoidGrid>
+    <permanentEnemy>true</permanentEnemy>
+    <hostileToFactionlessHumanlikes>true</hostileToFactionlessHumanlikes>
+    <techLevel>Ultra</techLevel>
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+  </FactionDef>
+
+  <ThinkTreeDef>
+    <defName>HP_Ruler</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Despawned</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>65</targetAcquireRadius>
+          <targetKeepRadius>72</targetKeepRadius>
+        </li>
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThingDef Name="HP_RulerRaceBase" ParentName="AnimalThingBase" Abstract="True">
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <ComfyTemperatureMin>-273</ComfyTemperatureMin>
+      <ComfyTemperatureMax>1000</ComfyTemperatureMax>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <ToxicResistance>1</ToxicResistance>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <Flammability>0</Flammability>
+      <ArmorRating_Sharp>0.35</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>1</ArmorRating_Heat>
+      <Wildness>1</Wildness>
+    </statBases>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>HP_Ruler</thinkTreeMain>
+      <thinkTreeConstant>HP_GhostConstant</thinkTreeConstant>
+      <body>HP_GhostBody</body>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <bloodDef IsNull="True" />
+      <bloodSmearDef IsNull="True" />
+      <canBecomeShambler>false</canBecomeShambler>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <trainability>None</trainability>
+      <lifeExpectancy>100000</lifeExpectancy>
+      <hediffGiverSets Inherit="False" />
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+    <comps>
+      <li Class="HollowPawns.CompProperties_Archon" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_LesserRuler</defName>
+    <label>lesser ruler</label>
+    <description>One of the hundreds who serve under the seven: half a face, too many hands, and no idea of its own.</description>
+    <statBases>
+      <MoveSpeed>4.4</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>13</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>1.1</baseBodySize>
+      <baseHealthScale>2.2</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_LesserRuler</defName>
+    <label>lesser ruler</label>
+    <race>HP_Race_LesserRuler</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>180</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(170,155,130)</color>
+          <drawSize>1.5</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>1.5</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Sabaoth</defName>
+    <label>seal of Sabaoth</label>
+    <description>The seal that kept the gate of Mars. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(215,85,70)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Horaios</defName>
+    <label>seal of Horaios</label>
+    <description>The seal that kept the gate of the moon. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(190,200,225)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Horaios</defName>
+    <label>Horaios</label>
+    <description>Keeper of the first gate, the wall of the moon.</description>
+    <statBases>
+      <MoveSpeed>3.8</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>18</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>14</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Horaios</defName>
+    <label>Horaios</label>
+    <race>HP_Race_Horaios</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>600</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(215,225,245)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Mirror</power>
+        <seal>HP_Seal_Horaios</seal>
+        <sphere>the moon</sphere>
+        <warning>He is a mirror. For ten seconds at a time his face is bright, and every shot fired at him comes back at half strength; then it goes dull for ten. Shoot when the light goes dull, or don't shoot at all.</warning>
+        <order>1</order>
+        <gnosisNeeded>10</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Ailoaios</defName>
+    <label>seal of Ailoaios</label>
+    <description>The seal that kept the gate of Mercury. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(150,210,160)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Ailoaios</defName>
+    <label>Ailoaios</label>
+    <description>Keeper of the second gate, quick and full of lies.</description>
+    <statBases>
+      <MoveSpeed>5.2</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>14</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Ailoaios</defName>
+    <label>Ailoaios</label>
+    <race>HP_Race_Ailoaios</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>700</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(190,200,170)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Blink</power>
+        <seal>HP_Seal_Ailoaios</seal>
+        <sphere>Mercury</sphere>
+        <warning>He is never where you left him. Every eight seconds he's standing next to someone else. Lines and killboxes mean nothing to him; keep your people in pairs.</warning>
+        <order>2</order>
+        <gnosisNeeded>18</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Astaphaios</defName>
+    <label>seal of Astaphaios</label>
+    <description>The seal that kept the gate of Venus. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(110,170,225)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Astaphaios</defName>
+    <label>Astaphaios</label>
+    <description>Keeper of the third gate, master of water and wanting.</description>
+    <statBases>
+      <MoveSpeed>4.2</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>17</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>17</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Astaphaios</defName>
+    <label>Astaphaios</label>
+    <race>HP_Race_Astaphaios</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>800</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(235,170,190)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Charm</power>
+        <seal>HP_Seal_Astaphaios</seal>
+        <sphere>Venus</sphere>
+        <warning>He is lovely, and he will turn your people on each other. Anyone he can see may go for their own side for a few seconds. Those with half their gnosis can't be charmed; put them in front.</warning>
+        <order>3</order>
+        <gnosisNeeded>26</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Adonaios</defName>
+    <label>seal of Adonaios</label>
+    <description>The seal that kept the gate of the sun. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(245,205,95)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Adonaios</defName>
+    <label>Adonaios</label>
+    <description>Keeper of the fourth gate, ruler of the hidden fire.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>20</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>20</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Adonaios</defName>
+    <label>Adonaios</label>
+    <race>HP_Race_Adonaios</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>900</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(255,200,90)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Sun</power>
+        <seal>HP_Seal_Adonaios</seal>
+        <sphere>the sun</sphere>
+        <warning>He burns. The ground catches fire around him and the air cooks. Fight him outside, on bare earth, a long way from anything you love.</warning>
+        <order>4</order>
+        <gnosisNeeded>35</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_Seal_Iao</defName>
+    <label>seal of Iao</label>
+    <description>The seal that kept the gate of Jupiter. Warm, very heavy, and quieter than it ought to be. The Bridal Chamber can't be built without it.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_Seal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(180,130,220)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>500</MarketValue>
+      <Mass>5</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <useHitPoints>false</useHitPoints>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Iao</defName>
+    <label>Iao</label>
+    <description>Keeper of the sixth gate, lord of the storm at midnight.</description>
+    <statBases>
+      <MoveSpeed>3.9</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>22</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>2.2</baseBodySize>
+      <baseHealthScale>24</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Iao</defName>
+    <label>Iao</label>
+    <race>HP_Race_Iao</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>1100</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(150,170,230)</color>
+          <drawSize>2.6</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Archon/HP_Archon</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>2.6</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Storm</power>
+        <seal>HP_Seal_Iao</seal>
+        <sphere>Jupiter</sphere>
+        <warning>He calls lightning down on anyone in the open, and if nobody is close enough to hit him he puts himself back together. Someone has to keep him busy with a blade.</warning>
+        <order>6</order>
+        <gnosisNeeded>55</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+  <ThingDef ParentName="HP_RulerRaceBase">
+    <defName>HP_Race_Yaldabaoth</defName>
+    <label>Yaldabaoth</label>
+    <description>The first ruler, lion-faced, who made the world and thinks he is alone.</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+    </statBases>
+    <tools>
+      <li>
+        <label>hand</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Cut</li>
+        </capacities>
+        <power>30</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+    <race>
+      <baseBodySize>3.2</baseBodySize>
+      <baseHealthScale>40</baseHealthScale>
+    </race>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_Archon_Yaldabaoth</defName>
+    <label>Yaldabaoth</label>
+    <race>HP_Race_Yaldabaoth</race>
+    <defaultFactionDef>HP_Rulers</defaultFactionDef>
+    <combatPower>1800</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_LionSerpent/HP_LionSerpent</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>Transparent</shaderType>
+          <color>(235,190,120)</color>
+          <drawSize>4.2</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_LionSerpent/HP_LionSerpent</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(110,105,100)</color>
+          <drawSize>4.2</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+    <modExtensions>
+      <li Class="HollowPawns.ArchonExtension">
+        <power>Demiurge</power>
+        <sphere>Saturn</sphere>
+        <warning>He stuns the sleeping where they stand; only those with real gnosis can move when he speaks. Twice, as he weakens, he'll call his servants up around him.</warning>
+        <order>7</order>
+        <gnosisNeeded>999</gnosisNeeded>
+      </li>
+    </modExtensions>
+  </PawnKindDef>
+
+</Defs>

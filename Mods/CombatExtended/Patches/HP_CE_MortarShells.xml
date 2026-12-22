@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Soul and holy shells under CE (4.34): both defs are swapped for CE mortar ammo in CE's own 81mm pattern
+       (Defs/Ammo/Shell/81mmMortar.xml), and added to its mortar ammo set. Made in fives like the vanilla recipe. -->
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Bullet_Shell_Soul"]</xpath>
+    <value>
+      <ThingDef ParentName="Base81mmMortarShell">
+        <defName>HP_Bullet_Shell_Soul</defName>
+        <label>81mm mortar shell (Soul)</label>
+        <graphicData>
+          <texPath>Things/Projectile/Mortar/HE</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <color>(140,225,235)</color>
+        </graphicData>
+        <projectile Class="CombatExtended.ProjectilePropertiesCE">
+          <damageDef>HP_SoulBurst</damageDef>
+          <damageAmountBase>10</damageAmountBase>
+          <explosionRadius>5</explosionRadius>
+          <flyOverhead>true</flyOverhead>
+          <soundExplode>MortarBomb_Explode</soundExplode>
+        </projectile>
+      </ThingDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Shell_Soul"]</xpath>
+    <value>
+      <ThingDef Class="CombatExtended.AmmoDef" ParentName="81mmMortarShellBase">
+        <defName>HP_Shell_Soul</defName>
+        <label>81mm mortar shell (Soul)</label>
+        <description>Someone's tormented soul in a shell casing. It bursts wide: little harm to the body, a great deal to the soul, and it stains the ground where it lands.</description>
+        <graphicData>
+          <texPath>Things/Ammo/Mortar/HE</texPath>
+          <graphicClass>Graphic_StackCount</graphicClass>
+          <color>(140,225,235)</color>
+        </graphicData>
+        <statBases>
+          <Mass>5.27</Mass>
+          <Bulk>8.17</Bulk>
+          <MarketValue>90</MarketValue>
+        </statBases>
+        <ammoClass>GrenadeEMP</ammoClass>
+        <detonateProjectile>HP_Bullet_Shell_Soul</detonateProjectile>
+        <spawnAsSiegeAmmo>false</spawnAsSiegeAmmo>
+      </ThingDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs</xpath>
+    <value>
+      <RecipeDef ParentName="AmmoRecipeBase">
+        <defName>HP_MakeAmmo_Shell_Soul</defName>
+        <label>make 81mm soul shells x5</label>
+        <description>Make five soul mortar shells.</description>
+        <jobString>Making soul shells.</jobString>
+        <recipeUsers Inherit="False">
+          <li>TableMachining</li>
+        </recipeUsers>
+        <researchPrerequisites>
+          <li>Mortars</li>
+          <li>HP_SoulWeaponry</li>
+        </researchPrerequisites>
+        <workAmount>5000</workAmount>
+        <ingredients>
+          <li>
+            <filter><thingDefs><li>Steel</li></thingDefs></filter>
+            <count>75</count>
+          </li>
+          <li>
+            <filter><thingDefs><li>HP_SoulEssence</li></thingDefs></filter>
+            <count>60</count>
+          </li>
+        </ingredients>
+        <fixedIngredientFilter>
+          <thingDefs>
+            <li>Steel</li>
+            <li>HP_SoulEssence</li>
+          </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+          <HP_Shell_Soul>5</HP_Shell_Soul>
+        </products>
+      </RecipeDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_81mmMortarShell"]/ammoTypes</xpath>
+    <value>
+      <HP_Shell_Soul>HP_Bullet_Shell_Soul</HP_Shell_Soul>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Bullet_Shell_Holy"]</xpath>
+    <value>
+      <ThingDef ParentName="Base81mmMortarShell">
+        <defName>HP_Bullet_Shell_Holy</defName>
+        <label>81mm mortar shell (Holy)</label>
+        <graphicData>
+          <texPath>Things/Projectile/Mortar/HE</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <color>(255,240,190)</color>
+        </graphicData>
+        <projectile Class="CombatExtended.ProjectilePropertiesCE">
+          <damageDef>HP_HolyBurst</damageDef>
+          <damageAmountBase>30</damageAmountBase>
+          <explosionRadius>5</explosionRadius>
+          <flyOverhead>true</flyOverhead>
+          <soundExplode>MortarBomb_Explode</soundExplode>
+        </projectile>
+      </ThingDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="HP_Shell_Holy"]</xpath>
+    <value>
+      <ThingDef Class="CombatExtended.AmmoDef" ParentName="81mmMortarShellBase">
+        <defName>HP_Shell_Holy</defName>
+        <label>81mm mortar shell (Holy)</label>
+        <description>A big jug of holy water with a propellant charge under it. Cleanses the ground it lands on, and burns demons, ghosts and anyone deep in corruption.</description>
+        <graphicData>
+          <texPath>Things/Ammo/Mortar/HE</texPath>
+          <graphicClass>Graphic_StackCount</graphicClass>
+          <color>(255,240,190)</color>
+        </graphicData>
+        <statBases>
+          <Mass>5.27</Mass>
+          <Bulk>8.17</Bulk>
+          <MarketValue>90</MarketValue>
+        </statBases>
+        <ammoClass>GrenadeEMP</ammoClass>
+        <detonateProjectile>HP_Bullet_Shell_Holy</detonateProjectile>
+        <spawnAsSiegeAmmo>false</spawnAsSiegeAmmo>
+      </ThingDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs</xpath>
+    <value>
+      <RecipeDef ParentName="AmmoRecipeBase">
+        <defName>HP_MakeAmmo_Shell_Holy</defName>
+        <label>make 81mm holy shells x5</label>
+        <description>Make five holy mortar shells.</description>
+        <jobString>Making holy shells.</jobString>
+        <recipeUsers Inherit="False">
+          <li>TableMachining</li>
+        </recipeUsers>
+        <researchPrerequisites>
+          <li>Mortars</li>
+        </researchPrerequisites>
+        <workAmount>5000</workAmount>
+        <ingredients>
+          <li>
+            <filter><thingDefs><li>Steel</li></thingDefs></filter>
+            <count>75</count>
+          </li>
+          <li>
+            <filter><thingDefs><li>HP_HolyWater</li></thingDefs></filter>
+            <count>20</count>
+          </li>
+        </ingredients>
+        <fixedIngredientFilter>
+          <thingDefs>
+            <li>Steel</li>
+            <li>HP_HolyWater</li>
+          </thingDefs>
+        </fixedIngredientFilter>
+        <products>
+          <HP_Shell_Holy>5</HP_Shell_Holy>
+        </products>
+      </RecipeDef>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/CombatExtended.AmmoSetDef[defName="AmmoSet_81mmMortarShell"]/ammoTypes</xpath>
+    <value>
+      <HP_Shell_Holy>HP_Bullet_Shell_Holy</HP_Shell_Holy>
+    </value>
+  </Operation>
+
+</Patch>

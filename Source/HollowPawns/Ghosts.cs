@@ -133,7 +133,8 @@ namespace HollowPawns
         public static bool CanHurt(DamageInfo dinfo) => CanHurt(dinfo.Def, dinfo.Instigator, dinfo.Def != null && !dinfo.Def.isRanged);
 
         public static bool HurtsGhosts(DamageDef d) =>
-            d != null && (d == HP_DefOf.HP_SoulBlast || d == HP_DefOf.HP_HellfireBlast || d == HP_DefOf.HP_SoulBurst || d == HP_DefOf.HP_SoulArrow || d == DamageDefOf.Flame || d == DamageDefOf.Burn);
+            d != null && (d == HP_DefOf.HP_SoulBlast || d == HP_DefOf.HP_HellfireBlast || d == HP_DefOf.HP_SoulBurst || d == HP_DefOf.HP_SoulArrow
+                          || d.workerClass == typeof(DamageWorker_Holy) || d == DamageDefOf.Flame || d == DamageDefOf.Burn);
 
         public static bool CanHurt(DamageDef d, Thing instigator, bool melee)
         {

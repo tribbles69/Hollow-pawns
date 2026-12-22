@@ -40,6 +40,11 @@ namespace HollowPawns
             thrall.equipment?.DestroyAllEquipment();
             thrall.apparel?.DestroyAll();
             thrall.inventory?.DestroyAll();
+            if (HP_DefOf.HP_ThrallXenotype == null)
+            {
+                // No Biotech: no thrall xenotype, so the soulless body hediff does the gene's job and the look is set by hand.
+                NoBiotech.MakeThrall(thrall);
+            }
             if (decay && HP_DefOf.HP_ThrallDecay != null)
             {
                 thrall.health.AddHediff(HP_DefOf.HP_ThrallDecay);

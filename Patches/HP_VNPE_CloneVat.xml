@@ -4,7 +4,7 @@
   <!-- Vanilla Nutrient Paste Expanded: the clone vat joins the paste pipe net, the way VNPE patches
        vanilla's growth vat. With no carrion or meat next to it, the vat starts a culture on paste and
        draws 4 meals from the pipes as it grows, one per quarter, pausing while the pipes are dry
-       (Building_CloneVat and PipeNets in EndlessWar.cs). This folder only loads with Biotech. -->
+       (Building_CloneVat and PipeNets in EndlessWar.cs). Loads with or without Biotech. -->
   <Operation Class="PatchOperationFindMod">
     <mods>
       <li>Vanilla Nutrient Paste Expanded</li>

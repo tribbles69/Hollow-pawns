@@ -1,0 +1,967 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Balti House (4.43) =====================
+       A break from the grimdark: British-Indian cooking, named for the Balti Triangle in Birmingham.
+       Spices sit in their own food category so cooks never tip them into an ordinary stew. -->
+
+  <ThingCategoryDef>
+    <defName>HP_Spices</defName>
+    <label>spices and ghee</label>
+    <parent>Foods</parent>
+    <iconPath>UI/Icons/ThingCategories/PlantFoodRaw</iconPath>
+  </ThingCategoryDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>HP_Plant_Chilli</defName>
+    <label>chilli plant</label>
+    <description>A low bush hung with thin red pods. The smaller they are, the worse they are.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Plant/HP_Chilli</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>HP_RawChilli</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowMinSkill>4</sowMinSkill>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>6.5</growDays>
+      <visualSizeRange>0.5~0.95</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_RawChilli</defName>
+    <label>chilli</label>
+    <description>A handful of dried red chillies. Handle, then do not touch your eyes. Ground into spice blend at a spice mortar.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_RawChilli</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.6</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>HP_Plant_Cumin</defName>
+    <label>cumin plant</label>
+    <description>A feathery little herb grown for its seed.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Plant/HP_Cumin</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>HP_RawCumin</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowMinSkill>4</sowMinSkill>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>5.5</growDays>
+      <visualSizeRange>0.5~0.95</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_RawCumin</defName>
+    <label>cumin seed</label>
+    <description>Small ridged seeds that smell of every good kitchen. Ground into spice blend at a spice mortar.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_RawCumin</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.5</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>HP_Plant_Coriander</defName>
+    <label>coriander plant</label>
+    <description>Leaf, stalk and seed are all used. Some pawns swear it tastes of soap.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Plant/HP_Coriander</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>HP_RawCoriander</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowMinSkill>4</sowMinSkill>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>4.5</growDays>
+      <visualSizeRange>0.5~0.95</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_RawCoriander</defName>
+    <label>coriander</label>
+    <description>Seed and leaf together, tied in a bunch. Ground into spice blend at a spice mortar.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_RawCoriander</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.4</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="PlantBase">
+    <defName>HP_Plant_Turmeric</defName>
+    <label>turmeric plant</label>
+    <description>Broad leaves above, a knot of orange root below.</description>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.15</Nutrition>
+    </statBases>
+    <graphicData>
+      <texPath>Things/Plant/HP_Turmeric</texPath>
+      <graphicClass>Graphic_Random</graphicClass>
+    </graphicData>
+    <selectable>true</selectable>
+    <pathCost>14</pathCost>
+    <ingestible />
+    <plant>
+      <dieIfLeafless>true</dieIfLeafless>
+      <fertilitySensitivity>0.8</fertilitySensitivity>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>HP_RawTurmeric</harvestedThingDef>
+      <harvestYield>8</harvestYield>
+      <sowTags>
+        <li>Ground</li>
+        <li>Hydroponic</li>
+      </sowTags>
+      <sowMinSkill>4</sowMinSkill>
+      <topWindExposure>0.1</topWindExposure>
+      <growDays>7.5</growDays>
+      <visualSizeRange>0.5~0.95</visualSizeRange>
+      <purpose>Food</purpose>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_RawTurmeric</defName>
+    <label>turmeric</label>
+    <description>Knobbly orange root. It stains everything it touches, permanently. Ground into spice blend at a spice mortar.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_RawTurmeric</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>1.7</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_SpiceBlend</defName>
+    <label>spice blend</label>
+    <description>Chilli, cumin, coriander and turmeric, toasted and ground. Every cook has their own proportions and every other cook is wrong.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_SpiceBlend</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>4.5</MarketValue>
+      <Mass>0.02</Mass>
+      <DeteriorationRate>2</DeteriorationRate>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>Seed</foodType>
+      <preferability>NeverForNutrition</preferability>
+    </ingestible>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_Ghee</defName>
+    <label>ghee</label>
+    <description>Milk fat simmered until only the good part is left. Keeps for a very long time.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_Ghee</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <statBases>
+      <MarketValue>7</MarketValue>
+      <Mass>0.05</Mass>
+      <Nutrition>0.05</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>NeverForNutrition</preferability>
+    </ingestible>
+    <thingCategories>
+      <li>HP_Spices</li>
+    </thingCategories>
+  </ThingDef>
+
+  <ThingDef ParentName="OrganicProductBase">
+    <defName>HP_Paneer</defName>
+    <label>paneer</label>
+    <description>Fresh pressed cheese. It doesn't melt, so it can stand in for meat in a curry, or go into any meal that wants protein.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_Paneer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <socialPropernessMatters>true</socialPropernessMatters>
+    <statBases>
+      <MarketValue>4.5</MarketValue>
+      <Mass>0.05</Mass>
+      <Nutrition>0.1</Nutrition>
+    </statBases>
+    <ingestible>
+      <foodType>AnimalProduct</foodType>
+      <preferability>RawTasty</preferability>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>RawVegetable_Eat</ingestSound>
+    </ingestible>
+    <thingCategories>
+      <li>AnimalProductRaw</li>
+    </thingCategories>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>12</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ===================== Dishes ===================== -->
+
+  <ThingDef ParentName="MealCooked">
+    <defName>HP_Dal</defName>
+    <label>dal</label>
+    <description>Lentils, or whatever passed for lentils, cooked down with spice and ghee until they give up. Simple, vegetarian, and better than it has any right to be.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_Dal</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>16</MarketValue>
+      <WorkToMake>300</WorkToMake>
+      <Nutrition>0.9</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <optimalityOffsetFeedingAnimals>-75</optimalityOffsetFeedingAnimals>
+      <outcomeDoers>
+        <li Class="HollowPawns.IngestionOutcomeDoer_Curry" />
+      </outcomeDoers>
+    </ingestible>
+    <modExtensions>
+      <li Class="HollowPawns.CurryExtension" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MealCooked">
+    <defName>HP_TikkaMasala</defName>
+    <label>tikka masala</label>
+    <description>Chunks of meat or paneer from the tandoor in a creamy orange sauce. Nobody has ever agreed where it was invented. It was invented here.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_TikkaMasala</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>26</MarketValue>
+      <WorkToMake>450</WorkToMake>
+      <Nutrition>0.9</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealFine</preferability>
+      <tasteThought>AteFineMeal</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <optimalityOffsetFeedingAnimals>-75</optimalityOffsetFeedingAnimals>
+      <outcomeDoers>
+        <li Class="HollowPawns.IngestionOutcomeDoer_Curry" />
+      </outcomeDoers>
+    </ingestible>
+    <modExtensions>
+      <li Class="HollowPawns.CurryExtension" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MealCooked">
+    <defName>HP_Balti</defName>
+    <label>balti</label>
+    <description>Fast, fierce and served sizzling in the thin steel bowl it was cooked in. Eaten with naan if there is any justice.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_Balti</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>46</MarketValue>
+      <WorkToMake>800</WorkToMake>
+      <Nutrition>1.0</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealLavish</preferability>
+      <tasteThought>AteLavishMeal</tasteThought>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <optimalityOffsetFeedingAnimals>-75</optimalityOffsetFeedingAnimals>
+      <outcomeDoers>
+        <li Class="HollowPawns.IngestionOutcomeDoer_Curry" />
+      </outcomeDoers>
+    </ingestible>
+    <modExtensions>
+      <li Class="HollowPawns.CurryExtension" />
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="MealCooked">
+    <defName>HP_Naan</defName>
+    <label>naan</label>
+    <description>Flatbread slapped onto the wall of a tandoor, blistered and brushed with ghee. Fine on its own; with a curry it makes the evening.</description>
+    <graphicData>
+      <texPath>Things/Item/Food/HP_Naan</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>9</MarketValue>
+      <WorkToMake>200</WorkToMake>
+      <Nutrition>0.4</Nutrition>
+    </statBases>
+    <ingestible>
+      <preferability>MealSimple</preferability>
+      <ingestEffect>EatVegetarian</ingestEffect>
+      <ingestSound>Meal_Eat</ingestSound>
+      <optimalityOffsetFeedingAnimals>-75</optimalityOffsetFeedingAnimals>
+      <outcomeDoers>
+        <li Class="HollowPawns.IngestionOutcomeDoer_Naan" />
+      </outcomeDoers>
+    </ingestible>
+  </ThingDef>
+
+  <!-- ===================== Recipes: spice is counted by nutrition (0.05 a unit) like everything else here ===================== -->
+
+  <RecipeDef ParentName="CookMealBase">
+    <defName>HP_CookDal</defName>
+    <label>cook dal</label>
+    <description>Cook dal.</description>
+    <jobString>Cooking dal.</jobString>
+    <workAmount>300</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.45</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_SpiceBlend</li>
+          </thingDefs>
+        </filter>
+        <count>0.05</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </defaultIngredientFilter>
+    <products>
+      <HP_Dal>1</HP_Dal>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_Tandoor</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <displayPriority>150</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="CookMealBase">
+    <defName>HP_CookTikkaMasala</defName>
+    <label>cook tikka masala</label>
+    <description>Cook tikka masala.</description>
+    <jobString>Cooking tikka masala.</jobString>
+    <workAmount>450</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>meat or paneer</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+          <thingDefs>
+            <li>HP_Paneer</li>
+          </thingDefs>
+        </filter>
+        <count>0.25</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_SpiceBlend</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_Ghee</li>
+          </thingDefs>
+        </filter>
+        <count>0.05</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </defaultIngredientFilter>
+    <products>
+      <HP_TikkaMasala>1</HP_TikkaMasala>
+    </products>
+    <skillRequirements>
+      <Cooking>6</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_Tandoor</li>
+    </recipeUsers>
+    <displayPriority>250</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="CookMealBase">
+    <defName>HP_CookBalti</defName>
+    <label>cook balti</label>
+    <description>Cook balti.</description>
+    <jobString>Cooking balti.</jobString>
+    <workAmount>800</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <customSummary>meat or paneer</customSummary>
+          <categories>
+            <li>MeatRaw</li>
+          </categories>
+          <thingDefs>
+            <li>HP_Paneer</li>
+          </thingDefs>
+        </filter>
+        <count>0.45</count>
+      </li>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.45</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_SpiceBlend</li>
+          </thingDefs>
+        </filter>
+        <count>0.15</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_Ghee</li>
+          </thingDefs>
+        </filter>
+        <count>0.1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </defaultIngredientFilter>
+    <products>
+      <HP_Balti>1</HP_Balti>
+    </products>
+    <skillRequirements>
+      <Cooking>9</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_Tandoor</li>
+      <li>FueledStove</li>
+      <li>ElectricStove</li>
+    </recipeUsers>
+    <displayPriority>350</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef ParentName="CookMealBase">
+    <defName>HP_CookNaan</defName>
+    <label>cook naan</label>
+    <description>Cook naan.</description>
+    <jobString>Cooking naan.</jobString>
+    <workAmount>200</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <requiredGiverWorkType>Cooking</requiredGiverWorkType>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <allowMixingIngredients>true</allowMixingIngredients>
+    <ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>PlantFoodRaw</li>
+          </categories>
+        </filter>
+        <count>0.4</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_Ghee</li>
+          </thingDefs>
+        </filter>
+        <count>0.05</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </fixedIngredientFilter>
+    <defaultIngredientFilter>
+      <categories>
+        <li>HP_Spices</li>
+      </categories>
+    </defaultIngredientFilter>
+    <products>
+      <HP_Naan>2</HP_Naan>
+    </products>
+    <skillRequirements>
+      <Cooking>3</Cooking>
+    </skillRequirements>
+    <recipeUsers>
+      <li>HP_Tandoor</li>
+    </recipeUsers>
+    <displayPriority>160</displayPriority>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_GrindSpice</defName>
+    <label>grind spice blend</label>
+    <description>Grind chilli, cumin, coriander and turmeric into a spice blend.</description>
+    <jobString>Grinding spices.</jobString>
+    <workAmount>500</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_RawChilli</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_RawCumin</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_RawCoriander</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_RawTurmeric</li>
+          </thingDefs>
+        </filter>
+        <count>3</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HP_RawChilli</li>
+        <li>HP_RawCumin</li>
+        <li>HP_RawCoriander</li>
+        <li>HP_RawTurmeric</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HP_SpiceBlend>6</HP_SpiceBlend>
+    </products>
+    <recipeUsers>
+      <li>HP_SpiceMortar</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_MakeGhee</defName>
+    <label>clarify ghee</label>
+    <description>Simmer milk down to ghee.</description>
+    <jobString>Clarifying ghee.</jobString>
+    <workAmount>400</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Milk</li>
+          </thingDefs>
+        </filter>
+        <count>15</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Milk</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HP_Ghee>5</HP_Ghee>
+    </products>
+    <recipeUsers>
+      <li>HP_SpiceMortar</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <RecipeDef>
+    <defName>HP_PressPaneer</defName>
+    <label>press paneer</label>
+    <description>Curdle and press milk into paneer.</description>
+    <jobString>Pressing paneer.</jobString>
+    <workAmount>400</workAmount>
+    <workSpeedStat>CookSpeed</workSpeedStat>
+    <workSkill>Cooking</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Milk</li>
+          </thingDefs>
+        </filter>
+        <count>18</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Milk</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <HP_Paneer>9</HP_Paneer>
+    </products>
+    <recipeUsers>
+      <li>HP_SpiceMortar</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ===================== Benches ===================== -->
+
+  <ThingDef ParentName="BenchBase">
+    <defName>HP_SpiceMortar</defName>
+    <label>spice mortar</label>
+    <description>A stone mortar, a heavy pestle and a ring to simmer milk on. Grinds spice blend, clarifies ghee and presses paneer. No power needed.</description>
+    <thingClass>Building_WorkTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_SpiceMortar</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <WoodLog>20</WoodLog>
+    </costList>
+    <costStuffCount>25</costStuffCount>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.4</fillPercent>
+    <statBases>
+      <WorkToBuild>900</WorkToBuild>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2112</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <ThingDef ParentName="BenchBase">
+    <defName>HP_Tandoor</defName>
+    <label>tandoor</label>
+    <description>A clay oven, open at the top and hot enough to blister bread in under a minute. Burns wood or chemfuel. The only place to make naan or a proper tikka masala; dal and balti can be made on any stove. Warms the room while it works.</description>
+    <thingClass>Building_WorkTable_HeatPush</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Tandoor</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories>
+      <li>Stony</li>
+    </stuffCategories>
+    <costList>
+      <Steel>15</Steel>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.6</fillPercent>
+    <statBases>
+      <WorkToBuild>2200</WorkToBuild>
+      <MaxHitPoints>180</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <size>(2,2)</size>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2111</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="CompProperties_Refuelable">
+        <fuelConsumptionRate>120</fuelConsumptionRate>
+        <fuelCapacity>50</fuelCapacity>
+        <fuelFilter>
+          <thingDefs>
+            <li>WoodLog</li>
+            <li>Chemfuel</li>
+          </thingDefs>
+        </fuelFilter>
+        <consumeFuelOnlyWhenUsed>true</consumeFuelOnlyWhenUsed>
+        <showAllowAutoRefuelToggle>true</showAllowAutoRefuelToggle>
+        <canEjectFuel>true</canEjectFuel>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <building>
+      <isMealSource>true</isMealSource>
+      <heatPerTickWhileWorking>0.15</heatPerTickWhileWorking>
+      <workTableRoomRole>Kitchen</workTableRoomRole>
+      <workTableNotInRoomRoleFactor>0.8</workTableNotInRoomRoleFactor>
+    </building>
+  </ThingDef>
+
+  <WorkGiverDef>
+    <defName>HP_DoBillsTandoor</defName>
+    <label>cook at the tandoor</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Cooking</workType>
+    <priorityInType>99</priorityInType>
+    <fixedBillGiverDefs>
+      <li>HP_Tandoor</li>
+      <li>HP_SpiceMortar</li>
+    </fixedBillGiverDefs>
+    <verb>cook at</verb>
+    <gerund>cooking at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- ===================== Thoughts and curry night ===================== -->
+
+  <HistoryEventDef>
+    <defName>HP_AteCurry</defName>
+    <label>ate a curry</label>
+  </HistoryEventDef>
+
+  <ThoughtDef>
+    <defName>HP_LovelyCurry</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>lovely curry</label>
+        <description>Now that is a proper curry. My nose is running and I regret nothing.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_TooHot</defName>
+    <durationDays>0.4</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>too hot</label>
+        <description>I asked for mild. That was not mild.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_NaanWithCurry</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>naan with the curry</label>
+        <description>Mopped up every last bit.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <GatheringDef>
+    <defName>HP_CurryNight</defName>
+    <label>curry night</label>
+    <randomSelectionWeight>1</randomSelectionWeight>
+    <letterTitle>Curry night</letterTitle>
+    <letterText>{ORGANIZER_labelShort} has declared it curry night! There's enough for everyone. Everyone who goes will gain recreation and a lasting positive mood boost.</letterText>
+    <calledOffMessage>Curry night has been called off.</calledOffMessage>
+    <finishedMessage>Curry night is over.</finishedMessage>
+    <duty>Party</duty>
+    <workerClass>HollowPawns.GatheringWorker_CurryNight</workerClass>
+    <gatherSpotDefs>
+      <li>PartySpot</li>
+    </gatherSpotDefs>
+  </GatheringDef>
+
+</Defs>

@@ -22,6 +22,11 @@ namespace HollowPawns
         Effigy,
         /// <summary>Sealed in a rendering pod and broken down into nutrient slurry (4.37).</summary>
         Slurry,
+        /// <summary>The execution devices (4.45).</summary>
+        Guillotine,
+        Gallows,
+        Crucifixion,
+        Stocks,
     }
 
     public class CompProperties_SoulRite : CompProperties

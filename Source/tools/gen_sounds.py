@@ -1,6 +1,6 @@
 """Placeholder sounds. Run from anywhere; writes into the mod's Sounds/ folder.
 
-HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav, Violin.wav, Guitar.wav, Drums.wav, Tuba.wav, Trombone.wav: the sonic instruments' shots; TromboneKill.wav: the sad trombone a trombone kill plays. A falling, wavering voice-like tone with breath noise.
+HP/EffigyWail.wav: the wailing effigy's scream. HP/RiteStart.wav and HP/SoulRelease.wav: the altar and press. HP/Piccolo.wav, Violin.wav, Guitar.wav, Drums.wav, Tuba.wav, Trombone.wav: the sonic instruments' shots; TromboneKill.wav: the sad trombone a trombone kill plays. HP/Peebo.wav, BladeFall.wav, TrapDoor.wav, ArchonArrives.wav: Peebo's chirp, the guillotine, the gallows and a ruler at the sphere gate. A falling, wavering voice-like tone with breath noise.
 Replace with a real recording when there is one.
 """
 import math
@@ -178,6 +178,64 @@ def sad_trombone():
     return [v / peak * 0.85 for v in out]
 
 
+def peebo(seconds=0.4):
+    """Peebo: two small rising squeaks."""
+    out, phase = [], 0.0
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        u = (t % 0.2) / 0.2
+        phase += 2 * math.pi * (700 + 650 * u + (250 if t >= 0.2 else 0)) / RATE
+        out.append(0.45 * math.sin(math.pi * u) ** 0.7 * (math.sin(phase) + 0.25 * math.sin(2 * phase)))
+    return out
+
+
+def blade_fall(seconds=1.0):
+    """The guillotine: a rasping slide, a heavy thud, a little ring of steel."""
+    rnd, out, low = random.Random(1), [], 0.0
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        n = rnd.uniform(-1, 1)
+        low += 0.25 * (n - low)
+        v = 0.35 * (n - low) * (t / 0.38) if t < 0.38 else 0.0
+        if t >= 0.38:
+            u = t - 0.38
+            v = 0.8 * math.sin(2 * math.pi * 70 * u) * math.exp(-u * 16) + 0.5 * low * math.exp(-u * 30)
+            v += 0.14 * (math.sin(2 * math.pi * 1870 * u) + math.sin(2 * math.pi * 2930 * u)) * math.exp(-u * 7)
+        out.append(v)
+    peak = max(abs(v) for v in out)
+    return [v / peak * 0.85 for v in out]
+
+
+def trap_door(seconds=1.1):
+    """The gallows: a lever clack, a wooden bang, then rope creaking."""
+    rnd, out, low = random.Random(2), [], 0.0
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        low += 0.18 * (rnd.uniform(-1, 1) - low)
+        v = 0.5 * low * math.exp(-t * 90)
+        if t >= 0.12:
+            u = t - 0.12
+            v += 0.7 * math.sin(2 * math.pi * 110 * u) * math.exp(-u * 20) + 1.2 * low * math.exp(-u * 26)
+        if t >= 0.45:
+            u = t - 0.45
+            v += 0.13 * math.sin(2 * math.pi * (210 + 40 * math.sin(9 * u)) * u) * abs(math.sin(38 * u)) * math.exp(-u * 3)
+        out.append(max(-0.95, min(0.95, v)))
+    return out
+
+
+def archon_arrives(seconds=3.5):
+    """A ruler at the gate: a low bell with a swelling choir-like fifth under it."""
+    out = []
+    for i in range(int(RATE * seconds)):
+        t = i / RATE
+        bell = sum(a * math.sin(2 * math.pi * 110 * h * t) * math.exp(-t * d)
+                   for h, a, d in ((1, 0.35, 0.8), (2.0, 0.2, 1.2), (2.4, 0.16, 1.5), (3.76, 0.1, 2.4), (5.2, 0.06, 3.5)))
+        swell = math.sin(math.pi * min(1.0, t / seconds)) ** 2
+        choir = sum(math.sin(2 * math.pi * f * t + 1.5 * math.sin(2 * math.pi * 5 * t)) for f in (55, 82.5, 165, 247.5)) / 4
+        out.append(min(1.0, t / 0.004) * bell + 0.3 * swell * choir)
+    return out
+
+
 def write_wav(path, samples):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with wave.open(path, "wb") as w:
@@ -198,3 +256,7 @@ if __name__ == "__main__":
     write_wav(os.path.join(ROOT, "Sounds", "HP", "Tuba.wav"), brass())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "Trombone.wav"), trombone_shot())
     write_wav(os.path.join(ROOT, "Sounds", "HP", "TromboneKill.wav"), sad_trombone())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "Peebo.wav"), peebo())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "BladeFall.wav"), blade_fall())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "TrapDoor.wav"), trap_door())
+    write_wav(os.path.join(ROOT, "Sounds", "HP", "ArchonArrives.wav"), archon_arrives())

@@ -43,14 +43,14 @@ INSTRUMENTS = [
     dict(key="Drums", label="resonant war drum", freq="low", chain=["Heart"],
          build=0.2, pulse=4, break_chance=None, filth=2, finale="Stopped", stage_cap=("BloodPumping", -0.2),
          tint=(230, 70, 70), range=17.9, warmup=1.4, cooldown=1.0, mass=6, work=24000,
-         acc=(0.80, 0.75, 0.60, 0.35), cost={"WoodLog": 50, "Leather_Plain": 30, "HP_SoulEssence": 6}, ce_bulk=12, ce_range=16,
+         cone=35, acc=(0.80, 0.75, 0.60, 0.35), cost={"WoodLog": 50, "Leather_Plain": 30, "HP_SoulEssence": 6}, ce_bulk=12, ce_range=16,
          tech="Industrial", crafting=6,
          eats="the beat drags their heart out of rhythm until it stops",
          desc="A deep war drum skinned with soul-cured hide. Its beat gets into the blood and the heart starts following it."),
     dict(key="Tuba", label="resonant tuba", freq="subsonic", chain=["Skull", "Head"],
          build=0.12, pulse=8, break_chance=None, filth=8, finale="Burst", stage_cap=("Consciousness", -0.15),
          tint=(140, 120, 255), range=14.9, warmup=1.8, cooldown=1.6, mass=9, work=30000,
-         acc=(0.85, 0.75, 0.50, 0.25), cost={"Steel": 60, "Silver": 40, "HP_SoulEssence": 8}, ce_bulk=16, ce_range=13,
+         cone=28, acc=(0.85, 0.75, 0.50, 0.25), cost={"Steel": 60, "Silver": 40, "HP_SoulEssence": 8}, ce_bulk=16, ce_range=13,
          tech="Industrial", crafting=8,
          eats="the pressure builds inside their skull until it cracks, and then their head bursts",
          desc="A brass tuba coiled around a core of soul essence. Its lowest note is below hearing and goes straight into the bone."),
@@ -86,6 +86,8 @@ def vanilla(i):
         cap3 = "\n          <li>\n            <capacity>%s</capacity>\n            <offset>%s</offset>\n          </li>" % (c, fmt(v))
     cost = "\n".join("      <%s>%d</%s>" % (a, n, a) for a, n in i["cost"].items())
     a = i["acc"]
+    # The big instruments push a wall of sound: hostiles this many degrees either side of the target are hit too.
+    cone = "\n        <coneAngle>%d</coneAngle>" % i["cone"] if i.get("cone") else ""
     kill_def = ""
     if i.get("kill_sound"):
         kill_def = f"""
@@ -171,7 +173,7 @@ def vanilla(i):
     <modExtensions>
       <li Class="HollowPawns.SonicExtension">
         <resonance>HP_Resonance_{k}</resonance>
-        <buildPerHit>{fmt(i['build'])}</buildPerHit>
+        <buildPerHit>{fmt(i['build'])}</buildPerHit>{cone}
       </li>
     </modExtensions>
   </DamageDef>

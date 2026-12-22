@@ -36,7 +36,8 @@ Debuffs that fade over 4 days (a fresh curse of the same kind resets the clock).
 
 The **cursed idol** is belt-slot demon loot: +4 shooting and melee accuracy and +20% psychic sensitivity, at the price of being hollowed while it is worn. Arch-demons always carry one. The soul broker sometimes sells one.
 
-### Demons (needs Biotech; lives in `Mods/Biotech`)
+### Demons (with or without Biotech)
+With Biotech, demons are the *demon* xenotype (horns, red skin, genes). Without it they're ordinary humans with **demon blood**: red skin, half pain, a quarter less damage taken, more heat tolerance, and the same corrupted soul. Everything else below works either way.
 | Thing | What it does |
 |---|---|
 | **Demon** (xenotype) | Horned, deep red, red-eyed, tailed. Robust, fire-resistant, hyper-aggressive, strong in melee, reduced pain. Carries the **corrupted soul** gene. |
@@ -98,7 +99,7 @@ Taking and spending souls stains the ground and the people who do it. Toggle the
 ### The endless war
 | Thing | What it does |
 |---|---|
-| **Thralls** (Biotech; research *Clone vats*) | A **clone vat** (3x2, 400W): **automatic, no bills**. Whenever it's empty, powered and *Grow thralls* is on, it starts the next thrall from the cells around it (make a stockpile there, like the line forge): 25 steel, 5 essence, and 2 carrion bales or 60 raw meat. With **VEF** it joins the **soul pipes** and takes the essence from them; with **Vanilla Nutrient Paste Expanded** it joins the **paste pipes**, and with no bales or meat beside it, it feeds on paste instead: 4 meals drawn as it grows, one per quarter, pausing (*starving*) while the pipes are dry. *Stop at* holds it once the colony has that many thralls. The inspect pane says what it's waiting for. It grows an adult thrall for 3 days and decants it **naked and unarmed** (dress them with the line forge's conscript kit). Thralls and husks don't count as people for **Everybody Gets One**'s per-person bills. Thralls are soulless: no pain, only food and rest needs (no mood, no breaks), never chat, and can only haul, fight fires and fight. They fail after about 30 days. |
+| **Thralls** (with or without Biotech; research *Clone vats*) | A **clone vat** (3x2, 400W): **automatic, no bills**. Whenever it's empty, powered and *Grow thralls* is on, it starts the next thrall from the cells around it (make a stockpile there, like the line forge): 25 steel, 5 essence, and 2 carrion bales or 60 raw meat. With **VEF** it joins the **soul pipes** and takes the essence from them; with **Vanilla Nutrient Paste Expanded** it joins the **paste pipes**, and with no bales or meat beside it, it feeds on paste instead: 4 meals drawn as it grows, one per quarter, pausing (*starving*) while the pipes are dry. *Stop at* holds it once the colony has that many thralls. The inspect pane says what it's waiting for. It grows an adult thrall for 3 days and decants it **naked and unarmed** (dress them with the line forge's conscript kit). Thralls and husks don't count as people for **Everybody Gets One**'s per-person bills. Thralls are soulless: no pain, only food and rest needs (no mood, no breaks), never chat, and can only haul, fight fires and fight. They fail after about 30 days. |
 | **Husks** (research *Reanimation*) | The **reanimation slab** (2x1, 300W, doctors) raises a soulless adult human corpse (a husk from the crucible or a rite) as a husk on your side: same body and gear, -30% moving, -20% manipulation, no pain, food and rest only, haul / firefight / fight only, dead in about 4 days. |
 | **Stand guard** (button on thralls and husks) | Drafted in place, hunger at a tenth, no tiredness. They stand down on their own when hungry. |
 | **Carrion** | *Bind carrion* at a butcher table or spot turns an adult human or animal corpse (never a child) into carrion bales: 2 from a human, 1 to 6 from animals by body size (the grinder uses the same rule). *Render carrion* turns a bale back into 46 human meat (a human corpse unbutchered is about 92), and a clone vat can start a thrall from 2 bales instead of 60 meat. **Carrion walls** (Structure, 2 bales) rot about 1% a day above freezing, leak rot stink and a little soul corruption at their foot, burn well and look awful. |
@@ -137,7 +138,7 @@ The scream is a generated placeholder (`Sounds/HP/EffigyWail.wav`, made by `Sour
 | Scenario | Start |
 |---|---|
 | **The Coven** | Three cultists who start inside a **granite chapel**: the **bone altar** stands in it, and a walled **cell** with a prisoner's sleeping spot sits off the nave. One **captive** in irons (shackled for two days: carry them to the cell), two empty urns, *Soul extraction* researched, and the ground for 20 cells around **corrupted**. Pemmican, a knife, a bow. |
-| **Endless War** (Biotech) | Two overseers and three **thralls** inside a roofed **steel bunker** holding a **line forge**, a **corpse grinder** and a **soul generator** with 60 essence (wire them up), with a **trench** and a sandbag line out front, three conscript rifles. *Electricity*, *Soul extraction* and *Industrial harvest* researched. A raid every 4 to 7 days. |
+| **Endless War** | Two overseers and three **thralls** inside a roofed **steel bunker** holding a **line forge**, a **corpse grinder** and a **soul generator** with 60 essence (wire them up), with a **trench** and a sandbag line out front, three conscript rifles. *Electricity*, *Soul extraction* and *Industrial harvest* researched. A raid every 4 to 7 days. |
 | **The Gravedigger** | One undertaker with a plank **hut** (a sleeping spot inside) and **three empty graves** beside it, the **reaper's scythe**, 4 holy water and 2 empty urns, on an **old battlefield**: 16 enemy dead lying around the start, half still armed. Every body still has its soul, and while this scenario runs the ghost chance is **8%** per body (or your setting, if higher), so expect one or two to rise after the first day. Bury, burn or harvest them fast. |
 | *Structures* | The starting buildings are drawn as text in the scenario XML (`ScenPart_HP_Structure`): rows of characters, north at the top, and a legend saying what each character is (a building and its stuff, a floor, a roof, a prisoner bed). It's centred on the landing spot if the ground there is clear, otherwise somewhere within 45 cells; it never goes on water, rock or a mountain roof, and clears plants and rubble from its footprint. A `ruin` value knocks out that share of walls for ruins. Fog is lifted over it. |
 | **The Escapee** | One survivor in a drop pod with a **soul lattice** holding their spouse (or lover), who loved them back: put it in a reliquary and they're *Remembered*. A Whisper soul pistol, 30 essence, *Soul extraction* researched. A raid every 8 to 14 days. |
@@ -247,7 +248,7 @@ How your colony feels about corruption, and what comes for it.
 | **Zealot raids** | Once 400+ cells of your map are badly corrupted (80+), zealots may come: flagellants, purifiers with molotovs, gunners and an inquisitor. They cleanse the ground they walk on. They never come for a clean colony. |
 | **Cursed loot** | The cursed idol now turns up with exotic traders and in quest rewards, and can be made at the bone altar. |
 
-### Demon raids and sieges (Biotech)
+### Demon raids and sieges
 | Arrival | What happens |
 |---|---|
 | **Rift portals** | Two to four tears open around the colony and the warband steps out of them, each leaving a stain of corruption. |
@@ -292,6 +293,9 @@ Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **
 - **Deaf before the first note = immune.** Once it has taken hold, losing the ears doesn't save them.
 - **Earplugs** (crafting spot, 5 cloth: -50%) and **ear defenders** (smithy, 15 steel and 10 cloth: -80%) on their own ear layer, so they never clash with helmets, goggles or masks.
 - Under CE the instruments need no ammo.
+- **Playing together:** each extra player on the same target makes every note 35% stronger. The drum and tuba also hit enemies either side of the target at half strength.
+- **War music** (after Soul weaponry and Gun turrets): the **war organ** (a powered turret that plays itself), **crescendo bombs** (reusable, four cells, hits friends too) and the **resonant throat** (an implant: one scream every few hours at everyone in front).
+- A victim shaken completely to pieces leaves soul essence and a little corruption.
 
 ### Þjappa: compressed materials (4.39)
 - **Þjappa compactor** (after *Compression*: Electricity + Smithing). Presses 100 steel, plasteel, wood or cloth into 1 of the next tier, and breaks it back down. Tiers **II**, then **III and IV** after *Deep compression* (Fabrication).
@@ -306,6 +310,55 @@ Six instruments (smithy, after Soul weaponry). A hit does no wound: it builds **
 - Art from Higgsfield, sounds from ElevenLabs: run `python Source/tools/fetch_grim_art.py` once to replace the placeholders.
 
 **Art:** every building and every item, drug and weapon sprite is painted (Higgsfield, Nov 2026); `gen_textures.py` lists them in `PAINTED` and won't overwrite them. Still placeholders: icons, faction marks, hero art, the soul wisp and bolt, the ghost and the worn flayed face, and the conscript belt and goggles. If a texture tool (RimSort/RimPy's todds) has made `.dds` copies next to the PNGs, delete the `.dds` for anything repainted, or the game keeps showing the old placeholder.
+
+### Galvanic resurrection and stitched pawns (4.42, untested)
+- **Galvanism** (after Reanimation and Batteries). Lay a fresh adult corpse on the **galvanic slab** and discharge 1,800 Wd from the grid, or leave the slab unroofed and wait for lightning. What gets up is a gamble: clean, dumb, unstable, psychotic or brain dead. A soul still in the body, a good doctor and more charge all help; x2 charge may just burn it.
+- They run down: recharge on the slab about every 15 days.
+- **Stitching table:** harvest parts from corpses, sew a body, then animate it (2,400 Wd) with 10 essence (a hollow) or a filled vessel (a person). Mismatched parts are slowly rejected; re-stitch to reset it.
+
+### Holograms (4.42, untested)
+- **Holo-matrix** (3x3, 2 kW, +750 W per running hologram) and **holo-emitters** (12-cell reach). Holograms don't eat, sleep or bleed. Damage drains integrity; at zero they drop out for 12 hours. No power, no holograms.
+- Programs: **doctor** (Medicine 15), then **combat** (forms by itself in a raid), **labour** and **soul-bound** (a person from a vessel, with moods). Put an advanced component, or the vessel, next to the matrix first. A **mobile emitter** frees one from the walls.
+
+### Peebo (4.42, untested)
+- Grow one in an **alembic** from 2 essence and a little blood. It hauls, cleans, bonds to its maker and says "peebo". Grown on badly corrupted ground, it bites. Cap in mod options.
+
+### Balti House (4.43, untested)
+- Grow chilli, cumin, coriander and turmeric; grind **spice blend**; make ghee and paneer from milk. Dal, balti, and (at the **tandoor**) naan and tikka masala. Some pawns love the heat and some can't take it. Enough curries and they'll hold a **curry night**.
+
+### Everyday mishaps (4.44, untested)
+- Very rarely, colonists roll an ankle, hit a funny bone, stub a toe, get a paper cut, burn their fingers or trip. Slider in mod options; 0 turns it off.
+
+### Executions (4.45, untested)
+- **Guillotine, gallows, cross and stocks**, marked through the Reaper's Mark. Prisoners only, adults only. The gallows leaves the body up, which shakes raiders and upsets passers-by. The cross takes two to three days and can be stopped. Nobody dies in the stocks: colonists throw things for fun, and resistance and will wear down.
+
+### Reaching gnosis (4.46, untested)
+- A fourth ending, no DLC needed. A **vision** starts it. Build the **gate of the spheres**, contemplate, set bound souls free and cleanse the ground to raise gnosis (taking souls lowers it), then call the rulers one at a time. Each has its own trick, which the gate tells you first, and leaves a seal. Six seals build the **Bridal Chamber**; on day 12 of its 15-day charge Yaldabaoth comes himself. Anyone with 60% gnosis can go.
+
+### Faith with teeth (4.47, needs Ideology, untested)
+- Four precepts that do things: **flesh is strength** (human meat heals and strengthens), **blood price owed** (raids won give combat bonuses; too long without and they turn on each other), **devotion spent on miracles** (the leader spends worship on miracles) and **vows sworn** (a real power while it's kept, a crash when it's broken).
+- The leader can **consecrate** a weapon or apparel: it blesses the faithful by rank and curses unbelievers. Earned styles, missionaries (on by default) and schism (off by default).
+- **Chemfuel brazier:** no DLC needed.
+
+### Mortar shells (4.34, untested)
+- **Soul shell** (wide soul shock, stains the ground) and **holy shell** (cleanses the ground, burns demons, ghosts and the badly corrupted).
+
+### Blights (4.40, compiled, not yet tested)
+- **Four creeping blights**, each from a **heart** that bursts up at least 25 cells from your buildings (a mod setting) (incidents from day 20, uncommon). Only the heart does any work; the blighted ground is drawn as stains over whatever stands there, modded walls included.
+  - **Knotweed:** spreads fast over soil and soft floors, kills other plants and grows **blight knotweed** you can harvest for food. An overgrown patch damages furniture and cracks walls. Fire clears it; paved and stone floors stop it.
+  - **Rust:** slow and relentless. Creeps over floors and slowly into built walls, eating buildings (metal fastest) and cutting anyone standing in it. The heart takes a third of normal damage and regrows. Fire does nothing.
+  - **Corruption:** pushes soul corruption outward (the corruption overlay shows it). With Biotech, demons tear out of its ground and attack anything nearby, raiders included. Cleansing takes ground back; its corruption stays after the heart dies.
+  - **Chill:** frost that kills plants, chills rooms and gives hypothermia. Lit campfires, torches, powered heaters and fire keep a ring clear; let the fuel run out and it moves in.
+  - **Crystal (mountain bases only):** a crystal heart splits open under overhead mountain with a ring of crystal blocks round it, then grows block by block through open tunnels and rooms (never through walls), closing corridors off. Anyone it reaches is **encased**: downed, slowly crushed; rescue them to a bed and *chip free* (surgery), or kill the heart, which frees everyone. Mine the crystal for **crystal shards**; it stays after the heart dies.
+  - **Magma (mountain bases only):** a magma bloom wells up under rock; the flow can't be crossed, destroys items, burns pawns, heats rooms, starts fires and **melts built walls** to get through. Very hard to kill: immune to fire, takes 40% damage, regrows. It hardens in any room below 10°C (coolers, permafrost). Kill the bloom and the flow cools away.
+  - Mountain blights only come to colonies with at least 10 buildings under overhead mountain, and get likelier the more of the base is dug in.
+- **Kill the heart** and the patch dies back and it drops a **core**. *Destroy core* gives a small reward (shoots, plasteel, essence or components). Or **study** it:
+- **Blight containment** research (after Microelectronics): a **containment chamber** (5x5, 1500 W) holds the core as its fuel (allow refuelling and a hauler brings one). A **control desk** linked to it is where a researcher studies (Research work, several days). Linked **field pylons** hold the field (2-4 needed depending on the core; too few and the chamber arcs, more makes accidents rarer). Linked **analysis banks** add 25% speed each.
+- **Accidents** while studying, more often as the study nears the end and when the field is weak: the core ruptures, the researcher has a heart attack, or the core lashes out its own way (a small outbreak of its blight in the lab, a flash freeze, a soul burst). With the field up, ruptures stay in the chamber.
+- **Power cuts:** the field holds about an hour on stored charge. After that it collapses: a big explosion and the core's blight is loose again near the lab.
+- **What studies unlock:** *Verdancy* (living walls that regrow, snare vines that root raiders, tame knotweed crop), *Rustworks* (rust caster rifle with corrosive rounds that eat armour and gear; rustbloom alloy, light and tough but it corrodes metal stored next to it), *Idolcraft* (claim a fallen idol and use *Make weeping idol*: 600 W with no fuel, a soul essence every two days, corruption all round it), *Cryotech* (permafrost tiles that chill a room with no power, cryo rifle, frost grenades), *Crystalcraft* (crystal lamps that glow with no power, crystal walls), *Magmaworks* (geothermal tap: 1800 W anywhere, runs hot).
+- **Mod settings:** each blight on or off, spread speed, max size, and how far from your buildings hearts must surface (default 25 cells; anywhere else on the map, edges included; if there's no room that far out, they come up in the no-build strip along the map edge).
+- Art from Higgsfield: run `python Source/tools/fetch_blight_art.py` once to replace the placeholders. The stains are drawn by `gen_blight_textures.py`.
 
 ### Combat Extended (only loads with CE)
 Lives in `Mods/CombatExtended`, wired up in `LoadFolders.xml`.
@@ -386,8 +439,8 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - [ ] Set fire to a corrupted patch: the corruption drops.
 - [ ] Hell gate: on clean ground the Open button is disabled with the corruption figure; on corrupted ground it opens.
 - [ ] Everybody Gets One: with thralls in the colony, a *per person* bill (say, 1 per person) counts only the real colonists; a reanimated husk doesn't count either.
-- [ ] Paste-fed clone vat (Biotech + VNPE): run a paste pipe to the clone vat (it shows on the paste overlay); steel and essence beside it, no meat or bales: it starts on its own. While growing, the inspect pane shows meals left to draw and the network's stored paste drops by 1 at the start of each quarter. Empty the pipes: *Starving: waiting for nutrient paste*, the countdown stops; refill and it carries on.
-- [ ] Clone vat (Biotech): research, build, power; the inspect pane lists what it's waiting for. Put 25 steel, 5 essence and 60 raw meat next to it: it takes them by itself and grows (no Bills tab). Soul pipe connected (VEF) with 5+ essence stored: it takes essence from the pipes instead. *Grow thralls* off: it stops; *Stop at: 5 thralls* holds at five. Thralls tending it speed it up. Old saves: the vat loads without its bills, no errors. Then the vat grows (inspect countdown; dev *Decant now*). A bald grey thrall appears naked and unarmed (also the Endless War's starting thralls): only food and rest needs, no mood tab, works only hauling and firefighting, can be drafted. *Thrall lifespan* in health.
+- [ ] Paste-fed clone vat (VNPE): run a paste pipe to the clone vat (it shows on the paste overlay); steel and essence beside it, no meat or bales: it starts on its own. While growing, the inspect pane shows meals left to draw and the network's stored paste drops by 1 at the start of each quarter. Empty the pipes: *Starving: waiting for nutrient paste*, the countdown stops; refill and it carries on.
+- [ ] Clone vat: research, build, power; the inspect pane lists what it's waiting for. Put 25 steel, 5 essence and 60 raw meat next to it: it takes them by itself and grows (no Bills tab). Soul pipe connected (VEF) with 5+ essence stored: it takes essence from the pipes instead. *Grow thralls* off: it stops; *Stop at: 5 thralls* holds at five. Thralls tending it speed it up. Old saves: the vat loads without its bills, no errors. Then the vat grows (inspect countdown; dev *Decant now*). A bald grey thrall appears naked and unarmed (also the Endless War's starting thralls): only food and rest needs, no mood tab, works only hauling and firefighting, can be drafted. *Thrall lifespan* in health.
 - [ ] Reanimation slab: harvest a raider at the crucible (husk), then *reanimate husk*: the husk stands up on your side, slow, with *reanimated husk* in health and only food and rest needs.
 - [ ] *Stand guard* on a thrall: drafted in place; it shoots raiders in range; when hungry it stands down with a message.
 - [ ] Bind carrion from a human (2 bales) and a chicken (1); render a bale into 46 human meat and cook it; put 2 bales beside a clone vat: it starts a thrall from them (bales are used before meat).
@@ -437,9 +490,10 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - [ ] Precepts (Ideology): make an ideoligion with *corruption: exalted*: colonists like corrupted ground, get +3 when a soul is taken, *attuned* on corrupted ground. *Abhorrent*: -6/-12 on corrupted ground, -12 for whoever took a soul.
 - [ ] Attuned without Ideology: dev-give a colonist 60% soul corruption, walk them onto corrupted ground: *attuned to corruption*, no ground mood penalty.
 - [ ] Zealots: corrupt a big area (dev: add corruption) and fire *zealot raid*: they come with molotovs; where they walk, the overlay clears. On a clean map the incident can't fire.
-- [ ] Demon raids (Biotech): dev-fire a demon raid a few times: some arrive through rift portals (flashes, stains) or burrow up through corrupted ground. Fire *Great Rift*: the rift, a keeper beside it, a wave a couple of hours later. Kill the keeper: it closes. Another rift: perform a cleansing rite next to it: it closes. Let one run three days: a crater of corruption.
-- [ ] Thralls (Biotech): place a muster spot: idle thralls walk there and stand. Build a thrall rack: *Rack idle thralls*: up to six climb in (inspect counts them); dev-fire a raid: they step out drafted. Mod settings: *Lean thrall brain* toggles; with it off they wander like colonists.
+- [ ] Demon raids: dev-fire a demon raid a few times: some arrive through rift portals (flashes, stains) or burrow up through corrupted ground. Fire *Great Rift*: the rift, a keeper beside it, a wave a couple of hours later. Kill the keeper: it closes. Another rift: perform a cleansing rite next to it: it closes. Let one run three days: a crater of corruption.
+- [ ] Thralls: place a muster spot: idle thralls walk there and stand. Build a thrall rack: *Rack idle thralls*: up to six climb in (inspect counts them); dev-fire a raid: they step out drafted. Mod settings: *Lean thrall brain* toggles; with it off they wander like colonists.
 - [ ] Trenches: dig a line, draft a colonist into it, have a raider shoot at them from range: the hit chance tooltip shows cover. Shoot from right next to it: no trench bonus. Under CE: the pawn's collision box (dev: draw CE collision) shrinks to head height in the trench.
+- [ ] No Biotech (6 Dec 2026): with Biotech switched off, dev-fire a demon raid: red-skinned humans with *demon blood*; render one at the crucible: corrupted essence. Build a clone vat and let it decant: a grey, bald thrall with *soulless*, only Hauling and Firefighting in its work tab, no pain, only food and rest needs. Start Endless War. Open the Hell Unbound storyteller. Then turn Biotech back on with the same save: nothing breaks.
 - [ ] Soul eater (Biotech): dev-spawn a pawn with the *soul eater* xenotype: a stolen-soul bar on its gizmos, draining. *Devour essence* on an essence stack: bar rises, stack shrinks. *Soul drain* on a prisoner: they die, bar jumps. Let the bar hit zero: *soul starvation* creeps up.
 - [ ] Dreadnought (Biotech, dev: research all): add the gestate bill at a large gestator with a filled lattice: out comes a soul dreadnought with no energy bar; inspect shows the soul core. Dev-drain it (wait) under half: a hauler brings essence. Let it run dry: *soul core dark*, it shuts down; feed it: it wakes.
 - [ ] Rotation: the reanimation slab, corpse grinder, line forge, bone altar, soul press, fountain of youth, soul cradle, prisoner battery, thrall rack and clone vat all turn with Q/E when placing; the sprite turns with them and the interaction spot (where the worker stands) moves to the new front.
@@ -449,7 +503,43 @@ Needs **Harmony** (brrainz.harmony). Copy the whole `HollowPawns` folder into `R
 - [ ] Scenario fog: start the Coven, Gravedigger and Endless War; the map outside the building is revealed as normal, and every room inside it too.
 - [ ] Electricity: start the Coven; Electricity is not researched, soul extraction is, and the crucible, generator, canister rack and prisoner battery are locked in the architect menu. Research Electricity and all four unlock. The Escapee start still begins with Electricity.
 
+- [ ] Blights (dev mode): *Spawn knotweed / rust / corruption / chill heart* from the Hollow Pawns debug actions. Each spreads (inspect shows cells / max); stains draw over floors and walls, including a modded wall. Knotweed: blight knotweed grows, other plants die, setting it alight clears cells. Rust: walls in it lose hit points, a colonist standing in it gets cut, the heart barely scratches. Corruption: the overlay grows; with Biotech a demon tears out and goes for anyone. Chill: a lit campfire keeps a clear ring; put it out and frost takes it.
+- [ ] Mountain blights: in a dug-in base, *Spawn crystal heart* in an open tunnel: a ring of crystal, then blocks spreading only through open cells. Let it reach a colonist: encased, downed; rescue, *chip free* at a bed. Mine a block: crystal shards. *Spawn magma heart*: flow spreads, items in its way vanish, a door or wall in its path melts, the room heats, fires start. Put coolers in the room until it's below 10°C: flow cells harden away. Shoot the bloom with an incendiary: nothing.
+- [ ] Kill a heart: the core drops with a letter; the patch dies back over a few hours. *Destroy core* gives the reward.
+- [ ] Lab: research Blight containment, build the chamber, desk, three pylons and an analysis bank in range (the link lines show). Allow refuelling: a hauler loads the core; inspect shows the core, study %, field and computers. A researcher studies at the desk. Dev *finish study*: letter, the study project shows as done and the unlock research can start. Dev *accident* a few times. Cut the power mid-study: a warning, then after about an in-game hour the breach explosion and a new heart.
+- [ ] Unlocks: build a living wall (damage it, it heals over a few hours), snare vines (a raider walks on it and is rooted), sow tame knotweed, make rustbloom alloy at the fabrication bench and leave steel beside it (the steel slowly rots), shoot a raider with the rust caster (their clothes lose hit points), lay permafrost in a room (it gets cold with no power), throw frost grenades, claim a fallen idol (dev: fire *fallen idol*), use *Make weeping idol*, build it (power, essence, corruption around it).
+
+### December 2026 round (all new)
+The Hollow Pawns debug actions and god mode save a lot of time here.
+- [ ] Load with and without CE, and with and without Ideology: no red errors mentioning `HP_`. Do this first; everything below depends on it.
+- [ ] Load an old save: no errors, and the rulers' faction is added quietly.
+- [ ] Slab: charge batteries past 1,800 Wd and reanimate a raider. The outcome shows in the health tab. Then unroof it in a thunderstorm.
+- [ ] Stitching: harvest parts, sew a body, animate one with essence and one with a vessel.
+- [ ] Holograms: load the doctor, cut the power (it vanishes, work dropped), restore it. Shoot one to zero integrity. **Save and reload with one running, one standing by and one being carried: no duplicates.**
+- [ ] Peebo: grow one on clean ground and one on ground over 80 corruption.
+- [ ] Balti: sow, grind, cook all four; ordinary meal bills never use spices.
+- [ ] Mishaps: slider to 20 for a day, then back to 1.
+- [ ] Executions: one prisoner in each device. They're drawn upright in the right place; release from the cross and stocks works; the hanged body shows, then cuts down.
+- [ ] Gnosis: fire *the vision*, build the gate, use its dev gizmo for gnosis, call each ruler. Check that Sabaoth talks instead of fighting, and that the chamber runs to the credits **with the colony still playable after**.
+- [ ] Faith: an ideoligion with the four precepts; earn devotion, use a miracle, swear and break a vow, consecrate a sword and hand it to an unbeliever.
+- [ ] Sonic: two players on one target; tuba into a crowd; war organ in a raid; the throat's scream; a crescendo bomb.
+- [ ] Shells: fire both at a corrupted patch, in vanilla and under CE.
+
 ## Things I'm least sure of (from memory, not checked against 1.6)
+
+- **December 2026 round (22 Dec):** everything compiles for 1.6 and 1.7; every def, parent, sound and field name was checked against the real classes and the installed game and CE; every Harmony patch target was resolved on both versions. **None of it has been loaded.** Most likely to go wrong:
+  - Execution devices draw the pawn themselves through `DynamicDrawPhaseAt`; poses and offsets are guesses.
+  - The galvanic slab re-implements `IBillGiver` to wait for charge; if bills ignore it, that's why.
+  - Resurrecting a corpse whose soul part is missing: the body is patched up first, but vanilla may object.
+  - Holograms are human pawns that spawn and despawn all day; watch the colonist bar, assignments and alerts.
+  - Archons use animal bodies with a raid lord; watch for them standing about.
+  - The ending calls the vanilla credits screen.
+  - Style categories are added to an ideoligion while the game runs.
+  - CE: the holo-rifle and war organ have no ammo block, and the crescendo bomb stays a reusable weapon instead of CE's one-use grenades. The two shells replace the vanilla defs in the patch.
+  - All costs, odds and fight strengths are first guesses.
+
+- Blights (4.40, 6 Dec 2026): the blight files (`Blights.cs`, `BlightLab.cs`, `BlightGear.cs`, the fallen idol change, the settings) **compile against the real RimWorld 1.7.5028 `Assembly-CSharp`** with stand-ins for the mod's other classes and Harmony; three fixes came out of it (`LudeonTK` for debug actions, `LabelNoCount`, the heart attack looked up by name since `HediffDefOf` has no `HeartAttack` in 1.7). `MapDrawer.SectionAt`, `Section.GetLayer`, `Section.layers` and `Section.CellRect` exist in 1.7 (checked by reflection). `check_defs.py` against the 1.7 Data and CE finds nothing beyond enum noise and the mod's own fields. **Not done:** the full project build (needs NuGet for Harmony and the 1.6 references) and the 1.6 build, and no in-game load. Still from memory: `SectionLayer` (constructor, `section.CellRect`, `Printer_Plane.PrintPlane`, `ClearSubMeshes` and `FinalizeMesh`) and finding a map section's layer by reflection (`MapDrawer.SectionAt`, `Section.GetLayer` or its `layers` field); `CompRefuelable.Refuel(List<Thing>)` (patched through `__args` so the parameter name doesn't matter) and a refuelable with a zero consumption rate holding a core; `requiredResearchBuilding` pointing at a non-bench building to make a project unresearchable at benches; `CompFacility.LinkedBuildings` and `CompAffectedByFacilities.LinkedFacilitiesListForReading`; `ShortCircuitUtility.DoShortCircuit`; `CompHeatPusher.ShouldPushHeatNow` and `heatPushMinTemperature` with a negative `heatPerSecond` on a non-edifice building (permafrost); `Building_Trap.SpringSub` and `trapDestroyOnSpring`; vanilla parents `PlantBase`, `PlantFoodRawBase`, `BaseMakeableGrenade`, `BaseGrenadeProjectile`, `ResourceBase`, and the `Frostbite` hediff as a damage hediff; `ItemsMisc` and `Temperature`/`Security` designation categories. Hearts are unowned buildings: drafted colonists must be told to attack them (turrets won't). `IntVec3.InNoBuildEdgeArea` for the heart fallback spot. Mountain blights: crystal growth as a `Mineable` with `isResourceRock` and `mineable` (mined for shards), magma flow as an impassable building with no hit points, `RoofDef.isThickRoof`/`isNatural`, `IncidentWorker.BaseChanceThisGame` as an overridable property, `FireUtility.TryStartFireIn`, the `Recipe_ChipFree` surgery on a downed (encased) pawn, and `Moving` set to 0 downing them. Knotweed's "paved" test is by def name (Paved, Concrete, Tile, Flagstone, Sterile, Metal). The rust caster, cryo rifle and frost grenades have no CE patch yet. Chilled tiles don't preserve food yet (only rooms get colder). The weeping idol is placed from a claimed fallen idol by `GenConstruct.CanPlaceBlueprintAt(def, pos, rot, map, godMode, thingToIgnore)` and `GenConstruct.PlaceBlueprintForBuild(def, pos, map, rot, faction, stuff)` (argument order from memory); the idol is destroyed when the plan is placed, so cancelling the blueprint loses it. Numbers (spread rates, caps, heart HP, study work, accident odds) are first guesses.
+- No-Biotech demons and thralls (6 Dec 2026): the whole project compiles against RimWorld 1.7.5028 (with a Harmony stand-in) and `check_defs.py` is clean, but not loaded. Unchecked in game: the demon-blood postfix on `PawnGenerator.GeneratePawn(PawnGenerationRequest)` catching every demon (raids, sieges, rifts, settlements, blights); `skinColorOverride` showing on generated pawns; `HediffStage.disabledWorkTags` greying out the thrall's work tab; a save made without Biotech then loaded with it (demons then get the xenotype too, and keep their demon blood).
 
 - Grim industry (4.37): `GrimIndustry.cs` compiles against the real RimWorld 1.7.5014 assemblies (with stand-ins for the mod's own classes), and every def, parent, category and sound it names exists in the game's Data, so the API names are right for 1.7. Built for 1.6 and 1.7 on 5 Dec 2026 (merged into main) and boots clean; not yet played. Cages and the dynamo now have fillPercent 1, because vanilla calls an impassable, player-built building that can be shot over a config error. Still unchecked: `MeatAmount` as a hediff stat factor (fattening), carrying a restrained, standing animal or colony mech (the job reuses the rite restraint), `IngestibleProperties.sourceDef` making slurry count as human meat for cannibal thoughts (the field exists; vanilla only sets it from code), and the research position (7, 6.7).
 
@@ -525,24 +615,4 @@ Every def reference, abstract parent and field name in the mod was cross-checked
 - CE laser beams do blast: `LaserBeamCE.Impact` → `BulletCE.Impact` → `ProjectileCE.Impact`, which runs `CompExplosiveCE` on both hits and misses. No need for the `BaseBulletCE` fallback.
 
 ## Roadmap
-**Weapons**
-- Lower-tech soul weapons (to brainstorm): neolithic and medieval tiers.
-- Unique soul armour: reliquary armour (burns stored essence to cancel a killing blow), reaper's shroud (raises the scythe's reap chance).
-
-**Longevity**
-- Medieval: fountain of youth, fed with essence.
-- Industrial/spacer: soul cradle, a bio-pod style machine.
-
-**Infrastructure and later**
-- Soul vats and pipes via Vanilla Expanded Framework PipeSystem (Thing to resource, Resource storage, Resource to power).
-- Soul mechs (gestator recipes using essence).
-- Ideology reactions, soul-eating xenotype.
-- Blood debts (torment, vengeance effigies and the wailing effigy), building on vessels.
-- Curse ritual on a prisoner (the third curse source); demon-specific art.
-- Soulweave, a soul fabric above hyperweave, for any vanilla clothing (replaced the six soul apparel sets).
-- Flayed face masks, from corpses or living prisoners, named like vessels.
-- Trenches that give real cover (all-round in vanilla, lower profile under CE); check the existing Frontline – Trenches mod first.
-- Thrall performance for big bases: a lean thrall think tree and thrall racks that store them in suspension at near-zero cost.
-- Ghosts, the prisoner battery, reliquaries and shrines, scenarios, demon portals and siege shells, Ideology corruption precepts and the cleansing rite.
-
-The full plan, with design decisions, is in `ROADMAP.md`.
+Everything planned is built except salt (4.36, undecided). The full plan, with design decisions, is in `ROADMAP.md`.

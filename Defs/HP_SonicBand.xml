@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== The rest of the band (4.38): war organ, resonant throat, crescendo bomb ===================== -->
+  <!-- Built on the notes gen_sonic.py makes. Harmonics and the cones of the big instruments are in Sonic.cs. -->
+
+  <ResearchProjectDef>
+    <defName>HP_WarMusic</defName>
+    <label>war music</label>
+    <description>Bigger, louder, and no longer needing a musician. Unlocks the war organ, the crescendo bomb and the resonant throat.</description>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <prerequisites>
+      <li>HP_SoulWeaponry</li>
+      <li>GunTurrets</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>2.00</researchViewX>
+    <researchViewY>5.20</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_WarOrgan</defName>
+    <label>war organ</label>
+    <description>A rank of brass pipes on a turning mount, fed by a soul-lined bellows. It plays itself. The low notes go through armour and into the skull, and everyone standing near the target gets some of it. Doesn't scratch walls or machines.</description>
+    <thingClass>Building_TurretGun</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>Things/Building/HP_WarOrgan_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <stealable>false</stealable>
+    <rotatable>false</rotatable>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+      <WorkToBuild>6000</WorkToBuild>
+      <Mass>60</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.97</ShootingAccuracyTurret>
+    </statBases>
+    <tickerType>Normal</tickerType>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>250</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>Stun</li>
+          <li>EMP</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <hasTooltip>true</hasTooltip>
+    <costList>
+      <Steel>180</Steel>
+      <Silver>80</Silver>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <HP_SoulEssence>15</HP_SoulEssence>
+    </costList>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <constructionSkillPrerequisite>6</constructionSkillPrerequisite>
+    <building>
+      <combatPower>120</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>HP_Gun_WarOrgan</turretGunDef>
+      <turretBurstCooldownTime>2.5</turretBurstCooldownTime>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <researchPrerequisites>
+      <li>HP_WarMusic</li>
+    </researchPrerequisites>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>HP_Gun_WarOrgan</defName>
+    <label>war organ pipes</label>
+    <description>The loud end of a war organ.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_WarOrgan_Top</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.85</AccuracyTouch>
+      <AccuracyShort>0.80</AccuracyShort>
+      <AccuracyMedium>0.65</AccuracyMedium>
+      <AccuracyLong>0.35</AccuracyLong>
+      <RangedWeapon_Cooldown>2.5</RangedWeapon_Cooldown>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Mass>20</Mass>
+      <Flammability>0</Flammability>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <defaultProjectile>HP_Note_Tuba</defaultProjectile>
+        <warmupTime>0.5</warmupTime>
+        <range>25.9</range>
+        <ticksBetweenBurstShots>14</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>HP_Shot_Tuba</soundCast>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGrenadeProjectile">
+    <defName>HP_Proj_Crescendo</defName>
+    <label>crescendo bomb</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_CrescendoBomb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <projectile>
+      <explosionRadius>3.9</explosionRadius>
+      <damageDef>HP_Sonic_Crescendo</damageDef>
+      <damageAmountBase>1</damageAmountBase>
+      <explosionDelay>120</explosionDelay>
+    </projectile>
+  </ThingDef>
+
+  <!-- One big hit of the violin's note: enough to break a mind that has already been worked on. -->
+  <DamageDef>
+    <defName>HP_Sonic_Crescendo</defName>
+    <label>crescendo</label>
+    <workerClass>HollowPawns.DamageWorker_Sonic</workerClass>
+    <externalViolence>true</externalViolence>
+    <isExplosive>true</isExplosive>
+    <harmsHealth>false</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was shaken apart by a crescendo.</deathMessage>
+    <defaultDamage>1</defaultDamage>
+    <soundExplosion>HP_Shot_Violin</soundExplosion>
+    <modExtensions>
+      <li Class="HollowPawns.SonicExtension">
+        <resonance>HP_Resonance_Violin</resonance>
+        <buildPerHit>0.7</buildPerHit>
+      </li>
+    </modExtensions>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseMakeableGrenade">
+    <defName>HP_CrescendoBombs</defName>
+    <label>crescendo bombs</label>
+    <description>A tuning fork, a spring and a phial of soul essence in a brass ball. It hums, it climbs, and then everyone within four cells hears the end of the piece. No use on the deaf, and hard on your own people if they're standing too close.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/HP_CrescendoBomb</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <statBases>
+      <Mass>1</Mass>
+      <RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>25</Steel>
+      <Silver>20</Silver>
+      <HP_SoulEssence>6</HP_SoulEssence>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>HP_WarMusic</researchPrerequisite>
+    </recipeMaker>
+    <verbs>
+      <li>
+        <label>throw crescendo bomb</label>
+        <verbClass>Verb_LaunchProjectile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <range>12.9</range>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <warmupTime>1.5</warmupTime>
+        <noiseRadius>8</noiseRadius>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <soundCast>ThrowGrenade</soundCast>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+        <rangedFireRulepack>Combat_RangedFire_Thrown</rangedFireRulepack>
+        <defaultProjectile>HP_Proj_Crescendo</defaultProjectile>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- ===== Resonant throat ===== -->
+
+  <HediffDef ParentName="ImplantHediffBase">
+    <defName>HP_ResonantThroat</defName>
+    <label>resonant throat</label>
+    <labelNoun>a resonant throat</labelNoun>
+    <description>A soulsteel reed set across the vocal cords. Conversation is a little harder. Screaming is a great deal easier.</description>
+    <spawnThingOnRemoved>HP_ResonantThroat</spawnThingOnRemoved>
+    <abilities>
+      <li>HP_ResonantScream</li>
+    </abilities>
+    <stages>
+      <li>
+        <statOffsets>
+          <SocialImpact>-0.1</SocialImpact>
+          <HP_SonicProtection>0.5</HP_SonicProtection>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="BodyPartProstheticBase">
+    <defName>HP_ResonantThroat</defName>
+    <label>resonant throat</label>
+    <description>A soulsteel reed and a collar to hold it, made to be set into a living throat. Whoever wears it can scream once every few hours, and everyone in front of them will wish they hadn't. Protects the wearer from half of any sonic attack.</description>
+    <costList>
+      <HP_Soulsteel>10</HP_Soulsteel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <HP_SoulEssence>8</HP_SoulEssence>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <researchPrerequisite>HP_WarMusic</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <RecipeDef ParentName="SurgeryInstallImplantBase">
+    <defName>HP_InstallResonantThroat</defName>
+    <label>install resonant throat</label>
+    <description>Install a resonant throat.</description>
+    <jobString>Installing resonant throat.</jobString>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_ResonantThroat</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HP_ResonantThroat</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <appliedOnFixedBodyParts>
+      <li>Neck</li>
+    </appliedOnFixedBodyParts>
+    <addsHediff>HP_ResonantThroat</addsHediff>
+  </RecipeDef>
+
+  <AbilityDef>
+    <defName>HP_ResonantScream</defName>
+    <label>resonant scream</label>
+    <description>One breath through the reed. Strikes every enemy in front, out to fourteen cells: ears, eyes, then brain. Better from someone with an ear for it.</description>
+    <iconPath>Things/Projectile/HP_SonicNote</iconPath>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <hostile>true</hostile>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>13.9</range>
+      <warmupTime>1</warmupTime>
+      <soundCast>HP_Shot_Piccolo</soundCast>
+      <requireLineOfSight>true</requireLineOfSight>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="HollowPawns.CompProperties_SonicScream">
+        <note>HP_Sonic_Piccolo</note>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

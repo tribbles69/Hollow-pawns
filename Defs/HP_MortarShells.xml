@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Soul and holy shells (4.34) ===================== -->
+  <!-- For the player's own mortars. Demon and zealot sieges still fire what vanilla's siege gives them. -->
+
+  <DamageDef>
+    <defName>HP_HolyBurst</defName>
+    <label>holy burst</label>
+    <workerClass>HollowPawns.DamageWorker_Holy</workerClass>
+    <externalViolence>false</externalViolence>
+    <isExplosive>true</isExplosive>
+    <harmsHealth>false</harmsHealth>
+    <makesBlood>false</makesBlood>
+    <deathMessage>{0} was burned away by holy water.</deathMessage>
+    <defaultDamage>30</defaultDamage>
+    <explosionCellFleck>BlastExtinguisher</explosionCellFleck>
+    <explosionColorCenter>(0.75, 0.9, 1)</explosionColorCenter>
+    <explosionColorEdge>(0.6, 0.8, 1)</explosionColorEdge>
+    <soundExplosion>Explosion_EMP</soundExplosion>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Bullet_Shell_Soul</defName>
+    <label>soul shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(140,225,235)</color>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>HP_SoulBurst</damageDef>
+      <damageAmountBase>8</damageAmountBase>
+      <speed>41</speed>
+      <explosionRadius>4.9</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableShellBase">
+    <defName>HP_Shell_Soul</defName>
+    <label>soul shell</label>
+    <description>Someone's tormented soul in a shell casing. It bursts wide: little harm to the body, a great deal to the soul, and it stains the ground where it lands. Good for dropping a whole line of attackers alive.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Shell/Shell_HighExplosive</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(140,225,235)</color>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>4.9</explosiveRadius>
+        <explosiveDamageType>HP_SoulBurst</explosiveDamageType>
+        <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+      </li>
+    </comps>
+    <projectileWhenLoaded>HP_Bullet_Shell_Soul</projectileWhenLoaded>
+    <costList>
+      <Steel>15</Steel>
+      <HP_SoulEssence>12</HP_SoulEssence>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Mortars</li>
+        <li>HP_SoulWeaponry</li>
+      </researchPrerequisites>
+    </recipeMaker>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_Bullet_Shell_Holy</defName>
+    <label>holy shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+      <color>(255,240,190)</color>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>HP_HolyBurst</damageDef>
+      <damageAmountBase>30</damageAmountBase>
+      <speed>41</speed>
+      <explosionRadius>4.9</explosionRadius>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="MakeableShellBase">
+    <defName>HP_Shell_Holy</defName>
+    <label>holy shell</label>
+    <description>A big jug of holy water with a propellant charge under it. Cleanses the ground it lands on, burns demons, ghosts and anyone deep in corruption, and only soaks everyone else.</description>
+    <graphicData>
+      <texPath>Things/Item/Resource/Shell/Shell_HighExplosive</texPath>
+      <graphicClass>Graphic_StackCount</graphicClass>
+      <color>(255,240,190)</color>
+    </graphicData>
+    <comps>
+      <li Class="CompProperties_Explosive">
+        <explosiveRadius>4.9</explosiveRadius>
+        <explosiveDamageType>HP_HolyBurst</explosiveDamageType>
+        <explosiveExpandPerStackcount>0.4</explosiveExpandPerStackcount>
+        <startWickHitPointsPercent>0.7</startWickHitPointsPercent>
+        <wickTicks>30~60</wickTicks>
+      </li>
+    </comps>
+    <projectileWhenLoaded>HP_Bullet_Shell_Holy</projectileWhenLoaded>
+    <costList>
+      <Steel>15</Steel>
+      <HP_HolyWater>4</HP_HolyWater>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Mortars</li>
+      </researchPrerequisites>
+    </recipeMaker>
+  </ThingDef>
+
+</Defs>

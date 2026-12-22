@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Holograms (4.42 B, C) ===================== -->
+  <!-- Hard light with a grid behind it. The matrix holds the programs, the emitters set where they can exist, and
+       a power cut ends all of it at once. Code in Holograms.cs; what each program may do is a stage of HP_Hologram. -->
+
+  <ResearchProjectDef>
+    <defName>HP_Holograms</defName>
+    <label>hard-light holography</label>
+    <description>Light that can hold a scalpel. Unlocks the holo-matrix, its wall emitters and the emergency medical program. Needs a serious power supply.</description>
+    <baseCost>4000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>MicroelectronicsBasics</li>
+      <li>Fabrication</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>3.00</researchViewX>
+    <researchViewY>1.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_HoloPrograms</defName>
+    <label>holographic programs</label>
+    <description>Combat programs that form when a raid comes, labour programs that carry and clean, and a way to pour a bound soul into the matrix so that someone you lost can walk about in the light.</description>
+    <baseCost>5000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>HP_Holograms</li>
+      <li>HP_SoulLattice</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>4.00</researchViewX>
+    <researchViewY>2.60</researchViewY>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>HP_MobileEmission</defName>
+    <label>mobile emission</label>
+    <description>An emitter small enough to pin to a sleeve. The hologram that wears it can go anywhere, as long as the matrix behind it has power.</description>
+    <baseCost>9000</baseCost>
+    <techLevel>Spacer</techLevel>
+    <prerequisites>
+      <li>HP_HoloPrograms</li>
+      <li>AdvancedFabrication</li>
+    </prerequisites>
+    <tab>HP_Research</tab>
+    <researchViewX>5.00</researchViewX>
+    <researchViewY>5.00</researchViewY>
+  </ResearchProjectDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_HoloMatrix</defName>
+    <label>holo-matrix</label>
+    <description>The core of a hologram network: 2,000 W just to keep it awake, and 750 W more for every hologram that's running. Holds up to ten programs. Programs that aren't running wait inside and cost nothing.\n\nHolograms don't eat, sleep or feel pain. A hit drains integrity instead of wounding them, and one that runs out drops away for twelve hours. They can only exist within 12 cells of the matrix or a powered emitter. When the power goes, so do they.\n\nIf the matrix is destroyed, everyone in it goes with it.</description>
+    <thingClass>HollowPawns.Building_HoloMatrix</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_HoloMatrix</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(3,3)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.6</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-2)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Holograms</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>250</Steel>
+      <Plasteel>120</Plasteel>
+      <ComponentSpacer>6</ComponentSpacer>
+      <Gold>40</Gold>
+    </costList>
+    <statBases>
+      <MaxHitPoints>400</MaxHitPoints>
+      <WorkToBuild>18000</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>2000</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Breakdownable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>HollowPawns.PlaceWorker_HoloRange</li>
+    </placeWorkers>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <terrainAffordanceNeeded>Medium</terrainAffordanceNeeded>
+    <specialDisplayRadius>12</specialDisplayRadius>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_HoloEmitter</defName>
+    <label>holo-emitter</label>
+    <description>A projector that carries the holo-matrix's light. Holograms can exist within 12 cells of it. Keep them overlapping, or something will walk off the edge of the world on its way to the kitchen.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_HoloEmitter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>false</rotatable>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites>
+      <li>HP_Holograms</li>
+    </researchPrerequisites>
+    <costList>
+      <Steel>25</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Plasteel>5</Plasteel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Flammability>0.3</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(90,170,255,0)</glowColor>
+      </li>
+    </comps>
+    <placeWorkers>
+      <li>HollowPawns.PlaceWorker_HoloRange</li>
+    </placeWorkers>
+    <specialDisplayRadius>12</specialDisplayRadius>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_MobileEmitter</defName>
+    <label>mobile emitter</label>
+    <description>A sliver of technology that shouldn't be possible, about the size of a brooch. Put it next to the holo-matrix and fit it to a program: that hologram is free of the wall emitters for good, and can even travel with a caravan. It still needs the matrix powered.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_MobileEmitter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MarketValue>2400</MarketValue>
+      <Mass>0.1</Mass>
+    </statBases>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <costList>
+      <Plasteel>30</Plasteel>
+      <ComponentSpacer>8</ComponentSpacer>
+      <Gold>50</Gold>
+      <HP_Soulsteel>10</HP_Soulsteel>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <researchPrerequisite>HP_MobileEmission</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>12</Crafting>
+      </skillRequirements>
+      <recipeUsers>
+        <li>FabricationBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>HP_Hologram</defName>
+    <label>hologram</label>
+    <description>Made of light and force. Needs no food, sleep or air, feels no pain, and can't be wounded: damage drains its integrity, and at nothing it drops out for twelve hours. It only exists while the matrix has power.</description>
+    <hediffClass>HollowPawns.Hediff_Hologram</hediffClass>
+    <defaultLabelColor>(0.55, 0.8, 1)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>4</maxSeverity>
+    <stages>
+      <li>
+        <label>medical program</label>
+        <painFactor>0</painFactor>
+        <disabledWorkTags>ManualDumb, ManualSkilled, Violent, Social, Intellectual, Animals, Artistic, Crafting, Cooking, Cleaning, Hauling, PlantWork, Mining, Hunting, Constructing</disabledWorkTags>
+        <statOffsets>
+          <ComfyTemperatureMin>-250</ComfyTemperatureMin>
+          <ComfyTemperatureMax>500</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+          <MedicalSurgerySuccessChance>0.1</MedicalSurgerySuccessChance>
+        </statOffsets>
+        <statFactors>
+          <Flammability>0</Flammability>
+          <GlobalLearningFactor>0</GlobalLearningFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>combat program</label>
+        <painFactor>0</painFactor>
+        <disabledWorkTags>ManualDumb, ManualSkilled, Caring, Social, Intellectual, Animals, Artistic, Crafting, Cooking, Firefighting, Cleaning, Hauling, PlantWork, Mining, Hunting, Constructing</disabledWorkTags>
+        <statOffsets>
+          <ComfyTemperatureMin>-250</ComfyTemperatureMin>
+          <ComfyTemperatureMax>500</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+        <statFactors>
+          <Flammability>0</Flammability>
+          <GlobalLearningFactor>0</GlobalLearningFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>labour program</label>
+        <painFactor>0</painFactor>
+        <disabledWorkTags>ManualSkilled, Violent, Caring, Social, Intellectual, Animals, Artistic, Crafting, Cooking, PlantWork, Mining, Hunting, Constructing</disabledWorkTags>
+        <statOffsets>
+          <ComfyTemperatureMin>-250</ComfyTemperatureMin>
+          <ComfyTemperatureMax>500</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+        <statFactors>
+          <Flammability>0</Flammability>
+          <GlobalLearningFactor>0</GlobalLearningFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>4</minSeverity>
+        <label>soul-bound</label>
+        <painFactor>0</painFactor>
+        <statOffsets>
+          <ComfyTemperatureMin>-250</ComfyTemperatureMin>
+          <ComfyTemperatureMax>500</ComfyTemperatureMax>
+          <ToxicResistance>1</ToxicResistance>
+        </statOffsets>
+        <statFactors>
+          <Flammability>0</Flammability>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <PawnKindDef>
+    <defName>HP_HologramKind</defName>
+    <label>hologram</label>
+    <race>Human</race>
+    <combatPower>80</combatPower>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>HP_Holographic</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <apparelMoney>0~0</apparelMoney>
+    <weaponMoney>0~0</weaponMoney>
+    <techHediffsChance>0</techHediffsChance>
+    <initialWillRange>1~2</initialWillRange>
+    <initialResistanceRange>10~20</initialResistanceRange>
+  </PawnKindDef>
+
+  <BackstoryDef>
+    <defName>HP_HologramChild</defName>
+    <title>source code</title>
+    <titleShort>code</titleShort>
+    <description>[PAWN_nameDef] did not have a childhood. [PAWN_pronoun] had a specification.</description>
+    <slot>Childhood</slot>
+    <spawnCategories>
+      <li>HP_Holographic</li>
+    </spawnCategories>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>HP_HologramAdult</defName>
+    <title>hologram</title>
+    <titleShort>hologram</titleShort>
+    <description>[PAWN_nameDef] is a pattern of light with opinions about how it is used.</description>
+    <slot>Adulthood</slot>
+    <spawnCategories>
+      <li>HP_Holographic</li>
+    </spawnCategories>
+    <shuffleable>false</shuffleable>
+  </BackstoryDef>
+
+  <ThingDef ParentName="ApparelBase">
+    <defName>HP_HoloUniform</defName>
+    <label>holographic uniform</label>
+    <description>Part of the projection. It doesn't come off.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(110,175,235)</color>
+    </graphicData>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>0</Mass>
+      <MarketValue>0</MarketValue>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ShirtBasic/ShirtBasic</wornGraphicPath>
+      <layers>
+        <li>OnSkin</li>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <canBeDesiredForIdeo>false</canBeDesiredForIdeo>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseGun">
+    <defName>HP_HoloRifle</defName>
+    <label>hard-light rifle</label>
+    <description>Projected along with the hand that holds it. Gone the moment it's let go of.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ChargeRifle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(130,195,255)</color>
+    </graphicData>
+    <soundInteract>Interact_ChargeRifle</soundInteract>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <relicChance>0</relicChance>
+    <smeltable>false</smeltable>
+    <statBases>
+      <MarketValue>0</MarketValue>
+      <Mass>0.1</Mass>
+      <AccuracyTouch>0.6</AccuracyTouch>
+      <AccuracyShort>0.7</AccuracyShort>
+      <AccuracyMedium>0.6</AccuracyMedium>
+      <AccuracyLong>0.45</AccuracyLong>
+      <RangedWeapon_Cooldown>1.8</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>HP_HoloBolt</defaultProjectile>
+        <warmupTime>0.9</warmupTime>
+        <range>27.9</range>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCast>Shot_ChargeRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>stock</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>1.8</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>HP_HoloBolt</defName>
+    <label>hard-light bolt</label>
+    <graphicData>
+      <texPath>Things/Projectile/Charge_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(130,195,255)</color>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>15</damageAmountBase>
+      <armorPenetrationBase>0.35</armorPenetrationBase>
+      <speed>80</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

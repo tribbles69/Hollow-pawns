@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Peebo, the homunculus (4.42 D) =====================
+       Grown in an alembic from two essence and a little of the maker's blood. Hauls, cleans, says "peebo". -->
+
+  <ThingDef ParentName="BenchBase">
+    <defName>HP_Alembic</defName>
+    <label>alembic</label>
+    <description>A round glass flask on an iron stand. Two phials of soul essence, a few drops of the maker's blood and three days of patience grow a homunculus: a peebo. It hauls, it cleans, it carries things to the containment lab, and it only knows the one word.\n\nDon't grow one on corrupted ground.</description>
+    <thingClass>HollowPawns.Building_Alembic</thingClass>
+    <tickerType>Rare</tickerType>
+    <graphicData>
+      <texPath>Things/Building/HP_Alembic</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Steel>30</Steel>
+      <HP_SoulEssence>1</HP_SoulEssence>
+    </costList>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.3</fillPercent>
+    <statBases>
+      <WorkToBuild>1200</WorkToBuild>
+      <MaxHitPoints>50</MaxHitPoints>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <designationCategory>Production</designationCategory>
+    <uiOrder>2330</uiOrder>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <researchPrerequisites>
+      <li>HP_SoulExtraction</li>
+    </researchPrerequisites>
+    <inspectorTabs>
+      <li>ITab_Bills</li>
+    </inspectorTabs>
+  </ThingDef>
+
+  <RecipeDef>
+    <defName>HP_GrowPeebo</defName>
+    <label>grow a peebo</label>
+    <description>Pour two essence into the flask and prick a thumb over it. The rest takes three days.</description>
+    <jobString>Starting a homunculus.</jobString>
+    <workerClass>HollowPawns.RecipeWorker_StartPeebo</workerClass>
+    <workAmount>900</workAmount>
+    <workSkill>Crafting</workSkill>
+    <effectWorking>Cook</effectWorking>
+    <soundWorking>Recipe_CookMeal</soundWorking>
+    <ingredients>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>HP_SoulEssence</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>HP_SoulEssence</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <recipeUsers>
+      <li>HP_Alembic</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <WorkGiverDef>
+    <defName>HP_DoBillsAlembic</defName>
+    <label>work at the alembic</label>
+    <giverClass>WorkGiver_DoBill</giverClass>
+    <workType>Crafting</workType>
+    <priorityInType>60</priorityInType>
+    <fixedBillGiverDefs>
+      <li>HP_Alembic</li>
+    </fixedBillGiverDefs>
+    <verb>work at</verb>
+    <gerund>working at</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <ThoughtDef>
+    <defName>HP_FedItAPeebo</defName>
+    <durationDays>5</durationDays>
+    <stackLimit>5</stackLimit>
+    <stackedEffectMultiplier>0.8</stackedEffectMultiplier>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>we rendered a peebo</label>
+        <description>It said "peebo" right up to the end.</description>
+        <baseMoodEffect>-5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <SoundDef>
+    <defName>HP_PeeboBark</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/Peebo</clipPath>
+          </li>
+        </grains>
+        <volumeRange>14~18</volumeRange>
+        <pitchRange>0.9~1.2</pitchRange>
+        <distRange>8~25</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <ThinkTreeDef>
+    <defName>HP_Peebo</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>Downed</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>BurningResponse</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateCritical</treeDef>
+        </li>
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MentalStateNonCritical</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>RopedPawn</treeDef>
+        </li>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>LordDuty</treeDef>
+        </li>
+        <li Class="ThinkNode_ConditionalOfPlayerFaction">
+          <subNodes>
+            <li Class="JobGiver_SeekAllowedArea" />
+            <li Class="ThinkNode_Tagger">
+              <tagToGive>SatisfyingNeeds</tagToGive>
+              <subNodes>
+                <li Class="JobGiver_GetFood" />
+              </subNodes>
+            </li>
+            <li Class="HollowPawns.JobGiver_PeeboFetchCore" />
+            <li Class="JobGiver_Haul" />
+            <li Class="HollowPawns.JobGiver_PeeboClean" />
+            <li Class="JobGiver_WanderColony">
+              <maxDanger>None</maxDanger>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_WanderAnywhere">
+          <maxDanger>Deadly</maxDanger>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThingDef ParentName="AnimalThingBase">
+    <defName>HP_Peebo</defName>
+    <label>peebo</label>
+    <description>A homunculus. About the size of a boot, the colour of candle wax, made out of leftover soul and someone's thumb. It hauls and cleans without being asked and seems pleased about it. It says "peebo". That is all it says.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <MarketValue>40</MarketValue>
+      <LeatherAmount>0</LeatherAmount>
+      <MeatAmount>4</MeatAmount>
+      <ComfyTemperatureMin>-15</ComfyTemperatureMin>
+      <ComfyTemperatureMax>45</ComfyTemperatureMax>
+      <CarryingCapacity>150</CarryingCapacity>
+      <FilthRate>0</FilthRate>
+      <Wildness>0</Wildness>
+    </statBases>
+    <tools>
+      <li>
+        <label>teeth</label>
+        <capacities>
+          <li>Bite</li>
+        </capacities>
+        <power>4</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <race>
+      <thinkTreeMain>HP_Peebo</thinkTreeMain>
+      <thinkTreeConstant>AnimalConstant</thinkTreeConstant>
+      <body>Monkey</body>
+      <baseBodySize>0.25</baseBodySize>
+      <baseHealthScale>0.25</baseHealthScale>
+      <baseHungerRate>0.1</baseHungerRate>
+      <foodType>OmnivoreRoughAnimal</foodType>
+      <needsRest>false</needsRest>
+      <hasGenders>false</hasGenders>
+      <trainability>None</trainability>
+      <petness>0.6</petness>
+      <canBecomeShambler>false</canBecomeShambler>
+      <canBePredatorPrey>false</canBePredatorPrey>
+      <manhunterOnDamageChance>0</manhunterOnDamageChance>
+      <manhunterOnTameFailChance>0</manhunterOnTameFailChance>
+      <lifeExpectancy>20</lifeExpectancy>
+      <lifeStageAges>
+        <li>
+          <def>AnimalAdult</def>
+          <minAge>0</minAge>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tradeTags Inherit="False" />
+    <comps>
+      <li Class="HollowPawns.CompProperties_Peebo" />
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_PeeboKind</defName>
+    <label>peebo</label>
+    <race>HP_Peebo</race>
+    <combatPower>15</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Peebo/HP_Peebo</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(255,255,255)</color>
+          <drawSize>0.8</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Peebo/HP_Peebo</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(120,110,95)</color>
+          <drawSize>0.7</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="AnimalKindBase">
+    <defName>HP_BadPeeboKind</defName>
+    <label>bad peebo</label>
+    <race>HP_Peebo</race>
+    <combatPower>15</combatPower>
+    <ecoSystemWeight>0</ecoSystemWeight>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/HP_Peebo/HP_Peebo</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(215,110,110)</color>
+          <drawSize>0.8</drawSize>
+        </bodyGraphicData>
+        <dessicatedBodyGraphicData>
+          <texPath>Things/Pawn/HP_Peebo/HP_Peebo</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <color>(120,110,95)</color>
+          <drawSize>0.7</drawSize>
+        </dessicatedBodyGraphicData>
+      </li>
+    </lifeStages>
+  </PawnKindDef>
+
+</Defs>

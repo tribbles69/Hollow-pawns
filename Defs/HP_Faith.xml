@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Faith with teeth (4.47) and faith-bound items (4.35) ===================== -->
+  <!-- The conditions. Always loaded, so the code never has to ask; nothing hands them out without Ideology. The
+       precepts and the missionary incident are in Mods/Ideology/Defs/HP_FaithPrecepts.xml. Code in Faith.cs. -->
+
+  <HediffDef>
+    <defName>HP_StrengthOfTheEaten</defName>
+    <label>strength of the eaten</label>
+    <description>Whoever they were, they're part of this now. Stronger, faster to heal, and in no doubt about anything.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.5, 0.45)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>45000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>3</MeleeHitChance>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.15</MeleeDamageFactor>
+          <InjuryHealingFactor>1.6</InjuryHealingFactor>
+          <CarryingCapacity>1.2</CarryingCapacity>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_BloodPriceHediff</defName>
+    <label>blood price paid</label>
+    <description>The debt has been met, and met again. The faithful fight like it.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.85, 0.35, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.2</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <label>paid</label>
+        <statOffsets>
+          <MeleeHitChance>1</MeleeHitChance>
+          <ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.45</minSeverity>
+        <label>overpaid</label>
+        <statOffsets>
+          <MeleeHitChance>3</MeleeHitChance>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.08</MeleeDamageFactor>
+        </statFactors>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>flowing</label>
+        <painFactor>0.8</painFactor>
+        <statOffsets>
+          <MeleeHitChance>5</MeleeHitChance>
+          <ShootingAccuracyPawn>3</ShootingAccuracyPawn>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.15</MeleeDamageFactor>
+          <MoveSpeed>1.05</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Vow_Steel</defName>
+    <label>vow of steel</label>
+    <description>Has sworn off guns. As long as the vow holds, they fight better up close than they have any right to.</description>
+    <hediffClass>HollowPawns.Hediff_Vow</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Vow">
+        <kind>Steel</kind>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MeleeHitChance>4</MeleeHitChance>
+          <MeleeDodgeChance>6</MeleeDodgeChance>
+        </statOffsets>
+        <statFactors>
+          <MeleeDamageFactor>1.15</MeleeDamageFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Vow_Fast</defName>
+    <label>vow of the fast</label>
+    <description>Has sworn off meat. As long as the vow holds, wounds close quickly and sickness doesn't settle.</description>
+    <hediffClass>HollowPawns.Hediff_Vow</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Vow">
+        <kind>Fast</kind>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ImmunityGainSpeed>0.2</ImmunityGainSpeed>
+        </statOffsets>
+        <statFactors>
+          <InjuryHealingFactor>1.35</InjuryHealingFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Vow_Silence</defName>
+    <label>vow of silence</label>
+    <description>Has sworn off speech. As long as the vow holds, nothing distracts them.</description>
+    <hediffClass>HollowPawns.Hediff_Vow</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Vow">
+        <kind>Silence</kind>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <disabledWorkTags>Social</disabledWorkTags>
+        <statOffsets>
+          <WorkSpeedGlobal>0.1</WorkSpeedGlobal>
+          <ResearchSpeed>0.15</ResearchSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Vow_Chastity</defName>
+    <label>vow of chastity</label>
+    <description>Sleeps alone, and means to. As long as the vow holds, very little can shake them.</description>
+    <hediffClass>HollowPawns.Hediff_Vow</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HollowPawns.HediffCompProperties_Vow">
+        <kind>Chastity</kind>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_BrokenVow</defName>
+    <label>broken vow</label>
+    <description>They promised. It took something out of them to find out what that was worth.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.6, 0.5)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>300000</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MentalBreakThreshold>0.1</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Missionary</defName>
+    <label>on a mission</label>
+    <description>Here to talk about something that matters. Will corner anyone who looks at them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li>
+        <compClass>HollowPawns.HediffComp_Missionary</compClass>
+      </li>
+    </comps>
+    <stages>
+      <li>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_FaithBlessing</defName>
+    <label>relic's blessing</label>
+    <description>Something consecrated to their faith is in their hands, and it knows them. It gives more to those with a role, and most to the leader.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.95, 0.85, 0.55)</defaultLabelColor>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>3</maxSeverity>
+    <stages>
+      <li>
+        <label>believer</label>
+        <statOffsets>
+          <MeleeHitChance>1</MeleeHitChance>
+          <ShootingAccuracyPawn>1</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>2</minSeverity>
+        <label>chosen</label>
+        <statOffsets>
+          <MeleeHitChance>3</MeleeHitChance>
+          <ShootingAccuracyPawn>2</ShootingAccuracyPawn>
+          <SocialImpact>0.15</SocialImpact>
+          <WorkSpeedGlobal>0.05</WorkSpeedGlobal>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>3</minSeverity>
+        <label>leader</label>
+        <capMods>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>0.08</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <MeleeHitChance>6</MeleeHitChance>
+          <ShootingAccuracyPawn>4</ShootingAccuracyPawn>
+          <SocialImpact>0.3</SocialImpact>
+          <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_FaithCurse</defName>
+    <label>relic's curse</label>
+    <description>They picked up something that belongs to a faith that isn't theirs. It gets worse the longer they hold it, worst for those who used to believe, and it takes days to let go.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.7, 0.45, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.3</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.15</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>uneasy</label>
+        <statOffsets>
+          <ShootingAccuracyPawn>-2</ShootingAccuracyPawn>
+          <MeleeHitChance>-2</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>cursed</label>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.1</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ShootingAccuracyPawn>-4</ShootingAccuracyPawn>
+          <MeleeHitChance>-4</MeleeHitChance>
+          <MentalBreakThreshold>0.06</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>forsaken</label>
+        <capMods>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.25</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.15</offset>
+          </li>
+        </capMods>
+        <statOffsets>
+          <ShootingAccuracyPawn>-6</ShootingAccuracyPawn>
+          <MeleeHitChance>-6</MeleeHitChance>
+          <MentalBreakThreshold>0.12</MentalBreakThreshold>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>
