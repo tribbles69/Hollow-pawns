@@ -47,6 +47,9 @@ namespace HollowPawns
         /// <summary>Thing IDs of the living pawns who cared about them (reliquary "Remembered", 4.35). Empty on vessels bound before v0.8.</summary>
         public List<int> lovedBy = new List<int>();
 
+        /// <summary>What they knew, for whatever the soul is put into later (4.42 holograms). Null on vessels bound before v0.9.</summary>
+        public PartDonor memory;
+
         public CompProperties_SoulVessel Props => (CompProperties_SoulVessel)props;
 
         private ThingDef EssenceDef => corrupted ? HP_DefOf.HP_CorruptedEssence : HP_DefOf.HP_SoulEssence;
@@ -64,6 +67,7 @@ namespace HollowPawns
             damagedOnBinding = rawGrade > cap;
             grade = damagedOnBinding ? cap : rawGrade;
             lovedBy = BoundSoul.LovedBy(victim);
+            memory = PartDonor.From(victim, true);
         }
 
         public override string TransformLabel(string label)
@@ -152,6 +156,7 @@ namespace HollowPawns
             Scribe_Values.Look(ref residue, "residue");
             Scribe_Values.Look(ref corrupted, "corrupted");
             Scribe_Values.Look(ref damagedOnBinding, "damagedOnBinding");
+            Scribe_Deep.Look(ref memory, "memory");
             Scribe_Collections.Look(ref lovedBy, "lovedBy", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && lovedBy == null)
             {

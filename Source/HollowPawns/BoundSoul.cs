@@ -20,6 +20,9 @@ namespace HollowPawns
         /// <summary>Thing IDs of the living pawns who cared about them when they were taken.</summary>
         public List<int> lovedBy = new List<int>();
 
+        /// <summary>Their skills and one trait, if whatever they were bound into remembered them (v0.9).</summary>
+        public PartDonor memory;
+
         public static BoundSoul From(CompSoulVessel v) => new BoundSoul
         {
             name = v.victimName,
@@ -28,6 +31,7 @@ namespace HollowPawns
             residue = v.residue,
             corrupted = v.corrupted,
             lovedBy = v.lovedBy?.ToList() ?? new List<int>(),
+            memory = v.memory,
         };
 
         public static BoundSoul From(Pawn p, SoulGrade grade) => new BoundSoul
@@ -38,6 +42,7 @@ namespace HollowPawns
             residue = SoulGrades.ResidueOf(p),
             corrupted = SoulUtility.IsCorrupted(p),
             lovedBy = LovedBy(p),
+            memory = PartDonor.From(p, true),
         };
 
         public bool IsLovedBy(Pawn p) => p != null && lovedBy != null && lovedBy.Contains(p.thingIDNumber);
@@ -82,6 +87,7 @@ namespace HollowPawns
             Scribe_Values.Look(ref grade, "grade", SoulGrade.Common);
             Scribe_Values.Look(ref residue, "residue");
             Scribe_Values.Look(ref corrupted, "corrupted");
+            Scribe_Deep.Look(ref memory, "memory");
             Scribe_Collections.Look(ref lovedBy, "lovedBy", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit && lovedBy == null)
             {

@@ -28,7 +28,7 @@ namespace HollowPawns
         /// </summary>
         public static BodyPartRecord GetSoul(Pawn pawn)
         {
-            if (pawn?.health?.hediffSet == null || !pawn.DevelopmentalStage.Adult() || IsSoulless(pawn))
+            if (pawn?.health?.hediffSet == null || !pawn.DevelopmentalStage.Adult() || IsSoulless(pawn) || Holograms.Is(pawn))
             {
                 return null;
             }
@@ -86,6 +86,11 @@ namespace HollowPawns
             if (HP_DefOf.HP_SoullessBody != null && pawn.health.hediffSet.HasHediff(HP_DefOf.HP_SoullessBody))
             {
                 // Thralls without Biotech.
+                return true;
+            }
+            if (Stitched.IsHollow(pawn))
+            {
+                // A stitched body brought up on essence alone (4.42).
                 return true;
             }
             return HP_DefOf.HP_Soulless != null && pawn.genes != null && pawn.genes.HasActiveGene(HP_DefOf.HP_Soulless);
@@ -222,7 +227,7 @@ namespace HollowPawns
         /// </summary>
         public static SoulStatus GetStatus(Pawn pawn)
         {
-            if (pawn?.RaceProps?.body == null || !pawn.DevelopmentalStage.Adult() || IsSoulless(pawn))
+            if (pawn?.RaceProps?.body == null || !pawn.DevelopmentalStage.Adult() || IsSoulless(pawn) || Holograms.Is(pawn))
             {
                 return SoulStatus.None;
             }
