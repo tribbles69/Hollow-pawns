@@ -601,6 +601,7 @@
       <li Class="HollowPawns.SonicExtension">
         <resonance>HP_Resonance_Drums</resonance>
         <buildPerHit>0.2</buildPerHit>
+        <coneAngle>35</coneAngle>
       </li>
     </modExtensions>
   </DamageDef>
@@ -779,6 +780,7 @@
       <li Class="HollowPawns.SonicExtension">
         <resonance>HP_Resonance_Tuba</resonance>
         <buildPerHit>0.12</buildPerHit>
+        <coneAngle>28</coneAngle>
       </li>
     </modExtensions>
   </DamageDef>

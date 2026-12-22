@@ -22,6 +22,10 @@ namespace HollowPawns
         public float buildPerHit = 0.15f;
         /// <summary>Artistic experience the player gets per hit.</summary>
         public float artisticXpPerHit = 25f;
+        /// <summary>Half-angle in degrees of the wall of sound behind the note: hostiles inside it are struck too. 0: only the target.</summary>
+        public float coneAngle;
+        /// <summary>How hard the rest of the cone is hit, against the target.</summary>
+        public float coneFactor = 0.5f;
     }
 
     /// <summary>The impact: adds resonance and nothing else. Never touches armour, never hurts buildings.</summary>
@@ -36,6 +40,10 @@ namespace HollowPawns
                 if (ext?.resonance != null)
                 {
                     SonicUtility.Strike(pawn, dinfo.Instigator as Pawn, ext);
+                    if (ext.coneAngle > 0f && dinfo.Instigator != null && dinfo.Instigator.Spawned && victim.Spawned)
+                    {
+                        SonicUtility.Cone(dinfo.Instigator, victim.Position, ext, victim.Position.DistanceTo(dinfo.Instigator.Position) + 3f, pawn);
+                    }
                 }
             }
             return result;
@@ -65,7 +73,66 @@ namespace HollowPawns
         /// <summary>0.4 at Artistic 0, 0.88 at 8, 1.6 at 20. Non-humans play at Artistic 5.</summary>
         public static float SkillFactor(int artistic) => 0.4f + 0.06f * artistic;
 
-        public static void Strike(Pawn victim, Pawn player, SonicExtension ext)
+        // ---------- harmonics: a band is worse than its parts ----------
+
+        /// <summary>Who has been playing at whom lately: victim ID → player ID → tick. Forgotten after five seconds.</summary>
+        private static readonly Dictionary<int, Dictionary<int, int>> playing = new Dictionary<int, Dictionary<int, int>>();
+
+        public const int HarmonyTicks = 300;
+
+        /// <summary>Each extra player on the same target adds 35% to everyone's note.</summary>
+        private static float Harmony(Pawn victim, Pawn player)
+        {
+            if (player == null)
+            {
+                return 1f;
+            }
+            int now = Find.TickManager.TicksGame;
+            if (playing.Count > 200)
+            {
+                playing.Clear();
+            }
+            if (!playing.TryGetValue(victim.thingIDNumber, out Dictionary<int, int> band))
+            {
+                playing[victim.thingIDNumber] = band = new Dictionary<int, int>();
+            }
+            band[player.thingIDNumber] = now;
+            int n = 0;
+            foreach (int tick in band.Values)
+            {
+                if (now - tick <= HarmonyTicks && now >= tick)
+                {
+                    n++;
+                }
+            }
+            return 1f + 0.35f * (n - 1);
+        }
+
+        private static readonly List<Pawn> coneHits = new List<Pawn>();
+
+        /// <summary>Strikes every hostile in a cone from the player through a cell. Walls stop it.</summary>
+        public static void Cone(Thing from, IntVec3 through, SonicExtension ext, float range, Pawn except = null, float factor = -1f)
+        {
+            Map map = from.Map;
+            float angle = (through - from.Position).AngleFlat;
+            coneHits.Clear();
+            foreach (Pawn p in map.mapPawns.AllPawnsSpawned)
+            {
+                if (p != except && p != from && !p.Dead && p.HostileTo(from) && p.Position.InHorDistOf(from.Position, range)
+                    && Mathf.Abs(Mathf.DeltaAngle(angle, (p.Position - from.Position).AngleFlat)) <= (ext.coneAngle > 0f ? ext.coneAngle : 25f)
+                    && GenSight.LineOfSight(from.Position, p.Position, map))
+                {
+                    coneHits.Add(p);
+                }
+            }
+            foreach (Pawn p in coneHits)
+            {
+                Strike(p, from as Pawn, ext, factor > 0f ? factor : ext.coneFactor);
+            }
+            coneHits.Clear();
+        }
+
+        public static void Strike(Pawn victim, Pawn player, SonicExtension ext, float factor = 1f)
         {
             Hediff resonance = victim.health.hediffSet.GetFirstHediffOfDef(ext.resonance);
             // Resonance can't take hold in someone who can't hear the opening note. Once it has,
@@ -104,14 +171,14 @@ namespace HollowPawns
             }
             comp.Hit(player);
 
-            if (quality == QualityCategory.Legendary && artistic >= 20)
+            if (factor >= 1f && quality == QualityCategory.Legendary && artistic >= 20)
             {
                 comp.Finale();
                 return;
             }
 
             float protection = Mathf.Clamp01(victim.GetStatValue(HP_DefOf.HP_SonicProtection));
-            float build = ext.buildPerHit * QualityFactor(quality) * SkillFactor(artistic) * (1f - protection);
+            float build = ext.buildPerHit * QualityFactor(quality) * SkillFactor(artistic) * (1f - protection) * factor * Harmony(victim, player);
             resonance.Severity = Mathf.Min(resonance.Severity + build, resonance.def.maxSeverity);
         }
     }
@@ -246,6 +313,12 @@ namespace HollowPawns
                 MoteMaker.ThrowText(Pawn.DrawPos, map, Props.finaleText, SonicUtility.SonicTextColor);
             }
             Rupture(part, 9999f);
+            if (Pawn.Dead && map != null && SoulUtility.HasSoul(Pawn))
+            {
+                // Taken apart so completely that the soul comes loose with everything else.
+                SoulUtility.ReapDead(Pawn);
+                Corruption.Spill(pos, map, 15, 1.9f);
+            }
             if (map != null && Props.finaleFilth > 0 && Pawn.RaceProps.BloodDef != null)
             {
                 FilthMaker.TryMakeFilth(pos, map, Pawn.RaceProps.BloodDef, Props.finaleFilth);
@@ -257,6 +330,73 @@ namespace HollowPawns
             base.CompExposeData();
             Scribe_References.Look(ref player, "player");
             Scribe_Values.Look(ref lastHitTick, "lastHitTick", -99999);
+        }
+    }
+
+    // ----------------------- The rest of the band -----------------------
+
+    public class CompProperties_SonicScream : CompProperties_AbilityEffect
+    {
+        public DamageDef note;
+        public float range = 13.9f;
+        /// <summary>One scream is worth this many ordinary notes.</summary>
+        public float strength = 3f;
+
+        public CompProperties_SonicScream()
+        {
+            compClass = typeof(CompAbilityEffect_SonicScream);
+        }
+    }
+
+    /// <summary>The resonant throat: one breath, everyone in front.</summary>
+    public class CompAbilityEffect_SonicScream : CompAbilityEffect
+    {
+        private CompProperties_SonicScream Scream => (CompProperties_SonicScream)props;
+
+        public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+        {
+            base.Apply(target, dest);
+            Pawn caster = parent.pawn;
+            SonicExtension ext = Scream.note?.GetModExtension<SonicExtension>();
+            if (ext != null)
+            {
+                FleckMaker.ThrowLightningGlow(caster.DrawPos, caster.Map, 1.5f);
+                SonicUtility.Cone(caster, target.Cell, ext, Scream.range, null, Scream.strength);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Holy water in a shell (4.34). Cleanses the ground it lands on, burns demons, ghosts and anyone deep in corruption,
+    /// and gets everyone else wet.
+    /// </summary>
+    public class DamageWorker_Holy : DamageWorker
+    {
+        public override void ExplosionStart(Explosion explosion, List<IntVec3> cellsToAffect)
+        {
+            base.ExplosionStart(explosion, cellsToAffect);
+            Corruption.Spill(explosion.Position, explosion.Map, -160, explosion.radius + 1f);
+        }
+
+        public override DamageResult Apply(DamageInfo dinfo, Thing victim)
+        {
+            var result = new DamageResult();
+            if (!(victim is Pawn p) || p.Dead)
+            {
+                return result;
+            }
+            float taint = SoulUtility.IsCorrupted(p) || Ghosts.IsGhost(p) || Gnosis.IsRuler(p) ? 1f
+                : p.health.hediffSet.GetFirstHediffOfDef(HP_DefOf.HP_SoulCorruption)?.Severity ?? 0f;
+            if (taint >= 0.4f)
+            {
+                p.TakeDamage(new DamageInfo(DamageDefOf.Burn, dinfo.Amount * taint, 999f, -1f, dinfo.Instigator));
+                p.stances?.stunner?.StunFor(120, dinfo.Instigator, false);
+            }
+            if (!p.Dead)
+            {
+                Corruption.Cleanse(p, 0.15f);
+            }
+            return result;
         }
     }
 }
