@@ -29,7 +29,8 @@ namespace HollowPawns
                     + "Needs an empty vessel.\n"
                     + "Battery: locked in a prisoner battery and drained for power over days, then they die and leave essence.\n"
                     + "Slurry: sealed in a rendering pod and broken down into nutrient slurry over days. Nothing is left but a little essence.\n"
-                    + "Effigy (blood debtors only): at an altar or press, their living soul is bound into a wailing effigy.\n\nEvery fate ends in death.",
+                    + "Effigy (blood debtors only): at an altar or press, their living soul is bound into a wailing effigy.\n"
+                    + "Guillotine, gallows, cross and stocks show up once you've built one.\n\nEvery fate but the stocks ends in death.",
                 icon = MarkIcon,
                 action = () =>
                 {
@@ -44,6 +45,10 @@ namespace HollowPawns
                     {
                         options.Add(new FloatMenuOption("Effigy (bind into a wailing effigy)", () => SoulUtility.SetFate(pawn, SoulFate.Effigy)));
                     }
+                    AddDevice(options, pawn, "HP_Guillotine", "Guillotine (quick, takes the head)", SoulFate.Guillotine);
+                    AddDevice(options, pawn, "HP_Gallows", "Gallows (left up as a warning)", SoulFate.Gallows);
+                    AddDevice(options, pawn, "HP_Cross", "Crucify (dies over days)", SoulFate.Crucifixion);
+                    AddDevice(options, pawn, "HP_Stocks", "Stocks (two days, not lethal)", SoulFate.Stocks);
                     if (SoulUtility.IsMarked(pawn))
                     {
                         options.Add(new FloatMenuOption("Clear mark", () => SoulUtility.ClearFate(pawn)));
@@ -58,6 +63,16 @@ namespace HollowPawns
             return cmd;
         }
 
+        /// <summary>An execution device's option, only while there's one on the map to use.</summary>
+        private static void AddDevice(List<FloatMenuOption> options, Pawn pawn, string defName, string label, SoulFate fate)
+        {
+            ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (d != null && pawn.MapHeld != null && pawn.MapHeld.listerBuildings.ColonistsHaveBuilding(d))
+            {
+                options.Add(new FloatMenuOption(label, () => SoulUtility.SetFate(pawn, fate)));
+            }
+        }
+
         private static string FateLabel(SoulFate fate)
         {
             switch (fate)
@@ -67,6 +82,10 @@ namespace HollowPawns
                 case SoulFate.Battery: return "Marked: battery";
                 case SoulFate.Effigy: return "Marked: effigy";
                 case SoulFate.Slurry: return "Marked: slurry";
+                case SoulFate.Guillotine: return "Marked: guillotine";
+                case SoulFate.Gallows: return "Marked: gallows";
+                case SoulFate.Crucifixion: return "Marked: cross";
+                case SoulFate.Stocks: return "Marked: stocks";
                 default: return "Mark soul";
             }
         }

@@ -186,9 +186,10 @@ namespace HollowPawns
     [HarmonyPatch(typeof(WeatherEvent_LightningStrike), nameof(WeatherEvent_LightningStrike.FireEvent))]
     public static class Patch_LightningStrike_Slab
     {
-        public static bool Prefix(Map ___map)
+        public static bool Prefix(Map ___map, IntVec3 ___strikeLoc)
         {
-            if (___map == null || !Rand.Chance(0.15f))
+            // Strikes aimed at something (miracles, psycasts) go where they were sent.
+            if (___map == null || ___strikeLoc.IsValid || !Rand.Chance(0.15f))
             {
                 return true;
             }

@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Executions (4.45) ===================== -->
+  <!-- Two quick, two slow. Adults only, always: they go through the Reaper's Mark, which never offers a child.
+       Code in Executions.cs. -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_Guillotine</defName>
+    <label>guillotine</label>
+    <description>Quick, and as kind as this gets. The head comes off clean, so there's no face to take afterwards, but the soul is as fresh as they come. Mark a prisoner through "Mark soul" and a warden will bring them.</description>
+    <thingClass>HollowPawns.Building_Guillotine</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Guillotine</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,2.4)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <costStuffCount>60</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <costList>
+      <Steel>40</Steel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2500</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Beauty>-15</Beauty>
+    </statBases>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <building>
+      <isPlayerEjectable>false</isPlayerEjectable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_Gallows</defName>
+    <label>gallows</label>
+    <description>Hangs them, and leaves them hanging. Raiders who see the body lose their nerve: their aim suffers and some turn and run. Your own people don't love walking past it either. Falls apart after fifteen days if nobody cuts it down. Mark a prisoner through "Mark soul" and a warden will bring them.</description>
+    <thingClass>HollowPawns.Building_Gallows</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Gallows</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.8,2.6)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <costStuffCount>80</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Beauty>-20</Beauty>
+    </statBases>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <building>
+      <isPlayerEjectable>false</isPlayerEjectable>
+    </building>
+    <specialDisplayRadius>12.9</specialDisplayRadius>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_Cross</defName>
+    <label>cross</label>
+    <description>Two or three days, less in bad weather. Everyone who sees it will remember it, for better or worse. Take them down early and they'll live, but their hands may never heal. On corrupted ground the soul starts to come loose before they do. Mark a prisoner through "Mark soul" and a warden will bring them.</description>
+    <thingClass>HollowPawns.Building_Cross</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Cross</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.6)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <costStuffCount>70</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>1600</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Beauty>-25</Beauty>
+    </statBases>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <building>
+      <isPlayerEjectable>false</isPlayerEjectable>
+    </building>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_Stocks</defName>
+    <label>stocks</label>
+    <description>Two days locked in a board while everyone laughs. Not lethal. Wears down resistance and will, and colonists can throw things for recreation, which wears them down faster. Mark a prisoner through "Mark soul" and a warden will bring them.</description>
+    <thingClass>HollowPawns.Building_Stocks</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_Stocks</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.6,1.6)</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>42</pathCost>
+    <fillPercent>0.4</fillPercent>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <tickerType>Rare</tickerType>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <designationCategory>Misc</designationCategory>
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Woody</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Flammability>0.8</Flammability>
+      <Beauty>-8</Beauty>
+    </statBases>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <building>
+      <isPlayerEjectable>false</isPlayerEjectable>
+    </building>
+  </ThingDef>
+
+  <JobDef>
+    <defName>HP_PeltPrisoner</defName>
+    <driverClass>HollowPawns.JobDriver_PeltPrisoner</driverClass>
+    <reportString>pelting a prisoner.</reportString>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <joyDuration>3000</joyDuration>
+    <joyMaxParticipants>4</joyMaxParticipants>
+    <joyKind>Gaming_Dexterity</joyKind>
+  </JobDef>
+
+  <JoyGiverDef>
+    <defName>HP_PeltPrisoner</defName>
+    <giverClass>HollowPawns.JoyGiver_PeltPrisoner</giverClass>
+    <baseChance>3</baseChance>
+    <jobDef>HP_PeltPrisoner</jobDef>
+    <joyKind>Gaming_Dexterity</joyKind>
+    <requiredCapacities>
+      <li>Manipulation</li>
+      <li>Sight</li>
+    </requiredCapacities>
+  </JoyGiverDef>
+
+  <HediffDef>
+    <defName>HP_Crucified</defName>
+    <label>crucified</label>
+    <description>Hung up to die of thirst, cold and their own weight. At the end of it the breathing stops.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.5, 0.45)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <initialSeverity>0.05</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <makesSickThought>true</makesSickThought>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>-0.08</severityPerDay>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <label>fresh</label>
+        <painOffset>0.35</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.2</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.4</minSeverity>
+        <label>failing</label>
+        <painOffset>0.5</painOffset>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.4</offset>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <offset>-0.6</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.25</offset>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.75</minSeverity>
+        <label>dying</label>
+        <painOffset>0.6</painOffset>
+        <lifeThreatening>true</lifeThreatening>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <offset>-0.6</offset>
+          </li>
+          <li>
+            <capacity>Consciousness</capacity>
+            <offset>-0.4</offset>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.5</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>HP_Shaken</defName>
+    <label>shaken by the hanged</label>
+    <description>Someone was hanging there, and it was someone like them.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.8, 0.8, 0.6)</defaultLabelColor>
+    <isBad>true</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>5000~7500</disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statOffsets>
+          <ShootingAccuracyPawn>-3</ShootingAccuracyPawn>
+          <MeleeHitChance>-3</MeleeHitChance>
+        </statOffsets>
+        <statFactors>
+          <MoveSpeed>0.95</MoveSpeed>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>HP_GoodExecution</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>good execution</label>
+        <description>Got what was coming. I'd have watched it twice.</description>
+        <baseMoodEffect>5</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_WitnessedExecution</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>witnessed an execution</label>
+        <description>They made it quick. It didn't look quick.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_WitnessedCrucifixion</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>witnessed a crucifixion</label>
+        <description>I can still hear the hammer.</description>
+        <baseMoodEffect>-9</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_Humiliated</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>20</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>humiliated</label>
+        <description>They stood there and laughed. Every one of them. I know all their faces.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_PeltedSomeone</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>pelted a prisoner</label>
+        <description>Right on the nose!</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_SeesTheHanged</defName>
+    <workerClass>HollowPawns.ThoughtWorker_SeesTheHanged</workerClass>
+    <validWhileDespawned>false</validWhileDespawned>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+      <li>Bloodlust</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>body on the gallows</label>
+        <description>It turns a little when the wind gets up.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+      <li>
+        <label>someone on the cross</label>
+        <description>They're still alive. They're looking this way.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <SoundDef>
+    <defName>HP_BladeFall</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/BladeFall</clipPath>
+          </li>
+        </grains>
+        <volumeRange>30~36</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+  <SoundDef>
+    <defName>HP_TrapDoor</defName>
+    <context>MapOnly</context>
+    <maxSimultaneous>2</maxSimultaneous>
+    <subSounds>
+      <li>
+        <grains>
+          <li Class="AudioGrain_Clip">
+            <clipPath>HP/TrapDoor</clipPath>
+          </li>
+        </grains>
+        <volumeRange>28~34</volumeRange>
+        <pitchRange>0.92~1.08</pitchRange>
+        <distRange>15~45</distRange>
+      </li>
+    </subSounds>
+  </SoundDef>
+
+</Defs>

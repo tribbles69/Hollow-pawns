@@ -64,6 +64,7 @@ namespace HollowPawns
 
         public static void Record(HistoryEventDef def, Pawn doer)
         {
+            Faith.Notify(def, doer);
             if (def == null || !ModsConfig.IdeologyActive)
             {
                 return;
