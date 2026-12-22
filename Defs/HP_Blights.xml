@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Blights (4.40) ===================== -->
+  <!-- Four creeping spreads, each growing from a heart. Only the heart works (rare tick, Blights.cs); blight
+       cells never tick and are drawn as stains over whatever stands on them (SectionLayer_Blights).
+       Kill the heart and it drops a core: destroy it for a small reward or study it (HP_BlightLab.xml). -->
+
+  <ThingDef Name="HP_BlightHeartBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>HollowPawns.Building_BlightHeart</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.6</fillPercent>
+    <tickerType>Rare</tickerType>
+    <rotatable>false</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <isInert>false</isInert>
+      <expandHomeArea>false</expandHomeArea>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+    <statBases>
+      <Beauty>-30</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_KnotweedHeart</defName>
+    <label>knotweed heart</label>
+    <description>A knot of root and stem the size of a cart wheel, pumping sap. Knotweed spreads fast from it across soil and soft floors, choking every other plant. The weed itself is good food, but left alone it grows over floors and furniture, cracks walls and swallows a base.\n\nFire clears it; paved and stone floors stop it rooting. Kill the heart and the patch dies back and leaves a knot core.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_KnotweedHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>700</MaxHitPoints>
+      <Flammability>1</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Knotweed</kind>
+        <maxCells>500</maxCells>
+        <spreadsPerDay>90</spreadsPerDay>
+        <regenPerDay>0.1</regenPerDay>
+        <core>HP_KnotCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_RustHeart</defName>
+    <label>rust heart</label>
+    <description>A swollen lump of red-black corrosion, flaking and weeping. Rust spreads steadily from it across floors and slowly into built walls, which crumble in time; metal goes fastest. Anyone standing in it gets cut.\n\nVery hard to kill: it shrugs off most of what hits it and regrows. Fire does nothing. Kill it and it leaves a rust core.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_RustHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2400</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Rust</kind>
+        <maxCells>350</maxCells>
+        <spreadsPerDay>30</spreadsPerDay>
+        <damageTakenFactor>0.35</damageTakenFactor>
+        <regenPerDay>0.25</regenPerDay>
+        <core>HP_RustCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_CorruptionHeart</defName>
+    <label>corruption heart</label>
+    <description>A heart of black meat beating in a pit of its own making. It pushes soul corruption outward across the ground, and things tear their way out of the corrupted ground to attack anything near, raiders included: a ring of it outside your walls is a defence of sorts.\n\nCleanse the ground to take it back. Kill the heart and it leaves a corrupted heart core; its corruption stays until cleansed.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CorruptionHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1400</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Corruption</kind>
+        <maxCells>300</maxCells>
+        <spreadsPerDay>40</spreadsPerDay>
+        <regenPerDay>0.1</regenPerDay>
+        <core>HP_CorruptedHeartCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_ChillHeart</defName>
+    <label>chill heart</label>
+    <description>A pale crystal heart that drinks warmth. Frost creeps out from it, killing plants, chilling rooms and giving anyone in it hypothermia.\n\nHeat holds it back: campfires, torches, heaters and fire keep a ring clear around them, as long as they're fuelled or powered. Kill the heart and it leaves a frost core.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_ChillHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1100</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Chill</kind>
+        <maxCells>450</maxCells>
+        <spreadsPerDay>60</spreadsPerDay>
+        <regenPerDay>0.1</regenPerDay>
+        <core>HP_FrostCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- Mountain blights: only under overhead mountain, only for colonies dug into it. Their cells are
+       buildings that block the way (crystal growth, magma flow), not stains. -->
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_CrystalHeart</defName>
+    <label>crystal heart</label>
+    <description>A geode the size of a person, humming, splitting open from inside. Crystal grows out of it through the open tunnels under the mountain, block by block, closing corridors and cutting rooms off. It never grows through walls, but anyone it reaches is encased.\n\nMine the crystal out (it gives crystal shards). Kill the heart and the growth stops spreading, everyone encased is freed, and it leaves a crystal core. The crystal it grew stays until mined.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>1600</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Crystal</kind>
+        <maxCells>250</maxCells>
+        <spreadsPerDay>24</spreadsPerDay>
+        <regenPerDay>0.1</regenPerDay>
+        <core>HP_CrystalCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightHeartBase">
+    <defName>HP_MagmaHeart</defName>
+    <label>magma bloom</label>
+    <description>A bloom of molten rock welling up through the floor under the mountain. Magma creeps out from it across open ground, destroying anything in its path, burning whoever stands there, heating rooms and starting fires. It melts built walls to get through.\n\nVery hard to kill: fire can't touch it, it shrugs off most damage and it regrows. Cold is the answer: magma hardens in any room below 10°C, so coolers and permafrost push it back. Kill the bloom and the flow cools away, leaving a magma core.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_MagmaHeart</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2200</MaxHitPoints>
+      <Flammability>0</Flammability>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+      <li Class="CompProperties_HeatPusher">
+        <heatPerSecond>20</heatPerSecond>
+        <heatPushMaxTemperature>60</heatPushMaxTemperature>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="HollowPawns.BlightExtension">
+        <kind>Magma</kind>
+        <maxCells>200</maxCells>
+        <spreadsPerDay>20</spreadsPerDay>
+        <damageTakenFactor>0.4</damageTakenFactor>
+        <regenPerDay>0.25</regenPerDay>
+        <core>HP_MagmaCore</core>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_CrystalGrowth</defName>
+    <label>crystal growth</label>
+    <description>A block of crystal grown from a crystal heart. Solid enough to wall off a corridor. Mine it out for crystal shards.</description>
+    <thingClass>Mineable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/HP_CrystalGrowth</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>1</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <holdsRoof>true</holdsRoof>
+    <rotatable>false</rotatable>
+    <mineable>true</mineable>
+    <building>
+      <isResourceRock>true</isResourceRock>
+      <mineableThing>HP_CrystalShards</mineableThing>
+      <mineableYield>6</mineableYield>
+      <mineableScatterCommonality>0</mineableScatterCommonality>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>2</glowRadius>
+        <glowColor>(150,200,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>HP_MagmaFlow</defName>
+    <label>magma flow</label>
+    <description>Molten rock from a magma bloom. Impassable, blistering hot and lighting fires around it. It hardens away in any room below 10°C, and cools once its bloom is dead.</description>
+    <graphicData>
+      <texPath>Things/Building/HP_MagmaFlow</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0</fillPercent>
+    <rotatable>false</rotatable>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <repairable>false</repairable>
+      <expandHomeArea>false</expandHomeArea>
+      <isEdifice>true</isEdifice>
+    </building>
+    <statBases>
+      <Flammability>0</Flammability>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>HP_CrystalShards</defName>
+    <label>crystal shards</label>
+    <description>Shards mined from crystal growth. They glow faintly and ring when struck. Used for crystal lamps and crystal walls.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_CrystalShards</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>75</stackLimit>
+    <thingCategories>
+      <li>ResourcesRaw</li>
+    </thingCategories>
+    <statBases>
+      <MarketValue>4</MarketValue>
+      <Mass>0.4</Mass>
+      <Flammability>0</Flammability>
+      <Beauty>2</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <HediffDef>
+    <defName>HP_Encased</defName>
+    <label>encased in crystal</label>
+    <description>Grown into a block of crystal. Can't move and can barely breathe, and it's slowly crushing them. Rescue them to a bed and chip them free, or kill the crystal heart.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.6, 0.8, 1)</defaultLabelColor>
+    <isBad>true</isBad>
+    <initialSeverity>0.01</initialSeverity>
+    <lethalSeverity>1</lethalSeverity>
+    <stages>
+      <li>
+        <label>encased</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.1</setMax>
+          </li>
+        </capMods>
+      </li>
+      <li>
+        <minSeverity>0.6</minSeverity>
+        <label>crushed</label>
+        <capMods>
+          <li>
+            <capacity>Moving</capacity>
+            <setMax>0</setMax>
+          </li>
+          <li>
+            <capacity>Manipulation</capacity>
+            <setMax>0.1</setMax>
+          </li>
+          <li>
+            <capacity>Breathing</capacity>
+            <offset>-0.4</offset>
+          </li>
+        </capMods>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_SeverityPerDay">
+        <severityPerDay>0.5</severityPerDay>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>HP_ChipFree</defName>
+    <label>chip free of crystal</label>
+    <description>Chip a patient out of the crystal that has grown around them.</description>
+    <workerClass>HollowPawns.Recipe_ChipFree</workerClass>
+    <jobString>Chipping free of crystal.</jobString>
+    <workAmount>1500</workAmount>
+    <targetsBodyPart>false</targetsBodyPart>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+  </RecipeDef>
+
+  <!-- ===================== Incidents ===================== -->
+
+  <IncidentDef Name="HP_BlightIncidentBase" Abstract="True">
+    <category>ThreatSmall</category>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>HollowPawns.IncidentWorker_BlightHeart</workerClass>
+    <baseChance>0.4</baseChance>
+    <minRefireDays>30</minRefireDays>
+    <earliestDay>20</earliestDay>
+    <letterDef>ThreatSmall</letterDef>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_KnotweedBlight</defName>
+    <label>knotweed blight</label>
+    <letterLabel>Knotweed heart</letterLabel>
+    <letterText>A knotweed heart has burst up out of the ground. Knotweed will spread fast from it, choking other plants: good food if you keep cutting it back, a disaster if you don't. Left alone it grows over floors and cracks walls.\n\nFire clears it, paving stops it, and killing the heart ends it.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_KnotweedHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_RustBlight</defName>
+    <label>rust blight</label>
+    <letterLabel>Rust heart</letterLabel>
+    <letterText>A rust heart has surfaced. Rust will creep slowly from it across floors and, given time, into walls, which it eats away; metal goes first. It cuts anyone who stands in it.\n\nThe heart is very hard to kill and regrows. Plan for a long fight.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_RustHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_CorruptionBlight</defName>
+    <label>corruption blight</label>
+    <letterLabel>Corruption heart</letterLabel>
+    <letterText>A corruption heart has torn itself out of the ground. It will push soul corruption outward, and things will crawl out of the corrupted ground to attack anything nearby, your enemies included.\n\nCleansing takes ground back from it; killing the heart stops it spreading.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_CorruptionHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_ChillBlight</defName>
+    <label>chill blight</label>
+    <letterLabel>Chill heart</letterLabel>
+    <letterText>A chill heart has risen. Frost will spread from it, killing plants, chilling rooms and freezing anyone caught in it.\n\nHeat holds it back: keep campfires, torches and heaters burning where you need ground clear. If the fuel runs out, the frost moves in.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_ChillHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_CrystalBlight</defName>
+    <label>crystal blight</label>
+    <letterLabel>Crystal heart</letterLabel>
+    <letterText>Something is splitting open under the mountain: a crystal heart. Crystal will grow from it through your tunnels, block by block, closing them off and encasing anyone it reaches.\n\nMine it out to keep the way clear, and kill the heart to stop it.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_CrystalHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <IncidentDef ParentName="HP_BlightIncidentBase">
+    <defName>HP_MagmaBlight</defName>
+    <label>magma blight</label>
+    <letterLabel>Magma bloom</letterLabel>
+    <letterText>Magma is welling up through the floor under the mountain. It will creep out from the bloom, destroying what it touches, starting fires and melting walls to get through.\n\nFire can't hurt it and it's very hard to kill. Cold stops it: it hardens in any room below 10°C.</letterText>
+    <modExtensions>
+      <li Class="HollowPawns.BlightIncidentExtension">
+        <heart>HP_MagmaHeart</heart>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+  <!-- ===================== Knotweed: the plant and its shoots ===================== -->
+
+  <ThingDef ParentName="PlantFoodRawBase">
+    <defName>HP_KnotweedShoots</defName>
+    <label>knotweed shoots</label>
+    <description>Young knotweed stems, sour and crunchy. Decent raw, better cooked.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_KnotweedShoots</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MarketValue>0.9</MarketValue>
+      <Mass>0.03</Mass>
+    </statBases>
+    <ingestible>
+      <foodType>VegetableOrFruit</foodType>
+    </ingestible>
+    <comps>
+      <li Class="CompProperties_Rottable">
+        <daysToRotStart>8</daysToRotStart>
+        <rotDestroys>true</rotDestroys>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="HP_KnotweedPlantBase" ParentName="PlantBase" Abstract="True">
+    <graphicData>
+      <texPath>Things/Plant/HP_Knotweed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>85</MaxHitPoints>
+      <Nutrition>0.2</Nutrition>
+      <Flammability>1.3</Flammability>
+    </statBases>
+    <plant>
+      <harvestTag>Standard</harvestTag>
+      <harvestedThingDef>HP_KnotweedShoots</harvestedThingDef>
+      <harvestWork>200</harvestWork>
+      <harvestAfterGrowth>0.2</harvestAfterGrowth>
+      <fertilitySensitivity>0.3</fertilitySensitivity>
+      <topWindExposure>0.2</topWindExposure>
+      <visualSizeRange>0.4~1.0</visualSizeRange>
+      <purpose>Food</purpose>
+      <dieIfLeafless>false</dieIfLeafless>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_KnotweedPlantBase">
+    <defName>HP_Knotweed</defName>
+    <label>blight knotweed</label>
+    <description>Knotweed spread from a heart. Grows fast, chokes everything else, and gives good shoots when cut. It keeps coming back while its heart lives.</description>
+    <plant>
+      <harvestYield>5</harvestYield>
+      <growDays>1.5</growDays>
+      <fertilityMin>0.01</fertilityMin>
+      <lifespanDaysPerGrowDays>20</lifespanDaysPerGrowDays>
+    </plant>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_KnotweedPlantBase">
+    <defName>HP_TameKnotweed</defName>
+    <label>tame knotweed</label>
+    <description>A knotweed strain bred from a studied knot core. Fast and heavy-yielding like the blight, but it stays where it's sown.</description>
+    <graphicData>
+      <texPath>Things/Plant/HP_TameKnotweed</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <plant>
+      <harvestYield>12</harvestYield>
+      <growDays>3</growDays>
+      <fertilityMin>0.5</fertilityMin>
+      <sowWork>200</sowWork>
+      <sowMinSkill>4</sowMinSkill>
+      <sowTags>
+        <li>Ground</li>
+      </sowTags>
+      <sowResearchPrerequisites>
+        <li>HP_Verdancy</li>
+      </sowResearchPrerequisites>
+      <lifespanDaysPerGrowDays>20</lifespanDaysPerGrowDays>
+    </plant>
+  </ThingDef>
+
+  <!-- ===================== Cores ===================== -->
+
+  <ThingDef Name="HP_BlightCoreBase" ParentName="ResourceBase" Abstract="True">
+    <stackLimit>1</stackLimit>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <MarketValue>400</MarketValue>
+      <Mass>8</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+      <Beauty>-10</Beauty>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_KnotCore</defName>
+    <label>knot core</label>
+    <description>The dead centre of a knotweed heart: a dense ball of root that still twitches. Destroy it for food, or study it in a containment chamber (2 pylons) to learn living walls, snare vines and a tame knotweed crop.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_KnotCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Knotweed</kind>
+        <heart>HP_KnotweedHeart</heart>
+        <requiredPylons>2</requiredPylons>
+        <studyWork>90000</studyWork>
+        <study>HP_StudyKnotCore</study>
+        <reward>HP_KnotweedShoots</reward>
+        <rewardCount>40</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_RustCore</defName>
+    <label>rust core</label>
+    <description>What's left of a rust heart: a heavy, flaking lump that eats the shelf it sits on. Destroy it for plasteel, or study it in a containment chamber (4 pylons) to learn corrosive weapons and rustbloom alloy.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_RustCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Rust</kind>
+        <heart>HP_RustHeart</heart>
+        <requiredPylons>4</requiredPylons>
+        <studyWork>150000</studyWork>
+        <study>HP_StudyRustCore</study>
+        <reward>Plasteel</reward>
+        <rewardCount>20</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_CorruptedHeartCore</defName>
+    <label>corrupted heart</label>
+    <description>A corruption heart's core, still beating slowly. Destroy it for soul essence, or study it in a containment chamber (4 pylons) to learn the weeping idol.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_CorruptedHeartCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Corruption</kind>
+        <heart>HP_CorruptionHeart</heart>
+        <requiredPylons>4</requiredPylons>
+        <studyWork>150000</studyWork>
+        <study>HP_StudyCorruptedHeart</study>
+        <reward>HP_SoulEssence</reward>
+        <rewardCount>15</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_FrostCore</defName>
+    <label>frost core</label>
+    <description>A chill heart's crystal core, so cold it burns. Destroy it for components, or study it in a containment chamber (3 pylons) to learn permafrost floors, cryo weapons and frost grenades.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_FrostCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Chill</kind>
+        <heart>HP_ChillHeart</heart>
+        <requiredPylons>3</requiredPylons>
+        <studyWork>120000</studyWork>
+        <study>HP_StudyFrostCore</study>
+        <reward>ComponentIndustrial</reward>
+        <rewardCount>4</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_CrystalCore</defName>
+    <label>crystal core</label>
+    <description>The cracked geode at a crystal heart's centre, still humming. Destroy it for crystal shards, or study it in a containment chamber (3 pylons) to learn crystal lamps and crystal walls.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_CrystalCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Crystal</kind>
+        <heart>HP_CrystalHeart</heart>
+        <requiredPylons>3</requiredPylons>
+        <studyWork>120000</studyWork>
+        <study>HP_StudyCrystalCore</study>
+        <reward>HP_CrystalShards</reward>
+        <rewardCount>40</rewardCount>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="HP_BlightCoreBase">
+    <defName>HP_MagmaCore</defName>
+    <label>magma core</label>
+    <description>A fist of rock that never cools, glowing through its cracks. Destroy it for steel, or study it in a containment chamber (4 pylons) to learn the geothermal tap.</description>
+    <graphicData>
+      <texPath>Things/Item/HP_MagmaCore</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <comps>
+      <li Class="HollowPawns.CompProperties_BlightCore">
+        <kind>Magma</kind>
+        <heart>HP_MagmaHeart</heart>
+        <requiredPylons>4</requiredPylons>
+        <studyWork>150000</studyWork>
+        <study>HP_StudyMagmaCore</study>
+        <reward>Steel</reward>
+        <rewardCount>80</rewardCount>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,120,40,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
