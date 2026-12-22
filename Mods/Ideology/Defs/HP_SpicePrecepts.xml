@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================== Spice precepts (4.43) ===================== -->
+
+  <IssueDef>
+    <defName>HP_Spice</defName>
+    <label>spice</label>
+    <iconPath>Things/Item/Food/HP_SpiceBlend</iconPath>
+  </IssueDef>
+
+  <PreceptDef>
+    <defName>HP_Spice_Loved</defName>
+    <issue>HP_Spice</issue>
+    <label>loved</label>
+    <description>Heat is a gift. A meal that doesn't make you sweat hasn't been finished.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>10</displayOrderInIssue>
+    <displayOrderInImpact>300</displayOrderInImpact>
+    <defaultSelectionWeight>0.3</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>HP_AteCurry</eventDef>
+        <thought>HP_AteCurry_Loved</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <PreceptDef>
+    <defName>HP_Spice_Abhorrent</defName>
+    <issue>HP_Spice</issue>
+    <label>abhorrent</label>
+    <description>Food should be plain. Spice is vanity, and it lingers.</description>
+    <impact>Low</impact>
+    <displayOrderInIssue>20</displayOrderInIssue>
+    <displayOrderInImpact>300</displayOrderInImpact>
+    <defaultSelectionWeight>0.1</defaultSelectionWeight>
+    <comps>
+      <li Class="PreceptComp_SelfTookMemoryThought">
+        <eventDef>HP_AteCurry</eventDef>
+        <thought>HP_AteCurry_Abhorrent</thought>
+      </li>
+    </comps>
+  </PreceptDef>
+
+  <ThoughtDef>
+    <defName>HP_AteCurry_Loved</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate with proper heat</label>
+        <description>As it was meant to be eaten.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>HP_AteCurry_Abhorrent</defName>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>ate spiced food</label>
+        <description>I can still taste it. I can still smell it on my hands.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>
